@@ -1,3 +1,23 @@
+## v0.1.35 — Trois armes historiques intégrées pour la génération manuelle MJ (7 décembre 2026)
+
+Le Catalogue contient les fiches distinctes de **Lance courte** (1d6 Perforant), **Hache de ferraille** (1d6+1 Tranchant dans l'ancienne source) et **Dague rituelle** (1d4+1 Perforant dans l'ancienne source). Les références proviennent des 13 armes structurées du `STARTER_CATALOG` historique d'Equipment Builder v0.2.6, conservé dans `data/audits/candidats-equipement-externes-2026-11-16.json`. Les valeurs historiques sont conservées et les champs CSB modernes sont séparés entre dés, bonus et FOR de mêlée.
+
+- Nouvelle table : `data/catalogue-armes-historiques-v1.json`. Les trois entrées sont **créables manuellement** (`pret_pour_builder:true`), mais restent **hors stocks standard et aléatoires** et sans prix, troc ni recette inventés.
+- Encombrement : Lance courte **1** (comparaison avec les lances courtes du Catalogue), Hache de ferraille **1** (haches de chasse/récupération), Dague rituelle **0** (couteau de dépeçage et lame rituelle). Aucun trait supplémentaire présumé.
+- Les bonus fixes historiques +1 sont enregistrés séparément du dé de base pour le template H0D_Arme. Leur éventuelle provenance comme bonus de personnage n'est **pas tranchée** ; vérifier avant un usage comme propriété générale des objets. Aucune action PNJ existante ne change.
+- **Aucune fusion par nom** avec les références `lance-de-chasse-courte`, `hache-de-chasse`, `lame-rituelle-renouveau`.
+- Tests actualisés : 281 définitions, 53 armes ; import manuel ciblé, exclusion des stocks et audits historiques intacts.
+
+## v0.1.34 — Six lames désormais générables manuellement (7 décembre 2026)
+
+**Correctif du chantier** : les six lames (Lame courte, Lame courte de fosse, Lame silencieuse, Lame d'Inquisition, Lame solaire, Lame solaire lourde) possédaient déjà les caractéristiques de combat nécessaires, mais le verrou `pret_pour_builder:false` empêchait artificiellement leur génération par Equipment Builder.
+
+Leurs définitions contiennent maintenant des valeurs techniques **neutres** conformes au template `H0D_Arme v3.0` : bonus d'attaque 0, bonus de dégâts 0 sauf Lame de fosse +1 déjà validé, états inactif/non équipé, emplacement PJ, aucune recharge ou munition en mêlée, tableau de traits vide si aucun trait. La case de valeur d'arme est **vide** (pas `0`), et les **prix en ressources restent `null`**. Les bonus et traits de combat validés sont inchangés.
+
+**Les six armes sont désormais `pret_pour_builder:true`** et peuvent être créées individuellement par le MJ avec Equipment Builder, mais restent **`visible_au_stock_standard:false` et `generable_stock_aleatoire:false`**. Elles ne s'ajoutent pas aux offres marchandes ni aux tirages aléatoires. L'effet Feu des lames solaires reste décrit, non automatisé ; aucune consommation de cellule non définie n'est inventée. Aucun Actor, inventaire de joueur ou Item Foundry existant n'est migré ou remplacé automatiquement.
+
+Les précédentes sections v0.1.29 à v0.1.33 décrivent l'état **historique** de ces six armes avant ce déblocage.
+
 ## v0.1.33 — Lames : mains, critiques, encombrement (7 décembre 2026)
 
 Le MJ valide un **critique 20/×2 pour les six lames** et **une main pour Lame courte, Lame courte de fosse et Lame silencieuse**. Les autres prises en main (Lame d’Inquisition 2 mains, Lame solaire 1 main, Lame solaire lourde 2 mains) sont conservées.

@@ -1,0 +1,282 @@
+{
+  "format": "H0D_EQUIPMENT_CATALOG",
+  "formatVersion": 1,
+  "version": "0.1.35",
+  "source_documents": [
+    "data/audits/candidats-equipement-externes-2026-11-16.json",
+    "H0D Equipment Builder v0.2.6, STARTER_CATALOG historique",
+    "H0D Catalogue v0.1.34 (PR #24)"
+  ],
+  "principes": {
+    "import": "Trois armes historiques structurées ; génération manuelle MJ autorisée, exclusion des stocks et absence de prix inventés.",
+    "regle_force": "Armes de mêlée : FOR normale aux dégâts. Les anciens champs sans FOR étaient des données d'un template antérieur.",
+    "calibrage": "Encombrement normalisé par comparaison avec des armes déjà validées ; détails dans chaque fiche.",
+    "ecarts": "Les deux formules source avec +1 sont conservées en divisant dés et bonus CSB. Provenance du +1 à rapprocher du PNJ avant normalisation du bonus comme propriété universelle d'équipement.",
+    "separation": "Pas de fusion des références seulement proches par le nom."
+  },
+  "definitions": [
+    {
+      "key": "lance-courte",
+      "name": "Lance courte",
+      "kind": "weapon",
+      "kindLabel": "Arme",
+      "templateKey": "item-arme",
+      "originKey": "dent-ambre",
+      "origin": "Clan de la Dent d'Ambre",
+      "tier": 1,
+      "source": "H0D Equipment Builder v0.2.6 — STARTER_CATALOG archivé ; data/audits/candidats-equipement-externes-2026-11-16.json ; rapprochement Catalogue du 7 décembre 2026",
+      "props": {
+        "H0D_Arme_Categorie": "melee",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Degats": "1d6",
+        "H0D_Arme_Bonus_Degats": "0",
+        "H0D_Arme_Type_Degats": "Perforant",
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Mains": "1",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Origine": "Clan de la Dent d'Ambre",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Notes": "Arme historique d'Equipment Builder v0.2.6, rapprochée du Catalogue. Profil de référence : Attaque principale du profil : Arc / lance courte.. Force normale de mêlée selon les règles de campagne. Encombrement 1 calibré à partir des comparaisons Catalogue. Prix, recette et disponibilité commerciale inconnus : génération manuelle MJ uniquement."
+      },
+      "catalogue": {
+        "categorie": "Arme de faction",
+        "statut": "archive_source_rapprochee_generation_mj",
+        "rarete": null,
+        "prix_ressources": null,
+        "valeur_troc": null,
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "tier_statut": "Minimum technique du format ; palier de jeu non déterminé",
+        "etiquettes": [
+          "arme",
+          "arme_historique_2026_12_07",
+          "arme_faction",
+          "generation_mj",
+          "hors_stock",
+          "economie_a_arbitrer"
+        ],
+        "references_source": [
+          "freeberserk/h0d-equipment-builder @0.2.6 : scripts/h0d-equipment-builder.js#STARTER_CATALOG ; entrée lance-courte",
+          "freeberserk/H0D-catalogue:data/audits/candidats-equipement-externes-2026-11-16.json — entrée lance-courte"
+        ],
+        "valeurs_source": {
+          "degats": "1d6",
+          "type": "Perforant",
+          "mains": "1",
+          "critique": "20/×2",
+          "encombrement": "0",
+          "carac_degats": "aucune"
+        },
+        "normalisation_template": {
+          "degats": "1d6 dés + 0 bonus fixe ; pas de modification de la formule historique 1d6",
+          "force": "FOR normale pour armes de mêlée, conformément au canon H0D. La source utilisait le choix aucune : écart technique documenté.",
+          "charge": "0 historique → 1 par comparaison avec : Lance de chasse courte (1d8, 1 main, 1 charge) ; Lance courte du Conseil (1d8, 1 main, 1 charge)",
+          "munitions": "Arme de mêlée : aucune consommation, aucune recharge. Les champs Flèche + consommation 1 du vieux template sont des valeurs inapplicables.",
+          "origine_bonus_plus_un": "Pas de bonus fixe historique."
+        },
+        "rapprochement": {
+          "distinct_de": "lance-de-chasse-courte",
+          "raison": "Dégâts et/ou rôle différents de la référence déjà dans le Catalogue ; aucune fusion nominale.",
+          "conserver_actions_pnj": true
+        },
+        "limitations": "Génération manuelle MJ autorisée sans prix ou recette. Le +1 historique peut provenir des paramètres d'un ancien profil : vérifier avant réutilisation comme arme standard de PJ ; aucune correction automatique des acteurs.",
+        "fabrication_statut": "non_definie",
+        "stock_policy": "Ne jamais introduire dans les commerces ou tirages aléatoires sans décision économique explicite."
+      }
+    },
+    {
+      "key": "hache-ferraille",
+      "name": "Hache de ferraille",
+      "kind": "weapon",
+      "kindLabel": "Arme",
+      "templateKey": "item-arme",
+      "originKey": "pillards-rouges",
+      "origin": "Pillards Rouges",
+      "tier": 1,
+      "source": "H0D Equipment Builder v0.2.6 — STARTER_CATALOG archivé ; data/audits/candidats-equipement-externes-2026-11-16.json ; rapprochement Catalogue du 7 décembre 2026",
+      "props": {
+        "H0D_Arme_Categorie": "melee",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Degats": "1d6",
+        "H0D_Arme_Bonus_Degats": "1",
+        "H0D_Arme_Type_Degats": "Tranchant",
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Mains": "1",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Origine": "Pillards Rouges",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Notes": "Arme historique d'Equipment Builder v0.2.6, rapprochée du Catalogue. Profil de référence : Attaque principale du profil : Hache de ferraille / arc court.. Bonus fixe +1 repris de l'ancienne formule de dégâts ; son origine éventuelle comme bonus propre au profil PNJ reste à vérifier. Force normale de mêlée selon les règles de campagne. Encombrement 1 calibré à partir des comparaisons Catalogue. Prix, recette et disponibilité commerciale inconnus : génération manuelle MJ uniquement."
+      },
+      "catalogue": {
+        "categorie": "Arme de faction",
+        "statut": "archive_source_rapprochee_generation_mj",
+        "rarete": null,
+        "prix_ressources": null,
+        "valeur_troc": null,
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "tier_statut": "Minimum technique du format ; palier de jeu non déterminé",
+        "etiquettes": [
+          "arme",
+          "arme_historique_2026_12_07",
+          "arme_faction",
+          "generation_mj",
+          "hors_stock",
+          "economie_a_arbitrer"
+        ],
+        "references_source": [
+          "freeberserk/h0d-equipment-builder @0.2.6 : scripts/h0d-equipment-builder.js#STARTER_CATALOG ; entrée hache-ferraille",
+          "freeberserk/H0D-catalogue:data/audits/candidats-equipement-externes-2026-11-16.json — entrée hache-ferraille"
+        ],
+        "valeurs_source": {
+          "degats": "1d6+1",
+          "type": "Tranchant",
+          "mains": "1",
+          "critique": "20/×2",
+          "encombrement": "0",
+          "carac_degats": "aucune"
+        },
+        "normalisation_template": {
+          "degats": "1d6 dés + 1 bonus fixe ; pas de modification de la formule historique 1d6+1",
+          "force": "FOR normale pour armes de mêlée, conformément au canon H0D. La source utilisait le choix aucune : écart technique documenté.",
+          "charge": "0 historique → 1 par comparaison avec : Hache de chasse (1d6, 1 main, 1 charge) ; Hache de récupération du Conseil (1d8, 1 main, 1 charge)",
+          "munitions": "Arme de mêlée : aucune consommation, aucune recharge. Les champs Flèche + consommation 1 du vieux template sont des valeurs inapplicables.",
+          "origine_bonus_plus_un": "Le +1 est transcrit depuis la formule historique. Ne pas l'attribuer automatiquement au PNJ ni présumer d'une amélioration d'équipement avant rapprochement ultérieur."
+        },
+        "rapprochement": {
+          "distinct_de": "hache-de-chasse",
+          "raison": "Dégâts et/ou rôle différents de la référence déjà dans le Catalogue ; aucune fusion nominale.",
+          "conserver_actions_pnj": true
+        },
+        "limitations": "Génération manuelle MJ autorisée sans prix ou recette. Le +1 historique peut provenir des paramètres d'un ancien profil : vérifier avant réutilisation comme arme standard de PJ ; aucune correction automatique des acteurs.",
+        "fabrication_statut": "non_definie",
+        "stock_policy": "Ne jamais introduire dans les commerces ou tirages aléatoires sans décision économique explicite."
+      }
+    },
+    {
+      "key": "dague-rituelle",
+      "name": "Dague rituelle",
+      "kind": "weapon",
+      "kindLabel": "Arme",
+      "templateKey": "item-arme",
+      "originKey": "culte-renouveau",
+      "origin": "Culte du Renouveau",
+      "tier": 1,
+      "source": "H0D Equipment Builder v0.2.6 — STARTER_CATALOG archivé ; data/audits/candidats-equipement-externes-2026-11-16.json ; rapprochement Catalogue du 7 décembre 2026",
+      "props": {
+        "H0D_Arme_Categorie": "melee",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Degats": "1d4",
+        "H0D_Arme_Bonus_Degats": "1",
+        "H0D_Arme_Type_Degats": "Perforant",
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Mains": "1",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Encombrement": "0",
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Origine": "Culte du Renouveau",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Notes": "Arme historique d'Equipment Builder v0.2.6, rapprochée du Catalogue. Profil de référence : Attaque principale du profil : Dague / fronde.. Bonus fixe +1 repris de l'ancienne formule de dégâts ; son origine éventuelle comme bonus propre au profil PNJ reste à vérifier. Force normale de mêlée selon les règles de campagne. Encombrement 0 calibré à partir des comparaisons Catalogue. Prix, recette et disponibilité commerciale inconnus : génération manuelle MJ uniquement."
+      },
+      "catalogue": {
+        "categorie": "Arme de faction",
+        "statut": "archive_source_rapprochee_generation_mj",
+        "rarete": null,
+        "prix_ressources": null,
+        "valeur_troc": null,
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "tier_statut": "Minimum technique du format ; palier de jeu non déterminé",
+        "etiquettes": [
+          "arme",
+          "arme_historique_2026_12_07",
+          "arme_faction",
+          "generation_mj",
+          "hors_stock",
+          "economie_a_arbitrer"
+        ],
+        "references_source": [
+          "freeberserk/h0d-equipment-builder @0.2.6 : scripts/h0d-equipment-builder.js#STARTER_CATALOG ; entrée dague-rituelle",
+          "freeberserk/H0D-catalogue:data/audits/candidats-equipement-externes-2026-11-16.json — entrée dague-rituelle"
+        ],
+        "valeurs_source": {
+          "degats": "1d4+1",
+          "type": "Perforant",
+          "mains": "1",
+          "critique": "20/×2",
+          "encombrement": "0",
+          "carac_degats": "aucune"
+        },
+        "normalisation_template": {
+          "degats": "1d4 dés + 1 bonus fixe ; pas de modification de la formule historique 1d4+1",
+          "force": "FOR normale pour armes de mêlée, conformément au canon H0D. La source utilisait le choix aucune : écart technique documenté.",
+          "charge": "0 historique → 0 par comparaison avec : Couteau de dépeçage (1d4, 1 main, 0 charge) ; Lame rituelle (1d6, 1 main, 0 charge)",
+          "munitions": "Arme de mêlée : aucune consommation, aucune recharge. Les champs Flèche + consommation 1 du vieux template sont des valeurs inapplicables.",
+          "origine_bonus_plus_un": "Le +1 est transcrit depuis la formule historique. Ne pas l'attribuer automatiquement au PNJ ni présumer d'une amélioration d'équipement avant rapprochement ultérieur."
+        },
+        "rapprochement": {
+          "distinct_de": "lame-rituelle-renouveau",
+          "raison": "Dégâts et/ou rôle différents de la référence déjà dans le Catalogue ; aucune fusion nominale.",
+          "conserver_actions_pnj": true
+        },
+        "limitations": "Génération manuelle MJ autorisée sans prix ou recette. Le +1 historique peut provenir des paramètres d'un ancien profil : vérifier avant réutilisation comme arme standard de PJ ; aucune correction automatique des acteurs.",
+        "fabrication_statut": "non_definie",
+        "stock_policy": "Ne jamais introduire dans les commerces ou tirages aléatoires sans décision économique explicite."
+      }
+    }
+  ],
+  "a_valider": [
+    "Hache de ferraille et Dague rituelle : vérifier si le +1 historique est une propriété fixe de l'arme ou le modificateur personnel du PNJ qui utilisait la fiche source ; aucune action PNJ modifiée.",
+    "Économie : prix, recettes et distribution marchande non définis ; générations MJ uniquement.",
+    "La comparaison d'encombrement substitue 1 charge aux anciennes valeurs 0 de Lance courte et Hache de ferraille. Dague rituelle conserve 0."
+  ]
+}

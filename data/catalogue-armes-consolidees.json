@@ -1,7 +1,7 @@
 {
   "format": "H0D_EQUIPMENT_CATALOG",
   "formatVersion": 1,
-  "version": "0.1.33",
+  "version": "0.1.34",
   "source_documents": [
     "Validations MJ de « Loot & améliorations » (novembre 2026)",
     "freeberserk/h0d-faction-builder/data/caravanes-libres.json",
@@ -11,8 +11,8 @@
   ],
   "principes": {
     "objectif": "Consolider les données validées des Builders dans Catalogue sans redemander les mêmes arbitrages.",
-    "consultation": "Les définitions partiellement renseignées sont interrogeables par getDefinition mais non importables dans Equipment Builder, même sur sélection ciblée.",
-    "pas_de_supposition": "Seuls les champs déjà validés sont portés dans props ; aucune valeur de commerce, recette, portée, encombrement ou effet non sourcé n'est inventée.",
+    "consultation": "Les six armes possèdent des propriétés de combat validées et des champs techniques neutres ; elles sont générables manuellement par le MJ dans Equipment Builder, mais exclues des stocks standard et des tirages aléatoires.",
+    "pas_de_supposition": "Les prix et recettes restent inconnus (null), sans création de coût 0 ni de chargement énergétique fictif. Seuls des paramètres techniques neutres du template H0D_Arme v3.0 ont été ajoutés ; les valeurs de combat déjà validées sont inchangées.",
     "portee": "Ni mise à jour des actions PNJ ni migration d'Items existants Foundry.",
     "regle_armes_elysium": {
       "validee_mj": "Une arme standard ELYSIUM gagne +1d6 dégâts électriques ; même règle pour Elys-9 et Elys-10.",
@@ -32,6 +32,13 @@
       "mains": "Lames courtes et silencieuse : une main ; armes restantes : nombres de mains déjà validés, inchangés",
       "encombrement": "1 charge pour les quatre lames à une main ; 2 charges pour les deux grandes lames à deux mains",
       "restriction": "Ce calibrage ne fixe ni prix, ni recette, ni alimentation, ni prérequis Lourd ; il ne rend pas les Items incomplets générables."
+    },
+    "deblocage_manuel": {
+      "date": "2026-12-07",
+      "version": "0.1.34",
+      "condition": "pret_pour_builder:true, visible_au_stock_standard:false, generable_stock_aleatoire:false",
+      "approche": "Importer l'arme à la demande du MJ ; ne pas attendre la tarification ni l'automatisation Feu pour créer un Item jouable.",
+      "sans_migration": "Aucun Actor, objet Foundry existant, stock ni compendium de partie réécrit automatiquement."
     }
   },
   "definitions": [
@@ -56,24 +63,42 @@
         "H0D_Arme_Mains": "1",
         "H0D_Arme_Encombrement": "1",
         "H0D_Arme_Critique_Seuil": "20",
-        "H0D_Arme_Critique_Multiplicateur": "2"
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Bonus_Degats": "0",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Origine": "Caravanes Libres",
+        "H0D_Arme_Notes": "Référence canonique H0D Catalogue : Lame courte. Dégâts et traits validés par le MJ, propriétés techniques usuelles depuis H0D_Arme v3.0. Prix et recette non définis : pas d'achat ou de génération en stock sans arbitrage. Génération manuelle MJ, hors commerce et hors tirages aléatoires."
       },
       "catalogue": {
-        "categorie": "Arme de faction — définition partiellement consolidée",
-        "statut": "donnees_mj_consolidees_import_bloque",
+        "categorie": "Arme de faction",
+        "statut": "validee_mj_generation_manuelle",
         "prix_ressources": null,
         "valeur_troc": null,
         "visible_au_stock_standard": false,
         "generable_stock_aleatoire": false,
-        "pret_pour_builder": false,
+        "pret_pour_builder": true,
         "tier_statut": "minimum technique du format, palier de jeu non déterminé",
         "etiquettes": [
           "arme",
-          "donnees_validees_partielles",
+          "arme_faction",
+          "arme_faction_consolidee_2026_11_22",
+          "generation_mj_validee",
           "hors_stock",
-          "a_completer_sans_invention"
+          "economie_a_arbitrer",
+          "effets_speciaux_manuels"
         ],
-        "champs_non_definis": "Les champs CSB absents de props n'ont pas été validés : ne pas substituer les valeurs par défaut du Builder.",
+        "champs_non_definis": "Prix en ressources, recette, disponibilité commerciale et paramètres d'alimentation des variantes solaires : non déterminés. Ces éléments n'empêchent pas la génération manuelle MJ ; ils empêchent la mise en vente et l'automatisation non validée.",
         "references_source": [
           "h0d-faction-builder:data/caravanes-libres.json — Capitaine de caravane : Sabre court de capitaine ; Vétéran des routes : Lame de route usée",
           "h0d-faction-builder:data/heritiers-soleil.json — Artilleur solaire : Lame courte"
@@ -97,6 +122,13 @@
           "encombrement": "Calibrage comparatif autorisé par le MJ",
           "references_existantes": "Hache de récupération du Conseil (1d8, 1 main, 1 charge) ; Lance de chasse courte (1d8, 1 main, 1 charge)",
           "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
+        },
+        "generation_mj": {
+          "statut": "autorisee",
+          "date": "2026-12-07",
+          "raison": "Données de combat validées ; champs d'inventaire neutres renseignés selon les conventions de H0D_Arme v3.0. La génération n'exige pas de prix ni de recette.",
+          "restrictions": "Hors stocks standard/aléatoires ; prix absent, aucun coût gratuit supposé ; aucun déploiement automatique sur les PNJ ou dans les inventaires de joueurs.",
+          "limites": "L'effet Feu des lames solaires reste manuel ; la consommation de cellule n'est pas définie. Divergences d'actions de PNJ inchangées."
         }
       }
     },
@@ -122,24 +154,41 @@
         "H0D_Arme_Mains": "1",
         "H0D_Arme_Encombrement": "1",
         "H0D_Arme_Critique_Seuil": "20",
-        "H0D_Arme_Critique_Multiplicateur": "2"
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Origine": "Pillards Rouges",
+        "H0D_Arme_Notes": "Référence canonique H0D Catalogue : Lame courte de fosse. Dégâts et traits validés par le MJ, propriétés techniques usuelles depuis H0D_Arme v3.0. Prix et recette non définis : pas d'achat ou de génération en stock sans arbitrage. Génération manuelle MJ, hors commerce et hors tirages aléatoires."
       },
       "catalogue": {
-        "categorie": "Arme de faction — définition partiellement consolidée",
-        "statut": "donnees_mj_consolidees_import_bloque",
+        "categorie": "Arme de faction",
+        "statut": "validee_mj_generation_manuelle",
         "prix_ressources": null,
         "valeur_troc": null,
         "visible_au_stock_standard": false,
         "generable_stock_aleatoire": false,
-        "pret_pour_builder": false,
+        "pret_pour_builder": true,
         "tier_statut": "minimum technique du format, palier de jeu non déterminé",
         "etiquettes": [
           "arme",
-          "donnees_validees_partielles",
+          "arme_faction",
+          "arme_faction_consolidee_2026_11_22",
+          "generation_mj_validee",
           "hors_stock",
-          "a_completer_sans_invention"
+          "economie_a_arbitrer",
+          "effets_speciaux_manuels"
         ],
-        "champs_non_definis": "Les champs CSB absents de props n'ont pas été validés : ne pas substituer les valeurs par défaut du Builder.",
+        "champs_non_definis": "Prix en ressources, recette, disponibilité commerciale et paramètres d'alimentation des variantes solaires : non déterminés. Ces éléments n'empêchent pas la génération manuelle MJ ; ils empêchent la mise en vente et l'automatisation non validée.",
         "references_source": [
           "h0d-faction-builder:data/pillards-rouges.json — Sang-neuf Rouge : Lame courte de fosse ; Conducteur de ferraille : Machette courte"
         ],
@@ -166,6 +215,13 @@
           "encombrement": "Calibrage comparatif autorisé par le MJ",
           "references_existantes": "Hache de récupération du Conseil (1d8, 1 main, 1 charge) ; Lance de chasse courte (1d8, 1 main, 1 charge)",
           "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
+        },
+        "generation_mj": {
+          "statut": "autorisee",
+          "date": "2026-12-07",
+          "raison": "Données de combat validées ; champs d'inventaire neutres renseignés selon les conventions de H0D_Arme v3.0. La génération n'exige pas de prix ni de recette.",
+          "restrictions": "Hors stocks standard/aléatoires ; prix absent, aucun coût gratuit supposé ; aucun déploiement automatique sur les PNJ ou dans les inventaires de joueurs.",
+          "limites": "L'effet Feu des lames solaires reste manuel ; la consommation de cellule n'est pas définie. Divergences d'actions de PNJ inchangées."
         }
       }
     },
@@ -199,24 +255,41 @@
         "H0D_Arme_Mains": "1",
         "H0D_Arme_Encombrement": "1",
         "H0D_Arme_Critique_Seuil": "20",
-        "H0D_Arme_Critique_Multiplicateur": "2"
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Bonus_Degats": "0",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Origine": "Culte du Renouveau",
+        "H0D_Arme_Notes": "Référence canonique H0D Catalogue : Lame silencieuse. Dégâts et traits validés par le MJ, propriétés techniques usuelles depuis H0D_Arme v3.0. Prix et recette non définis : pas d'achat ou de génération en stock sans arbitrage. Génération manuelle MJ, hors commerce et hors tirages aléatoires."
       },
       "catalogue": {
-        "categorie": "Arme de faction — définition partiellement consolidée",
-        "statut": "donnees_mj_consolidees_import_bloque",
+        "categorie": "Arme de faction",
+        "statut": "validee_mj_generation_manuelle",
         "prix_ressources": null,
         "valeur_troc": null,
         "visible_au_stock_standard": false,
         "generable_stock_aleatoire": false,
-        "pret_pour_builder": false,
+        "pret_pour_builder": true,
         "tier_statut": "minimum technique du format, palier de jeu non déterminé",
         "etiquettes": [
           "arme",
-          "donnees_validees_partielles",
+          "arme_faction",
+          "arme_faction_consolidee_2026_11_22",
+          "generation_mj_validee",
           "hors_stock",
-          "a_completer_sans_invention"
+          "economie_a_arbitrer",
+          "effets_speciaux_manuels"
         ],
-        "champs_non_definis": "Les champs CSB absents de props n'ont pas été validés : ne pas substituer les valeurs par défaut du Builder.",
+        "champs_non_definis": "Prix en ressources, recette, disponibilité commerciale et paramètres d'alimentation des variantes solaires : non déterminés. Ces éléments n'empêchent pas la génération manuelle MJ ; ils empêchent la mise en vente et l'automatisation non validée.",
         "references_source": [
           "h0d-faction-builder:data/culte-renouveau.json — Traqueur-Assassin : Lame silencieuse"
         ],
@@ -236,6 +309,13 @@
           "encombrement": "Calibrage comparatif autorisé par le MJ",
           "references_existantes": "Hache de récupération du Conseil (1d8, 1 main, 1 charge) ; type Secret ne suffit pas à lui attribuer le trait Léger ou 0 charge",
           "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
+        },
+        "generation_mj": {
+          "statut": "autorisee",
+          "date": "2026-12-07",
+          "raison": "Données de combat validées ; champs d'inventaire neutres renseignés selon les conventions de H0D_Arme v3.0. La génération n'exige pas de prix ni de recette.",
+          "restrictions": "Hors stocks standard/aléatoires ; prix absent, aucun coût gratuit supposé ; aucun déploiement automatique sur les PNJ ou dans les inventaires de joueurs.",
+          "limites": "L'effet Feu des lames solaires reste manuel ; la consommation de cellule n'est pas définie. Divergences d'actions de PNJ inchangées."
         }
       }
     },
@@ -269,24 +349,41 @@
         "H0D_Arme_Consommation_Munition": "0",
         "H0D_Arme_Portee": "0",
         "H0D_Arme_Type_Degats": "Tranchant",
-        "H0D_Arme_Encombrement": "2"
+        "H0D_Arme_Encombrement": "2",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Bonus_Degats": "0",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Origine": "Culte du Renouveau",
+        "H0D_Arme_Notes": "Référence canonique H0D Catalogue : Lame d’Inquisition. Dégâts et traits validés par le MJ, propriétés techniques usuelles depuis H0D_Arme v3.0. Prix et recette non définis : pas d'achat ou de génération en stock sans arbitrage. Génération manuelle MJ, hors commerce et hors tirages aléatoires."
       },
       "catalogue": {
-        "categorie": "Arme de faction — définition partiellement consolidée",
-        "statut": "donnees_mj_consolidees_import_bloque",
+        "categorie": "Arme de faction",
+        "statut": "validee_mj_generation_manuelle",
         "prix_ressources": null,
         "valeur_troc": null,
         "visible_au_stock_standard": false,
         "generable_stock_aleatoire": false,
-        "pret_pour_builder": false,
+        "pret_pour_builder": true,
         "tier_statut": "minimum technique du format, palier de jeu non déterminé",
         "etiquettes": [
           "arme",
-          "donnees_validees_partielles",
+          "arme_faction",
+          "arme_faction_consolidee_2026_11_22",
+          "generation_mj_validee",
           "hors_stock",
-          "a_completer_sans_invention"
+          "economie_a_arbitrer",
+          "effets_speciaux_manuels"
         ],
-        "champs_non_definis": "Les champs CSB absents de props n'ont pas été validés : ne pas substituer les valeurs par défaut du Builder.",
+        "champs_non_definis": "Prix en ressources, recette, disponibilité commerciale et paramètres d'alimentation des variantes solaires : non déterminés. Ces éléments n'empêchent pas la génération manuelle MJ ; ils empêchent la mise en vente et l'automatisation non validée.",
         "references_source": [
           "h0d-faction-builder:data/culte-renouveau.json — Inquisiteur : « Lame ou hallebarde d Inquisition » (alternative à clarifier, pas un synonyme automatique)"
         ],
@@ -312,6 +409,13 @@
           "encombrement": "Calibrage comparatif autorisé par le MJ",
           "references_existantes": "Lance de chasse longue (1d10, 2 mains, 2 charges, Lourd) ; Hache de carcasse (2 mains, 2 charges, Lourd)",
           "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
+        },
+        "generation_mj": {
+          "statut": "autorisee",
+          "date": "2026-12-07",
+          "raison": "Données de combat validées ; champs d'inventaire neutres renseignés selon les conventions de H0D_Arme v3.0. La génération n'exige pas de prix ni de recette.",
+          "restrictions": "Hors stocks standard/aléatoires ; prix absent, aucun coût gratuit supposé ; aucun déploiement automatique sur les PNJ ou dans les inventaires de joueurs.",
+          "limites": "L'effet Feu des lames solaires reste manuel ; la consommation de cellule n'est pas définie. Divergences d'actions de PNJ inchangées."
         }
       }
     },
@@ -347,24 +451,39 @@
         "H0D_Arme_Type_Degats": "Tranchant",
         "H0D_Arme_Encombrement": "1",
         "H0D_Arme_Critique_Seuil": "20",
-        "H0D_Arme_Critique_Multiplicateur": "2"
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Bonus_Degats": "0",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Origine": "Héritiers du Soleil",
+        "H0D_Arme_Notes": "Référence canonique H0D Catalogue : Lame solaire. Dégâts et traits validés par le MJ, propriétés techniques usuelles depuis H0D_Arme v3.0. Prix et recette non définis : pas d'achat ou de génération en stock sans arbitrage. Bonus Feu additionnel à appliquer manuellement, sans consommation de cellule fixée. Génération manuelle MJ, hors commerce et hors tirages aléatoires."
       },
       "catalogue": {
-        "categorie": "Arme de faction — définition partiellement consolidée",
-        "statut": "donnees_mj_consolidees_import_bloque",
+        "categorie": "Arme de faction",
+        "statut": "validee_mj_generation_manuelle",
         "prix_ressources": null,
         "valeur_troc": null,
         "visible_au_stock_standard": false,
         "generable_stock_aleatoire": false,
-        "pret_pour_builder": false,
+        "pret_pour_builder": true,
         "tier_statut": "minimum technique du format, palier de jeu non déterminé",
         "etiquettes": [
           "arme",
-          "donnees_validees_partielles",
+          "arme_faction",
+          "arme_faction_consolidee_2026_11_22",
+          "generation_mj_validee",
           "hors_stock",
-          "a_completer_sans_invention"
+          "economie_a_arbitrer",
+          "effets_speciaux_manuels"
         ],
-        "champs_non_definis": "Les champs CSB absents de props n'ont pas été validés : ne pas substituer les valeurs par défaut du Builder.",
+        "champs_non_definis": "Prix en ressources, recette, disponibilité commerciale et paramètres d'alimentation des variantes solaires : non déterminés. Ces éléments n'empêchent pas la génération manuelle MJ ; ils empêchent la mise en vente et l'automatisation non validée.",
         "references_source": [
           "h0d-faction-builder:data/heritiers-soleil.json — Capitaine solaire : Lame solaire"
         ],
@@ -394,6 +513,13 @@
           "encombrement": "Calibrage comparatif autorisé par le MJ",
           "references_existantes": "Hache de récupération du Conseil et Lance de chasse courte : armes de mêlée 1d8 à une main, charge 1 ; effet énergétique non compté comme une charge gratuite",
           "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
+        },
+        "generation_mj": {
+          "statut": "autorisee",
+          "date": "2026-12-07",
+          "raison": "Données de combat validées ; champs d'inventaire neutres renseignés selon les conventions de H0D_Arme v3.0. La génération n'exige pas de prix ni de recette.",
+          "restrictions": "Hors stocks standard/aléatoires ; prix absent, aucun coût gratuit supposé ; aucun déploiement automatique sur les PNJ ou dans les inventaires de joueurs.",
+          "limites": "L'effet Feu des lames solaires reste manuel ; la consommation de cellule n'est pas définie. Divergences d'actions de PNJ inchangées."
         }
       }
     },
@@ -436,24 +562,39 @@
         "H0D_Arme_Type_Degats": "Tranchant",
         "H0D_Arme_Encombrement": "2",
         "H0D_Arme_Critique_Seuil": "20",
-        "H0D_Arme_Critique_Multiplicateur": "2"
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Bonus_Degats": "0",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Recharge": "",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Origine": "Héritiers du Soleil",
+        "H0D_Arme_Notes": "Référence canonique H0D Catalogue : Lame solaire lourde. Dégâts et traits validés par le MJ, propriétés techniques usuelles depuis H0D_Arme v3.0. Prix et recette non définis : pas d'achat ou de génération en stock sans arbitrage. Bonus Feu additionnel à appliquer manuellement, sans consommation de cellule fixée. Génération manuelle MJ, hors commerce et hors tirages aléatoires."
       },
       "catalogue": {
-        "categorie": "Arme de faction — définition partiellement consolidée",
-        "statut": "donnees_mj_consolidees_import_bloque",
+        "categorie": "Arme de faction",
+        "statut": "validee_mj_generation_manuelle",
         "prix_ressources": null,
         "valeur_troc": null,
         "visible_au_stock_standard": false,
         "generable_stock_aleatoire": false,
-        "pret_pour_builder": false,
+        "pret_pour_builder": true,
         "tier_statut": "minimum technique du format, palier de jeu non déterminé",
         "etiquettes": [
           "arme",
-          "donnees_validees_partielles",
+          "arme_faction",
+          "arme_faction_consolidee_2026_11_22",
+          "generation_mj_validee",
           "hors_stock",
-          "a_completer_sans_invention"
+          "economie_a_arbitrer",
+          "effets_speciaux_manuels"
         ],
-        "champs_non_definis": "Les champs CSB absents de props n'ont pas été validés : ne pas substituer les valeurs par défaut du Builder.",
+        "champs_non_definis": "Prix en ressources, recette, disponibilité commerciale et paramètres d'alimentation des variantes solaires : non déterminés. Ces éléments n'empêchent pas la génération manuelle MJ ; ils empêchent la mise en vente et l'automatisation non validée.",
         "references_source": [
           "h0d-faction-builder:data/heritiers-soleil.json — Champion solaire / Archange : Lame solaire lourde"
         ],
@@ -484,15 +625,22 @@
           "encombrement": "Calibrage comparatif autorisé par le MJ",
           "references_existantes": "Lance de chasse longue (1d10, 2 mains, 2 charges, Lourd) ; Hache de carcasse (2 mains, 2 charges, Lourd)",
           "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
+        },
+        "generation_mj": {
+          "statut": "autorisee",
+          "date": "2026-12-07",
+          "raison": "Données de combat validées ; champs d'inventaire neutres renseignés selon les conventions de H0D_Arme v3.0. La génération n'exige pas de prix ni de recette.",
+          "restrictions": "Hors stocks standard/aléatoires ; prix absent, aucun coût gratuit supposé ; aucun déploiement automatique sur les PNJ ou dans les inventaires de joueurs.",
+          "limites": "L'effet Feu des lames solaires reste manuel ; la consommation de cellule n'est pas définie. Divergences d'actions de PNJ inchangées."
         }
       }
     }
   ],
   "a_valider": [
     "Distinguer les bonus personnels des PNJ des propriétés générales des armes ; l'action de Lame courte de fosse du Faction Builder (1d6+1) diffère de la valeur MJ consolidée (1d8+1).",
-    "Compléter uniquement à partir de sources vérifiées les champs CSB manquants ; toutes ces définitions restent non importables en attendant.",
+    "Les six lames sont désormais générables manuellement via Equipment Builder (v0.1.34), hors stock aléatoire ; tarifs et recettes restent à fixer pour une éventuelle commercialisation.",
     "Lame d’Inquisition : dégâts Tranchant validés le 7 décembre 2026 ; la formulation source « lame ou hallebarde » ne démontre toujours pas une équivalence.",
     "Lames solaires : type physique Tranchant validé le 7 décembre 2026 ; bonus Feu connu mais gestion technique et éventuelles cellules non définies.",
-    "Mains, encombrements et critiques des six lames fixés le 7 décembre 2026 ; autres champs CSB propres aux armes et alimentation des variantes solaires à contrôler avant de débloquer l'import Builder."
+    "Mains, encombrements, critiques et champs CSB neutres des six lames sont fixés ; import manuel MJ débloqué. Gestion de cellules énergétiques solaires et économie restent à définir si nécessaire."
   ]
 }
