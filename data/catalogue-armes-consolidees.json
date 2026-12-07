@@ -1,7 +1,7 @@
 {
   "format": "H0D_EQUIPMENT_CATALOG",
   "formatVersion": 1,
-  "version": "0.1.32",
+  "version": "0.1.33",
   "source_documents": [
     "Validations MJ de « Loot & améliorations » (novembre 2026)",
     "freeberserk/h0d-faction-builder/data/caravanes-libres.json",
@@ -25,6 +25,13 @@
       "source": "Décision générale du MJ le 7 décembre 2026",
       "application": "Pour toute lame existante ou intégrée ultérieurement, renseigner H0D_Arme_Type_Degats=Tranchant. Les dégâts élémentaires supplémentaires restent inchangés.",
       "restriction": "N'assimile pas arbitrairement à une lame un autre type d'arme, et ne modifie pas les archives historiques ni les actions de PNJ."
+    },
+    "calibrage_mains_critiques_encombrement": {
+      "source": "Décision MJ du 7 décembre 2026 ; comparaisons avec les armes présentes dans Catalogue 0.1.32",
+      "critique": "20/×2 pour toutes les six lames consolidées",
+      "mains": "Lames courtes et silencieuse : une main ; armes restantes : nombres de mains déjà validés, inchangés",
+      "encombrement": "1 charge pour les quatre lames à une main ; 2 charges pour les deux grandes lames à deux mains",
+      "restriction": "Ce calibrage ne fixe ni prix, ni recette, ni alimentation, ni prérequis Lourd ; il ne rend pas les Items incomplets générables."
     }
   },
   "definitions": [
@@ -45,7 +52,11 @@
         "H0D_Arme_Carac_Degats": "FOR",
         "H0D_Arme_Mode_Munition": "Aucune",
         "H0D_Arme_Consommation_Munition": "0",
-        "H0D_Arme_Portee": "0"
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Mains": "1",
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -79,6 +90,13 @@
           "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
           "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
           "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        },
+        "validation_mains_critiques_encombrement": {
+          "date": "2026-12-07",
+          "validation_mj": "Critique 20/×2 sur toutes les six lames ; Lame courte, Lame courte de fosse et Lame silencieuse : une main ; autres nombres de mains déjà connus, conservés",
+          "encombrement": "Calibrage comparatif autorisé par le MJ",
+          "references_existantes": "Hache de récupération du Conseil (1d8, 1 main, 1 charge) ; Lance de chasse courte (1d8, 1 main, 1 charge)",
+          "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
         }
       }
     },
@@ -100,7 +118,11 @@
         "H0D_Arme_Carac_Degats": "FOR",
         "H0D_Arme_Mode_Munition": "Aucune",
         "H0D_Arme_Consommation_Munition": "0",
-        "H0D_Arme_Portee": "0"
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Mains": "1",
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -137,6 +159,13 @@
           "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
           "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
           "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        },
+        "validation_mains_critiques_encombrement": {
+          "date": "2026-12-07",
+          "validation_mj": "Critique 20/×2 sur toutes les six lames ; Lame courte, Lame courte de fosse et Lame silencieuse : une main ; autres nombres de mains déjà connus, conservés",
+          "encombrement": "Calibrage comparatif autorisé par le MJ",
+          "references_existantes": "Hache de récupération du Conseil (1d8, 1 main, 1 charge) ; Lance de chasse courte (1d8, 1 main, 1 charge)",
+          "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
         }
       }
     },
@@ -166,7 +195,11 @@
         "H0D_Arme_Carac_Degats": "FOR",
         "H0D_Arme_Mode_Munition": "Aucune",
         "H0D_Arme_Consommation_Munition": "0",
-        "H0D_Arme_Portee": "0"
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Mains": "1",
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -196,6 +229,13 @@
           "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
           "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
           "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        },
+        "validation_mains_critiques_encombrement": {
+          "date": "2026-12-07",
+          "validation_mj": "Critique 20/×2 sur toutes les six lames ; Lame courte, Lame courte de fosse et Lame silencieuse : une main ; autres nombres de mains déjà connus, conservés",
+          "encombrement": "Calibrage comparatif autorisé par le MJ",
+          "references_existantes": "Hache de récupération du Conseil (1d8, 1 main, 1 charge) ; type Secret ne suffit pas à lui attribuer le trait Léger ou 0 charge",
+          "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
         }
       }
     },
@@ -228,7 +268,8 @@
         "H0D_Arme_Mode_Munition": "Aucune",
         "H0D_Arme_Consommation_Munition": "0",
         "H0D_Arme_Portee": "0",
-        "H0D_Arme_Type_Degats": "Tranchant"
+        "H0D_Arme_Type_Degats": "Tranchant",
+        "H0D_Arme_Encombrement": "2"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -264,6 +305,13 @@
           "date": "2026-12-07",
           "source": "Arbitrage explicite du MJ en conversation",
           "portee": "Lame d’Inquisition uniquement ; aucun effet sur la variante hallebarde non rapprochée."
+        },
+        "validation_mains_critiques_encombrement": {
+          "date": "2026-12-07",
+          "validation_mj": "Critique 20/×2 sur toutes les six lames ; Lame courte, Lame courte de fosse et Lame silencieuse : une main ; autres nombres de mains déjà connus, conservés",
+          "encombrement": "Calibrage comparatif autorisé par le MJ",
+          "references_existantes": "Lance de chasse longue (1d10, 2 mains, 2 charges, Lourd) ; Hache de carcasse (2 mains, 2 charges, Lourd)",
+          "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
         }
       }
     },
@@ -296,7 +344,10 @@
             "H0D_Arme_Trait_Note": "Trait descriptif validé. Bonus Feu appliqué par l'effet spécial, pas automatiquement par le trait."
           }
         },
-        "H0D_Arme_Type_Degats": "Tranchant"
+        "H0D_Arme_Type_Degats": "Tranchant",
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -336,6 +387,13 @@
           "date": "2026-12-07",
           "source": "Décision MJ : toutes les lames sont tranchantes",
           "portee": "Dégâts physiques uniquement, bonus Feu inchangé."
+        },
+        "validation_mains_critiques_encombrement": {
+          "date": "2026-12-07",
+          "validation_mj": "Critique 20/×2 sur toutes les six lames ; Lame courte, Lame courte de fosse et Lame silencieuse : une main ; autres nombres de mains déjà connus, conservés",
+          "encombrement": "Calibrage comparatif autorisé par le MJ",
+          "references_existantes": "Hache de récupération du Conseil et Lance de chasse courte : armes de mêlée 1d8 à une main, charge 1 ; effet énergétique non compté comme une charge gratuite",
+          "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
         }
       }
     },
@@ -375,7 +433,10 @@
         "H0D_Arme_Mode_Munition": "Aucune",
         "H0D_Arme_Consommation_Munition": "0",
         "H0D_Arme_Portee": "0",
-        "H0D_Arme_Type_Degats": "Tranchant"
+        "H0D_Arme_Type_Degats": "Tranchant",
+        "H0D_Arme_Encombrement": "2",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -416,6 +477,13 @@
           "date": "2026-12-07",
           "source": "Décision MJ : toutes les lames sont tranchantes",
           "portee": "Dégâts physiques uniquement, bonus Feu inchangé."
+        },
+        "validation_mains_critiques_encombrement": {
+          "date": "2026-12-07",
+          "validation_mj": "Critique 20/×2 sur toutes les six lames ; Lame courte, Lame courte de fosse et Lame silencieuse : une main ; autres nombres de mains déjà connus, conservés",
+          "encombrement": "Calibrage comparatif autorisé par le MJ",
+          "references_existantes": "Lance de chasse longue (1d10, 2 mains, 2 charges, Lourd) ; Hache de carcasse (2 mains, 2 charges, Lourd)",
+          "regle": "1 charge pour lames à une main 1d8 ; 2 charges pour grandes lames à deux mains ; sans attribuer automatiquement un nouveau trait de légèreté"
         }
       }
     }
@@ -425,6 +493,6 @@
     "Compléter uniquement à partir de sources vérifiées les champs CSB manquants ; toutes ces définitions restent non importables en attendant.",
     "Lame d’Inquisition : dégâts Tranchant validés le 7 décembre 2026 ; la formulation source « lame ou hallebarde » ne démontre toujours pas une équivalence.",
     "Lames solaires : type physique Tranchant validé le 7 décembre 2026 ; bonus Feu connu mais gestion technique et éventuelles cellules non définies.",
-    "Restent non renseignés : mains pour les lames courtes, encombrements, critiques sauf Lame d'Inquisition ; pas de déblocage Builder sans examen des champs restants."
+    "Mains, encombrements et critiques des six lames fixés le 7 décembre 2026 ; autres champs CSB propres aux armes et alimentation des variantes solaires à contrôler avant de débloquer l'import Builder."
   ]
 }
