@@ -419,7 +419,7 @@ assert.equal(sennAmmo.nom_pour_la_scene,"Flèches renforcées ×5");
 
 const personalKeys = new Set(councilHammer.map(d=>d.key));
 const weapons=defs.filter(d=>d.kind==="weapon" && !personalKeys.has(d.key) && d.key!=="lance-de-chasse-longue" && d.catalogue?.statut==="integree_v015");
-assert.equal(defs.filter(d=>d.kind==="weapon").length,50);
+assert.equal(defs.filter(d=>d.kind==="weapon").length,53);
 assert.equal(weapons.length,28);
 const expected={ "dent-ambre":11,"caravanes-libres":3,"pillards-rouges":8,"culte-renouveau":2,"heritiers-soleil":4 };
 for(const [origin,count] of Object.entries(expected)) assert.equal(weapons.filter(w=>w.originKey===origin).length,count);
@@ -625,7 +625,16 @@ for(const d of external.candidates){
  assert.ok(["weapon","armor","object","resource"].includes(d.kind),d.key);
  assert.ok(d.sourceProps&&typeof d.sourceProps==="object"&&!Array.isArray(d.sourceProps),d.key);
  assert.ok(d.sourceFile&&d.sourceRef&&d.originRepo,d.key+": provenance requise");
- assert.ok(!knownKeys.has(d.key),d.key+": ne doit pas être déjà dans le runtime Catalogue");
+ // Rapport de novembre historique ; trois références promues en décembre conservent leur traçabilité.
+ const promuesDecembre=new Set(["lance-courte","hache-ferraille","dague-rituelle"]);
+ if(promuesDecembre.has(d.key)){
+   const item=defs.find(x=>x.key===d.key);
+   assert.ok(item&&item.kind==="weapon");
+   assert.ok(item.catalogue.etiquettes.includes("arme_historique_2026_12_07"));
+   assert.ok(item.catalogue.references_source.some(ref=>ref.includes(d.key)));
+ }else{
+   assert.ok(!knownKeys.has(d.key),d.key+": aucune promotion non auditée");
+ }
  assert.ok(!externalKeys.has(d.key),d.key+": doublon dans l'audit");
  externalKeys.add(d.key);
 }
@@ -767,3 +776,31 @@ assert.equal(dByKey["lame-solaire"].props.H0D_Arme_Element,"Feu");
 assert.equal(dByKey["lame-solaire-lourde"].props.H0D_Arme_Element,"Feu");
 assert.equal(dByKey["lame-solaire"].catalogue.degats_elementaires_valides,"1d6 Feu");
 assert.equal(dByKey["lame-solaire-lourde"].catalogue.degats_elementaires_valides,"1d8 Feu");
+
+// v0.1.35 — Trois armes historiques structurées, générables pour le MJ et exclues des stocks.
+const nouvellesMelee=load("data/catalogue-armes-historiques-v1.json");
+assert.equal(nouvellesMelee.version,"0.1.35");
+const expectedNouvelles={"lance-courte":["1d6","0","Perforant","1"],"hache-ferraille":["1d6","1","Tranchant","1"],"dague-rituelle":["1d4","1","Perforant","0"]};
+assert.deepEqual(nouvellesMelee.definitions.map(d=>d.key),Object.keys(expectedNouvelles));
+for(const d of nouvellesMelee.definitions){
+  const [deg,bonus,type,charge]=expectedNouvelles[d.key];
+  assert.equal(d.kind,"weapon");
+  assert.equal(d.templateKey,"item-arme");
+  assert.equal(d.props.H0D_Arme_Degats,deg);
+  assert.equal(d.props.H0D_Arme_Bonus_Degats,bonus);
+  assert.equal(d.props.H0D_Arme_Type_Degats,type);
+  assert.equal(d.props.H0D_Arme_Encombrement,charge);
+  assert.equal(d.props.H0D_Arme_Mains,"1");
+  assert.equal(d.props.H0D_Arme_Critique_Seuil,"20");
+  assert.equal(d.props.H0D_Arme_Critique_Multiplicateur,"2");
+  assert.equal(d.props.H0D_Arme_Carac_Degats,"FOR");
+  assert.equal(d.props.H0D_Arme_Mode_Munition,"Aucune");
+  assert.equal(d.props.H0D_Arme_Consommation_Munition,"0");
+  assert.equal(d.props.H0D_Arme_Cout,"");
+  assert.equal(d.catalogue.prix_ressources,null);
+  assert.equal(d.catalogue.pret_pour_builder,true);
+  assert.equal(d.catalogue.visible_au_stock_standard,false);
+  assert.equal(d.catalogue.generable_stock_aleatoire,false);
+  assert.ok(d.catalogue.references_source.length>0);
+  assert.ok(d.catalogue.normalisation_template);
+}
