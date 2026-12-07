@@ -1,3 +1,13 @@
+## v0.1.34 — Six lames désormais générables manuellement (7 décembre 2026)
+
+**Correctif du chantier** : les six lames (Lame courte, Lame courte de fosse, Lame silencieuse, Lame d'Inquisition, Lame solaire, Lame solaire lourde) possédaient déjà les caractéristiques de combat nécessaires, mais le verrou `pret_pour_builder:false` empêchait artificiellement leur génération par Equipment Builder.
+
+Leurs définitions contiennent maintenant des valeurs techniques **neutres** conformes au template `H0D_Arme v3.0` : bonus d'attaque 0, bonus de dégâts 0 sauf Lame de fosse +1 déjà validé, états inactif/non équipé, emplacement PJ, aucune recharge ou munition en mêlée, tableau de traits vide si aucun trait. La case de valeur d'arme est **vide** (pas `0`), et les **prix en ressources restent `null`**. Les bonus et traits de combat validés sont inchangés.
+
+**Les six armes sont désormais `pret_pour_builder:true`** et peuvent être créées individuellement par le MJ avec Equipment Builder, mais restent **`visible_au_stock_standard:false` et `generable_stock_aleatoire:false`**. Elles ne s'ajoutent pas aux offres marchandes ni aux tirages aléatoires. L'effet Feu des lames solaires reste décrit, non automatisé ; aucune consommation de cellule non définie n'est inventée. Aucun Actor, inventaire de joueur ou Item Foundry existant n'est migré ou remplacé automatiquement.
+
+Les précédentes sections v0.1.29 à v0.1.33 décrivent l'état **historique** de ces six armes avant ce déblocage.
+
 ## v0.1.33 — Lames : mains, critiques, encombrement (7 décembre 2026)
 
 Le MJ valide un **critique 20/×2 pour les six lames** et **une main pour Lame courte, Lame courte de fosse et Lame silencieuse**. Les autres prises en main (Lame d’Inquisition 2 mains, Lame solaire 1 main, Lame solaire lourde 2 mains) sont conservées.
