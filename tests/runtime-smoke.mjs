@@ -48,6 +48,9 @@ assert.equal(api.resolveDefinition({name:"Couteau de dépeçage",kind:"weapon"})
 assert.equal(api.resolveDefinition({name:"COUTEAU DE DEPECAGE",kind:"weapon"}).status,"name");
 assert.equal(api.resolveDefinition({name:"Couteau de contrat dissimulé",kind:"weapon"}).key,"lame-masquee");
 assert.equal(api.getDefinition("lame-courte-de-fosse").catalogue.pret_pour_builder,false);
+assert.equal(api.getDefinition("lame-courte").props.H0D_Arme_Carac_Attaque,"aucune");
+assert.equal(api.getDefinition("lame-solaire").props.H0D_Arme_Traits_Table["0"].H0D_Arme_Trait_Perso,"Énergétique");
+assert.equal(api.getDefinition("lame-solaire-lourde").props.H0D_Arme_Traits_Table["1"].H0D_Arme_Trait_Perso,"Énergétique");
 assert.ok(!api.getStockEligibleDefinitions().some(d=>d.key==="lame-courte-de-fosse"));
 assert.equal(api.resolveDefinition({key:"couteau-de-depecage",kind:"armor"}).status,"kind-mismatch");
 assert.equal(api.resolveDefinition({name:"Inconnu sans correspondance",kind:"weapon"}).status,"missing");

@@ -117,3 +117,9 @@ Voir aussi la liste `a_valider` conservée dans `data/catalogue-objets-artefacts
 - `Lame d’Inquisition` : type de dégâts physiques non fixé ; source « Lame ou hallebarde d'Inquisition » ne prouve pas une équivalence.
 - `Lame solaire` / `Lame solaire lourde` : dés physiques et dés Feu retenus ; nature physique, gestion d'énergie et autres champs CSB non finalisés.
 - Principe ELYSIUM : +1d6 électrique sur arme standard, identique pour protocoles 9 et 10, non automatisé.
+
+## Armes — convention technique confirmée (v0.1.30)
+
+- `H0D_Arme v3.0` : pour une arme en catégorie `melee`, `Carac_Attaque=aucune` déclenche la FOR automatiquement (tooltip de la liste de choix). Le bonus aux dégâts physiques est FOR normale selon le canon.
+- Les deux lames solaires disposent désormais du trait descriptif `Énergétique` au format `autre` / `Perso`, sans bonus technique en plus du Feu déjà écrit dans l'effet spécial.
+- Champs non arbitrés : mains des lames courtes, encombrements, critiques hors Inquisition, types physiques Inquisition et solaires, les éventuels détails énergétiques. Toutes les six restent `pret_pour_builder:false`.
