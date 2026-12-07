@@ -1,7 +1,7 @@
 {
   "format": "H0D_EQUIPMENT_CATALOG",
   "formatVersion": 1,
-  "version": "0.1.31",
+  "version": "0.1.32",
   "source_documents": [
     "Validations MJ de « Loot & améliorations » (novembre 2026)",
     "freeberserk/h0d-faction-builder/data/caravanes-libres.json",
@@ -19,7 +19,13 @@
       "limite": "Principe de modification, pas de nouvel Item d'arme inventé. Les anciennes fiches lame-blanche et lame-blanche-legere du Builder ne sont pas modifiées ni assimilées automatiquement.",
       "statut": "Conservé comme contrainte de consolidation, pas encore automatisé."
     },
-    "trait_energetique_technique": "Le template H0D_Arme v3.0 prévoit le choix « autre » et le champ Perso : les deux lames solaires emploient ce chemin pour afficher le trait validé Énergétique, sans automatisation supplémentaire."
+    "trait_energetique_technique": "Le template H0D_Arme v3.0 prévoit le choix « autre » et le champ Perso : les deux lames solaires emploient ce chemin pour afficher le trait validé Énergétique, sans automatisation supplémentaire.",
+    "regle_types_degats_lames": {
+      "regle": "Toutes les armes de type lame infligent des dégâts physiques Tranchant.",
+      "source": "Décision générale du MJ le 7 décembre 2026",
+      "application": "Pour toute lame existante ou intégrée ultérieurement, renseigner H0D_Arme_Type_Degats=Tranchant. Les dégâts élémentaires supplémentaires restent inchangés.",
+      "restriction": "N'assimile pas arbitrairement à une lame un autre type d'arme, et ne modifie pas les archives historiques ni les actions de PNJ."
+    }
   },
   "definitions": [
     {
@@ -289,7 +295,8 @@
             "H0D_Arme_Trait_Parametre": "Aucun",
             "H0D_Arme_Trait_Note": "Trait descriptif validé. Bonus Feu appliqué par l'effet spécial, pas automatiquement par le trait."
           }
-        }
+        },
+        "H0D_Arme_Type_Degats": "Tranchant"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -314,7 +321,7 @@
         "traits_valides": [
           "Énergétique"
         ],
-        "type_degats_physiques_statut": "Non précisé : ne pas supposer Tranchant ni un autre type.",
+        "type_degats_physiques_statut": "VALIDÉ MJ le 7 décembre 2026 : Tranchant (règle commune à toutes les lames).",
         "technique_standard_validee": {
           "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
           "attaque": "Mêlée utilise FOR automatiquement si Carac. attaque = Aucune",
@@ -323,7 +330,13 @@
           "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
           "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
         },
-        "trait_energetique_rendu": "H0D_Arme v3.0 ne propose pas de trait normalisé Énergétique : utiliser Autre / personnalisé, texte Énergétique. Bonus Feu conservé exclusivement dans l'effet spécial, sans double application."
+        "trait_energetique_rendu": "H0D_Arme v3.0 ne propose pas de trait normalisé Énergétique : utiliser Autre / personnalisé, texte Énergétique. Bonus Feu conservé exclusivement dans l'effet spécial, sans double application.",
+        "validation_type_degats": {
+          "valeur": "Tranchant",
+          "date": "2026-12-07",
+          "source": "Décision MJ : toutes les lames sont tranchantes",
+          "portee": "Dégâts physiques uniquement, bonus Feu inchangé."
+        }
       }
     },
     {
@@ -361,7 +374,8 @@
         "H0D_Arme_Carac_Degats": "FOR",
         "H0D_Arme_Mode_Munition": "Aucune",
         "H0D_Arme_Consommation_Munition": "0",
-        "H0D_Arme_Portee": "0"
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Type_Degats": "Tranchant"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -387,7 +401,7 @@
           "Énergétique",
           "Lourd"
         ],
-        "type_degats_physiques_statut": "Non précisé : ne pas supposer Tranchant ni un autre type.",
+        "type_degats_physiques_statut": "VALIDÉ MJ le 7 décembre 2026 : Tranchant (règle commune à toutes les lames).",
         "technique_standard_validee": {
           "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
           "attaque": "Mêlée utilise FOR automatiquement si Carac. attaque = Aucune",
@@ -396,7 +410,13 @@
           "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
           "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
         },
-        "trait_energetique_rendu": "H0D_Arme v3.0 ne propose pas de trait normalisé Énergétique : utiliser Autre / personnalisé, texte Énergétique. Bonus Feu conservé exclusivement dans l'effet spécial, sans double application."
+        "trait_energetique_rendu": "H0D_Arme v3.0 ne propose pas de trait normalisé Énergétique : utiliser Autre / personnalisé, texte Énergétique. Bonus Feu conservé exclusivement dans l'effet spécial, sans double application.",
+        "validation_type_degats": {
+          "valeur": "Tranchant",
+          "date": "2026-12-07",
+          "source": "Décision MJ : toutes les lames sont tranchantes",
+          "portee": "Dégâts physiques uniquement, bonus Feu inchangé."
+        }
       }
     }
   ],
@@ -404,7 +424,7 @@
     "Distinguer les bonus personnels des PNJ des propriétés générales des armes ; l'action de Lame courte de fosse du Faction Builder (1d6+1) diffère de la valeur MJ consolidée (1d8+1).",
     "Compléter uniquement à partir de sources vérifiées les champs CSB manquants ; toutes ces définitions restent non importables en attendant.",
     "Lame d’Inquisition : dégâts Tranchant validés le 7 décembre 2026 ; la formulation source « lame ou hallebarde » ne démontre toujours pas une équivalence.",
-    "Lames solaires : type physique non fixé ; bonus Feu connu mais intégration technique et éventuelles cellules non définies.",
-    "Restent non renseignés : mains pour les lames courtes, encombrements, critiques sauf Lame d'Inquisition, types physiques des lames solaires ; pas de déblocage Builder sans ces arbitrages."
+    "Lames solaires : type physique Tranchant validé le 7 décembre 2026 ; bonus Feu connu mais gestion technique et éventuelles cellules non définies.",
+    "Restent non renseignés : mains pour les lames courtes, encombrements, critiques sauf Lame d'Inquisition ; pas de déblocage Builder sans examen des champs restants."
   ]
 }
