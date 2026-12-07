@@ -1,3 +1,11 @@
+## v0.1.33 — Lames : mains, critiques, encombrement (7 décembre 2026)
+
+Le MJ valide un **critique 20/×2 pour les six lames** et **une main pour Lame courte, Lame courte de fosse et Lame silencieuse**. Les autres prises en main (Lame d’Inquisition 2 mains, Lame solaire 1 main, Lame solaire lourde 2 mains) sont conservées.
+
+L'encombrement est calibré avec l'autorisation du MJ à partir des armes canoniques déjà présentes : **1 charge pour les quatre lames à une main ; 2 charges pour les deux grandes lames à deux mains**. Points de comparaison : Hache de récupération (1d8, 1 main, charge 1), Lance de chasse courte (1d8, 1 main, charge 1), Lance de chasse longue (1d10, 2 mains, charge 2, Lourd) et Hache de carcasse (2 mains, charge 2, Lourd). Chaque fiche conserve le détail de ses références de calibrage.
+
+Les six entrées restent **hors stock et non importables** (`pret_pour_builder:false`) en attendant la revue des autres champs CSB et, pour les lames solaires, de la gestion éventuelle de l'énergie. Les dégâts et traits validés restent inchangés ; aucune mise à jour des armes actuellement présentes sur des acteurs Foundry.
+
 ## v0.1.32 — Règle générale MJ : toutes les lames sont tranchantes (7 décembre 2026)
 
 **Décision permanente : toutes les armes de type lame infligent des dégâts physiques Tranchant.** Les huit références d'armes contenant « Lame » actuellement indexées dans H0D Catalogue respectent cette règle. Les deux seules fiches dont le type physique était absent, `lame-solaire` et `lame-solaire-lourde`, ont été complétées avec `H0D_Arme_Type_Degats = Tranchant` ; leurs bonus de **+1d6 Feu** et **+1d8 Feu** sont inchangés.
