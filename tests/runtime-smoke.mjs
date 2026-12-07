@@ -42,7 +42,7 @@ await api.whenReady();
 const s=api.getStatus();
 assert.equal(s.version,manifest.version);
 assert.equal(api.version,manifest.version);
-assert.equal(s.references,278);
+assert.equal(s.references,281);
 assert.equal(api.resolveDefinition({key:"couteau-de-depecage",kind:"weapon"}).status,"key");
 assert.equal(api.resolveDefinition({name:"Couteau de dépeçage",kind:"weapon"}).key,"couteau-de-depecage");
 assert.equal(api.resolveDefinition({name:"COUTEAU DE DEPECAGE",kind:"weapon"}).status,"name");
@@ -72,10 +72,10 @@ assert.ok(api.getStockEligibleDefinitions().every(x=>x.catalogue.generable_stock
 assert.ok(!api.getStockEligibleDefinitions().some(x=>x.catalogue.pret_pour_builder===false));
 
 assert.equal(s.stocks,1);
-assert.equal(s.protected,143);
+assert.equal(s.protected,146);
 assert.equal(s.bridge.added,134); // 16 nouvelles ressources standard.
 assert.equal(s.bridge.skipped,1);
-assert.equal(s.bridge.protected,143);
+assert.equal(s.bridge.protected,146);
 assert.equal(builder.getDefinition("billes-de-fuite").name,"DÉFINITION EXISTANTE À PRÉSERVER");
 assert.equal(api.getStockResolved("longue-corde-senn-p03").offres.length,21);
 assert.equal(api.getRecipes().length,80);
@@ -94,7 +94,7 @@ assert.equal(builder.getDefinition("crochet-de-sauvetage-caravanier").props.H0D_
 assert.equal(api.getRecipes({includeRestricted:true}).length,80);
 assert.equal(api.getRecipes({includeRestricted:false}).length,37);
 assert.equal(api.getDefinitions({kind:"weapon",includeRestricted:false}).length,13);
-assert.equal(api.getDefinitions({kind:"weapon",includeRestricted:true}).length,50);
+assert.equal(api.getDefinitions({kind:"weapon",includeRestricted:true}).length,53);
 assert.equal(api.getDefinition("marteau-de-brok").props.H0D_Arme_Degats,"1d8");
 assert.equal(api.getDefinition("marteau-de-brok").props.H0D_Arme_Traits_Table["0"].H0D_Arme_Trait_Type,"outil");
 assert.ok(!api.getStockEligibleDefinitions().some(d=>d.key==="marteau-de-brok"));
@@ -200,6 +200,23 @@ for(const key of lamesManuelles){
  assert.equal(builder.getDefinition(key).props.H0D_Arme_Cout,"");
 }
 
+// v0.1.35 — Les nouvelles armes sont générables manuellement, sans éligibilité au stock.
+const nouvellesMeleeKeys=["lance-courte","hache-ferraille","dague-rituelle"];
+for(const key of nouvellesMeleeKeys){
+ const d=api.getDefinition(key);
+ assert.equal(d.catalogue.pret_pour_builder,true);
+ assert.equal(d.catalogue.visible_au_stock_standard,false);
+ assert.ok(!api.getStockEligibleDefinitions().some(x=>x.key===key));
+ assert.ok(!builder.getDefinition(key));
+}
+const importNouvelles=api.syncSelectedToEquipmentBuilder(nouvellesMeleeKeys);
+assert.equal(importNouvelles.added,3);
+assert.equal(importNouvelles.errors.length,0);
+for(const key of nouvellesMeleeKeys){
+ assert.equal(builder.getDefinition(key).key,key);
+ assert.equal(builder.getDefinition(key).props.H0D_Arme_Cout,"");
+}
+
 // Plans ECHO : consultables mais interdits au Builder, y compris en mode includeRestricted.
 const plans=api.getDefinitions({originKey:"forge-echo"});
 assert.equal(plans.length,19);
@@ -223,7 +240,7 @@ assert.ok(denied.errors.length);
 const noOp=api.syncToEquipmentBuilder();
 assert.equal(noOp.added,0);
 assert.equal(noOp.skipped,135);
-assert.equal(noOp.protected,143);
+assert.equal(noOp.protected,146);
 
 // Robustesse: modifications client n'affectent pas l'état du catalogue.
 const original=api.getDefinition("rations-2-jours");
@@ -233,5 +250,5 @@ assert.notEqual(api.getDefinition("rations-2-jours").name,"MUTÉ");
 const after=api.syncToEquipmentBuilder();
 assert.equal(after.added,0);
 assert.equal(after.skipped,135);
-assert.equal(after.protected,143);
-console.log("OK — API Foundry simulée, 278 références, 50 armes, 41 munitions concernées, 21 offres, 80 fabrications (37 standards), 80 protégées, import non destructif, aucun doublon.");
+assert.equal(after.protected,146);
+console.log("OK — API Foundry simulée, 281 références, 53 armes, 41 munitions concernées, 21 offres, 80 fabrications (37 standards), import manuel sécurisé, aucun doublon.");
