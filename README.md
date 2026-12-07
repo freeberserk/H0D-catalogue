@@ -1,3 +1,9 @@
+## v0.1.31 — Lame d’Inquisition : type Tranchant validé (7 décembre 2026)
+
+Le MJ valide **Tranchant** comme type de dégâts physiques de la Lame d’Inquisition. Sa fiche dans `data/catalogue-armes-consolidees.json` indique donc **1d10 Tranchant**, deux mains, trait Lourd, critique 20/×2. Le reste des propriétés demeure inchangé et la fiche reste protégée de l’import automatique ou ciblé tant que ses paramètres non arbitrés manquent.
+
+La mention historique « Lame ou hallebarde d’Inquisition » du Faction Builder reste une ambiguïté documentaire : aucune fusion implicite avec une éventuelle hallebarde. Aucun Actor, stock ni Item Foundry existant n’est modifié.
+
 ## v0.1.30 — Paramètres techniques communs des six lames (7 décembre 2026)
 
 - Les six lames consolidées renseignent les conventions déjà définies dans H0D_Arme v3.0 : attaque de mêlée réglée sur `aucune` (FOR appliquée automatiquement), FOR aux dégâts, aucun mode de munition, aucune consommation et portée de base 0 (contact).
