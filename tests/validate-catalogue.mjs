@@ -703,3 +703,20 @@ assert.equal(dByKey["lame-solaire"].catalogue.degats_elementaires_valides,"1d6 F
 assert.equal(dByKey["lame-solaire-lourde"].catalogue.degats_elementaires_valides,"1d8 Feu");
 assert.equal(defs.find(d=>d.key==="lame-masquee").catalogue.alias.includes("Couteau de contrat dissimulé"),true);
 assert.equal(lamesConsolidees.principes.regle_armes_elysium.statut,"Conservé comme contrainte de consolidation, pas encore automatisé.");
+for(const d of lamesConsolidees.definitions){
+  assert.equal(d.props.H0D_Arme_Categorie,"melee");
+  assert.equal(d.props.H0D_Arme_Carac_Attaque,"aucune");
+  assert.equal(d.props.H0D_Arme_Carac_Degats,"FOR");
+  assert.equal(d.props.H0D_Arme_Mode_Munition,"Aucune");
+  assert.equal(d.props.H0D_Arme_Consommation_Munition,"0");
+  assert.equal(d.props.H0D_Arme_Portee,"0");
+  assert.equal(d.catalogue.pret_pour_builder,false);
+}
+for(const key of ["lame-solaire","lame-solaire-lourde"]){
+  const d=dByKey[key];
+  const energetic=Object.values(d.props.H0D_Arme_Traits_Table).find(row=>row.H0D_Arme_Trait_Perso==="Énergétique");
+  assert.ok(energetic,key+" doit afficher son trait Énergétique");
+  assert.equal(energetic.H0D_Arme_Trait_Type,"autre");
+  assert.ok(d.props.H0D_Arme_Effet_Special.includes("Feu"));
+}
+
