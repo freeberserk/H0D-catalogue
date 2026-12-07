@@ -1,5 +1,7 @@
 # Audit de reprise des armes — 7 décembre 2026
 
+> **Avancement v0.1.35 :** le lot « Lance courte, Hache de ferraille, Dague rituelle » est désormais indexé dans `data/catalogue-armes-historiques-v1.json`. Les trois entrées sont générables manuellement, sans commerce ni stock. Les anciens bonus +1 demeurent tracés comme valeurs historiques, en attente d'un rapprochement éventuel avec les profils PNJ. Prochain lot : quatre armes à distance. Le reste de ce document conserve le raisonnement établi avant l'intégration.
+
 ## Périmètre et preuves
 
 - Source de référence : `freeberserk/H0D-catalogue` v0.1.33 sur `main`, plus la PR #24 (v0.1.34 candidate, six lames réservées à la génération manuelle MJ).
