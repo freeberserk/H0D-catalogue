@@ -712,6 +712,19 @@ assert.equal(dByKey["lame-solaire"].catalogue.validation_type_degats.valeur,"Tra
 assert.equal(dByKey["lame-solaire-lourde"].catalogue.validation_type_degats.valeur,"Tranchant");
 assert.equal(dByKey["lame-solaire"].catalogue.degats_elementaires_valides,"1d6 Feu");
 assert.equal(dByKey["lame-solaire-lourde"].catalogue.degats_elementaires_valides,"1d8 Feu");
+// v0.1.33 — Mains, critique et encombrement : valeurs MJ et calibrage comparatif sourcé.
+const expectedBlades={"lame-courte":["1","1"],"lame-courte-de-fosse":["1","1"],"lame-silencieuse":["1","1"],"lame-inquisition":["2","2"],"lame-solaire":["1","1"],"lame-solaire-lourde":["2","2"]};
+for(const [key,[hands,enc]] of Object.entries(expectedBlades)){
+ const blade=dByKey[key];
+ assert.ok(blade,key);
+ assert.equal(blade.props.H0D_Arme_Mains,hands);
+ assert.equal(blade.props.H0D_Arme_Encombrement,enc);
+ assert.equal(blade.props.H0D_Arme_Critique_Seuil,"20");
+ assert.equal(blade.props.H0D_Arme_Critique_Multiplicateur,"2");
+ assert.equal(blade.catalogue.pret_pour_builder,false);
+ assert.ok(blade.catalogue.validation_mains_critiques_encombrement.references_existantes);
+}
+
 assert.equal(defs.find(d=>d.key==="lame-masquee").catalogue.alias.includes("Couteau de contrat dissimulé"),true);
 assert.equal(lamesConsolidees.principes.regle_armes_elysium.statut,"Conservé comme contrainte de consolidation, pas encore automatisé.");
 for(const d of lamesConsolidees.definitions){
