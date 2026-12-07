@@ -1,3 +1,10 @@
+## v0.1.30 — Paramètres techniques communs des six lames (7 décembre 2026)
+
+- Les six lames consolidées renseignent les conventions déjà définies dans H0D_Arme v3.0 : attaque de mêlée réglée sur `aucune` (FOR appliquée automatiquement), FOR aux dégâts, aucun mode de munition, aucune consommation et portée de base 0 (contact).
+- Le trait validé **Énergétique** des deux Lames solaires est maintenant présent dans la table de traits, sous le type CSB `autre` / personnalisé, conformément aux options du Template Manager ; les dégâts Feu restent seulement dans l'effet spécial.
+- **Aucune nouvelle propriété de combat ni prix inventé** : encombrements, critiques non spécifiés, mains des armes courtes, types de dégâts physiques encore inconnus et éventuelles alimentations restent à examiner. Les six armes demeurent bloquées pour l'import Builder ; les Items déjà créés dans Foundry ne sont pas modifiés.
+- La consolidation des autres armes historiques du Faction Builder reste à poursuivre après ce lot.
+
 ## v0.1.29 — Consolidation des armes déjà arbitrées (22 novembre 2026)
 
 Six définitions de lames sont désormais **consultables dans le Catalogue** : `lame-courte` (avec alias « Sabre court de capitaine » / « Lame de route usée »), `lame-courte-de-fosse` (alias « Machette courte »), `lame-silencieuse`, `lame-inquisition`, `lame-solaire` et `lame-solaire-lourde`. La référence existante `lame-masquee` reconnaît désormais l'alias « Couteau de contrat dissimulé », sans créer de doublon.
