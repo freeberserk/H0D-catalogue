@@ -1,7 +1,7 @@
 {
   "format": "H0D_EQUIPMENT_CATALOG",
   "formatVersion": 1,
-  "version": "0.1.29",
+  "version": "0.1.30",
   "source_documents": [
     "Validations MJ de « Loot & améliorations » (novembre 2026)",
     "freeberserk/h0d-faction-builder/data/caravanes-libres.json",
@@ -18,7 +18,8 @@
       "validee_mj": "Une arme standard ELYSIUM gagne +1d6 dégâts électriques ; même règle pour Elys-9 et Elys-10.",
       "limite": "Principe de modification, pas de nouvel Item d'arme inventé. Les anciennes fiches lame-blanche et lame-blanche-legere du Builder ne sont pas modifiées ni assimilées automatiquement.",
       "statut": "Conservé comme contrainte de consolidation, pas encore automatisé."
-    }
+    },
+    "trait_energetique_technique": "Le template H0D_Arme v3.0 prévoit le choix « autre » et le champ Perso : les deux lames solaires emploient ce chemin pour afficher le trait validé Énergétique, sans automatisation supplémentaire."
   },
   "definitions": [
     {
@@ -33,7 +34,12 @@
       "props": {
         "H0D_Arme_Categorie": "melee",
         "H0D_Arme_Degats": "1d8",
-        "H0D_Arme_Type_Degats": "Tranchant"
+        "H0D_Arme_Type_Degats": "Tranchant",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Portee": "0"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -59,7 +65,15 @@
           "Sabre court de capitaine",
           "Lame de route usée"
         ],
-        "portee_validation": "Fusion de noms validée précédemment ; la provenance de chaque alias reste renseignée. Les autres champs d'arme restent inconnus."
+        "portee_validation": "Fusion de noms validée précédemment ; la provenance de chaque alias reste renseignée. Les autres champs d'arme restent inconnus.",
+        "technique_standard_validee": {
+          "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
+          "attaque": "Mêlée utilise FOR automatiquement si Carac. attaque = Aucune",
+          "degats": "FOR normale pour armes de mêlée ; aucun multiplicateur x1,5",
+          "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
+          "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
+          "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        }
       }
     },
     {
@@ -75,7 +89,12 @@
         "H0D_Arme_Categorie": "melee",
         "H0D_Arme_Degats": "1d8",
         "H0D_Arme_Bonus_Degats": "1",
-        "H0D_Arme_Type_Degats": "Tranchant"
+        "H0D_Arme_Type_Degats": "Tranchant",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Portee": "0"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -104,6 +123,14 @@
           "actions_npc": "1d6+1 tranchant",
           "definition_mj_consolidee": "1d8+1 tranchant",
           "regle": "Ne pas modifier les actions PNJ ni remplacer le jet d'attaque par une propriété d'arme sans rapprochement distinct."
+        },
+        "technique_standard_validee": {
+          "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
+          "attaque": "Mêlée utilise FOR automatiquement si Carac. attaque = Aucune",
+          "degats": "FOR normale pour armes de mêlée ; aucun multiplicateur x1,5",
+          "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
+          "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
+          "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
         }
       }
     },
@@ -128,7 +155,12 @@
             "H0D_Arme_Trait_Parametre": "Aucun",
             "H0D_Arme_Trait_Note": ""
           }
-        }
+        },
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Portee": "0"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -150,7 +182,15 @@
           "h0d-faction-builder:data/culte-renouveau.json — Traqueur-Assassin : Lame silencieuse"
         ],
         "variante_de": "lame-courte",
-        "heritage_valeurs": "Même base de Lame courte (1d8 Tranchant) selon arbitrage MJ ; trait supplémentaire Secret."
+        "heritage_valeurs": "Même base de Lame courte (1d8 Tranchant) selon arbitrage MJ ; trait supplémentaire Secret.",
+        "technique_standard_validee": {
+          "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
+          "attaque": "Mêlée utilise FOR automatiquement si Carac. attaque = Aucune",
+          "degats": "FOR normale pour armes de mêlée ; aucun multiplicateur x1,5",
+          "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
+          "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
+          "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        }
       }
     },
     {
@@ -176,7 +216,12 @@
             "H0D_Arme_Trait_Parametre": "Aucun",
             "H0D_Arme_Trait_Note": ""
           }
-        }
+        },
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Portee": "0"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -198,7 +243,15 @@
           "h0d-faction-builder:data/culte-renouveau.json — Inquisiteur : « Lame ou hallebarde d Inquisition » (alternative à clarifier, pas un synonyme automatique)"
         ],
         "type_degats_statut": "NON CONFIRMÉ — volontairement absent de props",
-        "alternative_halebarde": "Le Builder dit « lame ou hallebarde » : ne pas fusionner les deux versions sans décision explicite."
+        "alternative_halebarde": "Le Builder dit « lame ou hallebarde » : ne pas fusionner les deux versions sans décision explicite.",
+        "technique_standard_validee": {
+          "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
+          "attaque": "Mêlée utilise FOR automatiquement si Carac. attaque = Aucune",
+          "degats": "FOR normale pour armes de mêlée ; aucun multiplicateur x1,5",
+          "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
+          "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
+          "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        }
       }
     },
     {
@@ -215,7 +268,21 @@
         "H0D_Arme_Degats": "1d8",
         "H0D_Arme_Mains": "1",
         "H0D_Arme_Element": "Feu",
-        "H0D_Arme_Effet_Special": "+1d6 Feu (validation MJ ; application manuelle)."
+        "H0D_Arme_Effet_Special": "+1d6 Feu (validation MJ ; application manuelle).",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Traits_Table": {
+          "0": {
+            "H0D_Arme_Trait_Type": "autre",
+            "H0D_Arme_Trait_Perso": "Énergétique",
+            "H0D_Arme_Trait_Valeur": 0,
+            "H0D_Arme_Trait_Parametre": "Aucun",
+            "H0D_Arme_Trait_Note": "Trait descriptif validé. Bonus Feu appliqué par l'effet spécial, pas automatiquement par le trait."
+          }
+        }
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -240,7 +307,16 @@
         "traits_valides": [
           "Énergétique"
         ],
-        "type_degats_physiques_statut": "Non précisé : ne pas supposer Tranchant ni un autre type."
+        "type_degats_physiques_statut": "Non précisé : ne pas supposer Tranchant ni un autre type.",
+        "technique_standard_validee": {
+          "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
+          "attaque": "Mêlée utilise FOR automatiquement si Carac. attaque = Aucune",
+          "degats": "FOR normale pour armes de mêlée ; aucun multiplicateur x1,5",
+          "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
+          "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
+          "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        },
+        "trait_energetique_rendu": "H0D_Arme v3.0 ne propose pas de trait normalisé Énergétique : utiliser Autre / personnalisé, texte Énergétique. Bonus Feu conservé exclusivement dans l'effet spécial, sans double application."
       }
     },
     {
@@ -265,8 +341,20 @@
             "H0D_Arme_Trait_Valeur": 0,
             "H0D_Arme_Trait_Parametre": "Aucun",
             "H0D_Arme_Trait_Note": ""
+          },
+          "1": {
+            "H0D_Arme_Trait_Type": "autre",
+            "H0D_Arme_Trait_Perso": "Énergétique",
+            "H0D_Arme_Trait_Valeur": 0,
+            "H0D_Arme_Trait_Parametre": "Aucun",
+            "H0D_Arme_Trait_Note": "Trait descriptif validé. Bonus Feu appliqué par l'effet spécial, pas automatiquement par le trait."
           }
-        }
+        },
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Mode_Munition": "Aucune",
+        "H0D_Arme_Consommation_Munition": "0",
+        "H0D_Arme_Portee": "0"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -292,7 +380,16 @@
           "Énergétique",
           "Lourd"
         ],
-        "type_degats_physiques_statut": "Non précisé : ne pas supposer Tranchant ni un autre type."
+        "type_degats_physiques_statut": "Non précisé : ne pas supposer Tranchant ni un autre type.",
+        "technique_standard_validee": {
+          "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
+          "attaque": "Mêlée utilise FOR automatiquement si Carac. attaque = Aucune",
+          "degats": "FOR normale pour armes de mêlée ; aucun multiplicateur x1,5",
+          "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
+          "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
+          "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        },
+        "trait_energetique_rendu": "H0D_Arme v3.0 ne propose pas de trait normalisé Énergétique : utiliser Autre / personnalisé, texte Énergétique. Bonus Feu conservé exclusivement dans l'effet spécial, sans double application."
       }
     }
   ],
@@ -300,6 +397,7 @@
     "Distinguer les bonus personnels des PNJ des propriétés générales des armes ; l'action de Lame courte de fosse du Faction Builder (1d6+1) diffère de la valeur MJ consolidée (1d8+1).",
     "Compléter uniquement à partir de sources vérifiées les champs CSB manquants ; toutes ces définitions restent non importables en attendant.",
     "Lame d’Inquisition : type de dégâts physiques non fixé ; « lame ou hallebarde » dans la source ne suffit pas à confirmer une équivalence.",
-    "Lames solaires : type physique non fixé ; bonus Feu connu mais intégration technique et éventuelles cellules non définies."
+    "Lames solaires : type physique non fixé ; bonus Feu connu mais intégration technique et éventuelles cellules non définies.",
+    "Restent non renseignés : mains pour les lames courtes, encombrements, critiques sauf Lame d'Inquisition, types physiques des lames solaires et de la Lame d'Inquisition ; pas de déblocage Builder sans ces arbitrages."
   ]
 }
