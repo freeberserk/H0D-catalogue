@@ -1,7 +1,7 @@
 {
   "format": "H0D_EQUIPMENT_CATALOG",
   "formatVersion": 1,
-  "version": "0.1.30",
+  "version": "0.1.31",
   "source_documents": [
     "Validations MJ de « Loot & améliorations » (novembre 2026)",
     "freeberserk/h0d-faction-builder/data/caravanes-libres.json",
@@ -221,7 +221,8 @@
         "H0D_Arme_Carac_Degats": "FOR",
         "H0D_Arme_Mode_Munition": "Aucune",
         "H0D_Arme_Consommation_Munition": "0",
-        "H0D_Arme_Portee": "0"
+        "H0D_Arme_Portee": "0",
+        "H0D_Arme_Type_Degats": "Tranchant"
       },
       "catalogue": {
         "categorie": "Arme de faction — définition partiellement consolidée",
@@ -242,7 +243,7 @@
         "references_source": [
           "h0d-faction-builder:data/culte-renouveau.json — Inquisiteur : « Lame ou hallebarde d Inquisition » (alternative à clarifier, pas un synonyme automatique)"
         ],
-        "type_degats_statut": "NON CONFIRMÉ — volontairement absent de props",
+        "type_degats_statut": "VALIDÉ MJ le 7 décembre 2026 : Tranchant (dégâts physiques).",
         "alternative_halebarde": "Le Builder dit « lame ou hallebarde » : ne pas fusionner les deux versions sans décision explicite.",
         "technique_standard_validee": {
           "source": "H0D Template Manager 1.7.43, H0D_Arme v3.0 ; principes H0D Catalogue v0.1.29",
@@ -251,6 +252,12 @@
           "munitions": "Catégorie Mêlée : Mode Aucune ; consommation 0",
           "portee": "0 est la portée de base d'une arme de mêlée en champs CSB, sans prétendre une absence de contact",
           "statut": "Paramètres de fonctionnement communs, sans arbitrer les attributs particuliers manquants de chaque arme"
+        },
+        "validation_type_degats": {
+          "valeur": "Tranchant",
+          "date": "2026-12-07",
+          "source": "Arbitrage explicite du MJ en conversation",
+          "portee": "Lame d’Inquisition uniquement ; aucun effet sur la variante hallebarde non rapprochée."
         }
       }
     },
@@ -396,8 +403,8 @@
   "a_valider": [
     "Distinguer les bonus personnels des PNJ des propriétés générales des armes ; l'action de Lame courte de fosse du Faction Builder (1d6+1) diffère de la valeur MJ consolidée (1d8+1).",
     "Compléter uniquement à partir de sources vérifiées les champs CSB manquants ; toutes ces définitions restent non importables en attendant.",
-    "Lame d’Inquisition : type de dégâts physiques non fixé ; « lame ou hallebarde » dans la source ne suffit pas à confirmer une équivalence.",
+    "Lame d’Inquisition : dégâts Tranchant validés le 7 décembre 2026 ; la formulation source « lame ou hallebarde » ne démontre toujours pas une équivalence.",
     "Lames solaires : type physique non fixé ; bonus Feu connu mais intégration technique et éventuelles cellules non définies.",
-    "Restent non renseignés : mains pour les lames courtes, encombrements, critiques sauf Lame d'Inquisition, types physiques des lames solaires et de la Lame d'Inquisition ; pas de déblocage Builder sans ces arbitrages."
+    "Restent non renseignés : mains pour les lames courtes, encombrements, critiques sauf Lame d'Inquisition, types physiques des lames solaires ; pas de déblocage Builder sans ces arbitrages."
   ]
 }
