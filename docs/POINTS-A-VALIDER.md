@@ -115,16 +115,23 @@ Voir aussi la liste `a_valider` conservée dans `data/catalogue-objets-artefacts
 - Alias de `lame-masquee` : `Couteau de contrat dissimulé` (une seule référence canonique).
 - `Lame courte de fosse` : validation MJ 1d8+1 tranchant ; anciennes actions de PNJ 1d6+1 dans le Faction Builder, écart explicitement suivi, sans migration.
 - `Lame d’Inquisition` : dégâts physiques **Tranchant** validés le 7 décembre 2026 ; source « Lame ou hallebarde d'Inquisition » ne prouve pas une équivalence.
-- `Lame solaire` / `Lame solaire lourde` : dés physiques et dés Feu retenus ; nature physique, gestion d'énergie et autres champs CSB non finalisés.
+- `Lame solaire` / `Lame solaire lourde` : dégâts physiques Tranchant validés par règle générale du 7 décembre 2026, dés Feu retenus ; gestion d'énergie et autres champs CSB non finalisés.
 - Principe ELYSIUM : +1d6 électrique sur arme standard, identique pour protocoles 9 et 10, non automatisé.
 
 ## Armes — convention technique confirmée (v0.1.30)
 
 - `H0D_Arme v3.0` : pour une arme en catégorie `melee`, `Carac_Attaque=aucune` déclenche la FOR automatiquement (tooltip de la liste de choix). Le bonus aux dégâts physiques est FOR normale selon le canon.
 - Les deux lames solaires disposent désormais du trait descriptif `Énergétique` au format `autre` / `Perso`, sans bonus technique en plus du Feu déjà écrit dans l'effet spécial.
-- Champs non arbitrés : mains des lames courtes, encombrements, critiques hors Inquisition, types physiques des lames solaires, les éventuels détails énergétiques. Toutes les six restent `pret_pour_builder:false`.
+- Champs non arbitrés : mains des lames courtes, encombrements, critiques hors Inquisition et éventuels détails énergétiques. Toutes les six restent `pret_pour_builder:false`.
 
 ## Lame d’Inquisition — type physique validé (v0.1.31)
 
 - `H0D_Arme_Type_Degats = Tranchant`, décision MJ du 7 décembre 2026. Aucun autre champ ou effet modifié.
 - Reste à préciser pour rendre la fiche importable : caractéristiques CSB encore absentes, notamment encombrement ; l’ambiguïté « lame ou hallebarde » reste distincte.
+
+## Dégâts physiques des lames — règle générale MJ (v0.1.32)
+
+- **Toutes les armes de type lame sont Tranchantes**, décision MJ du 7 décembre 2026. Pour les fiches du Catalogue : `H0D_Arme_Type_Degats = Tranchant`.
+- Huit armes nommées « Lame » indexées dans le Catalogue ont été contrôlées ; les six lames consolidées et les deux lames précédemment intégrées respectent la règle. Les deux lames solaires sont désormais corrigées.
+- Les dégâts énergétiques Feu des lames solaires restent des bonus distincts ; rien n'est automatisé.
+- Le principe s'applique aux futures lames du chantier de rapprochement, sans toucher aux audits historiques, sans fusion de noms arbitraire et sans présumer d'autres propriétés.

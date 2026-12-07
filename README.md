@@ -1,3 +1,9 @@
+## v0.1.32 — Règle générale MJ : toutes les lames sont tranchantes (7 décembre 2026)
+
+**Décision permanente : toutes les armes de type lame infligent des dégâts physiques Tranchant.** Les huit références d'armes contenant « Lame » actuellement indexées dans H0D Catalogue respectent cette règle. Les deux seules fiches dont le type physique était absent, `lame-solaire` et `lame-solaire-lourde`, ont été complétées avec `H0D_Arme_Type_Degats = Tranchant` ; leurs bonus de **+1d6 Feu** et **+1d8 Feu** sont inchangés.
+
+Cette règle servira également lors du rapprochement des futures lames du Faction Builder ou des anciennes entrées auditées. Elle ne modifie ni les données historiques des audits ni les armes d'autres formes ou les actions des PNJ. Les six lames consolidées restent `pret_pour_builder:false` : leurs autres champs techniques et restrictions sont conservés sans supposition.
+
 ## v0.1.31 — Lame d’Inquisition : type Tranchant validé (7 décembre 2026)
 
 Le MJ valide **Tranchant** comme type de dégâts physiques de la Lame d’Inquisition. Sa fiche dans `data/catalogue-armes-consolidees.json` indique donc **1d10 Tranchant**, deux mains, trait Lourd, critique 20/×2. Le reste des propriétés demeure inchangé et la fiche reste protégée de l’import automatique ou ciblé tant que ses paramètres non arbitrés manquent.
