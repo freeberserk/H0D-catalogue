@@ -701,6 +701,15 @@ assert.equal(dByKey["lame-inquisition"].props.H0D_Arme_Type_Degats,"Tranchant");
 assert.equal(dByKey["lame-inquisition"].props.H0D_Arme_Traits_Table["0"].H0D_Arme_Trait_Type,"lourd");
 assert.equal(dByKey["lame-inquisition"].catalogue.validation_type_degats.valeur,"Tranchant");
 assert.equal(dByKey["lame-inquisition"].catalogue.pret_pour_builder,false);
+// v0.1.32 — Règle générale : toutes les lames du catalogue sont Tranchantes.
+const indexedBlades=defs.filter(d=>d.kind==="weapon" && /lame/i.test(d.name));
+assert.equal(indexedBlades.length,8);
+assert.ok(indexedBlades.every(d=>d.props.H0D_Arme_Type_Degats==="Tranchant"),"Une lame du Catalogue n'est pas Tranchante.");
+assert.equal(lamesConsolidees.principes.regle_types_degats_lames.regle,"Toutes les armes de type lame infligent des dégâts physiques Tranchant.");
+assert.equal(dByKey["lame-solaire"].props.H0D_Arme_Type_Degats,"Tranchant");
+assert.equal(dByKey["lame-solaire-lourde"].props.H0D_Arme_Type_Degats,"Tranchant");
+assert.equal(dByKey["lame-solaire"].catalogue.validation_type_degats.valeur,"Tranchant");
+assert.equal(dByKey["lame-solaire-lourde"].catalogue.validation_type_degats.valeur,"Tranchant");
 assert.equal(dByKey["lame-solaire"].catalogue.degats_elementaires_valides,"1d6 Feu");
 assert.equal(dByKey["lame-solaire-lourde"].catalogue.degats_elementaires_valides,"1d8 Feu");
 assert.equal(defs.find(d=>d.key==="lame-masquee").catalogue.alias.includes("Couteau de contrat dissimulé"),true);
