@@ -54,6 +54,15 @@ assert.equal(api.getDefinition("lame-inquisition").props.H0D_Arme_Type_Degats,"T
 assert.equal(api.getDefinition("lame-solaire").props.H0D_Arme_Type_Degats,"Tranchant");
 assert.equal(api.getDefinition("lame-solaire-lourde").props.H0D_Arme_Type_Degats,"Tranchant");
 assert.equal(api.getDefinition("lame-inquisition").catalogue.pret_pour_builder,false);
+for(const [key,mains,enc] of [["lame-courte","1","1"],["lame-courte-de-fosse","1","1"],["lame-silencieuse","1","1"],["lame-inquisition","2","2"],["lame-solaire","1","1"],["lame-solaire-lourde","2","2"]]){
+  const a=api.getDefinition(key);
+  assert.equal(a.props.H0D_Arme_Mains,mains);
+  assert.equal(a.props.H0D_Arme_Encombrement,enc);
+  assert.equal(a.props.H0D_Arme_Critique_Seuil,"20");
+  assert.equal(a.props.H0D_Arme_Critique_Multiplicateur,"2");
+  assert.equal(a.catalogue.pret_pour_builder,false);
+}
+
 assert.equal(api.getDefinition("lame-solaire-lourde").props.H0D_Arme_Traits_Table["1"].H0D_Arme_Trait_Perso,"Énergétique");
 assert.ok(!api.getStockEligibleDefinitions().some(d=>d.key==="lame-courte-de-fosse"));
 assert.equal(api.resolveDefinition({key:"couteau-de-depecage",kind:"armor"}).status,"kind-mismatch");
