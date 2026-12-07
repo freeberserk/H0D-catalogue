@@ -1,3 +1,12 @@
+## Lot de trois armes historiques — v0.1.35 (7 décembre 2026)
+
+- Trois références nouvelles `lance-courte`, `hache-ferraille`, `dague-rituelle` dans `data/catalogue-armes-historiques-v1.json`, accessibles par génération MJ et **jamais en stock standard ni aléatoire**.
+- Formules sources préservées : Lance courte 1d6 Perforant ; Hache de ferraille 1d6+1 Tranchant ; Dague rituelle 1d4+1 Perforant. Les +1 historiques sont conservés dans le champ bonus des fiches de génération, avec provenance explicite **à vérifier** (arme ou bonus de PNJ). En jeu, la FOR normale de mêlée suit le canon H0D.
+- Encombrement : Lance courte 1, Hache de ferraille 1, Dague rituelle 0, par comparaison avec les références Catalogue.
+- Aucune association nominale avec la Lance de chasse courte, la Hache de chasse ou la Lame rituelle.
+- Prix, recettes, disponibilité des marchands : non déterminés. Le champ `H0D_Arme_Cout` est vide, pas à zéro.
+- Le prochain lot classé par priorité dans `docs/AUDIT-ARMES-2026-12-07.md` porte sur quatre armes à distance et leurs munitions.
+
 ## État actuel des six lames — v0.1.34 (7 décembre 2026)
 
 - **Les six lames sont générables manuellement** par Equipment Builder : `pret_pour_builder:true`. Ne pas les maintenir bloquées pour des prix, recettes ou alimentations inconnus.
