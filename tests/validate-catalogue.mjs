@@ -685,7 +685,7 @@ assert.deepEqual(lamesConsolidees.definitions.map(d=>d.key),[
 for(const d of lamesConsolidees.definitions){
   assert.equal(d.kind,"weapon");
   assert.equal(d.catalogue.prix_ressources,null);
-  assert.equal(d.catalogue.pret_pour_builder,false);
+  assert.equal(d.catalogue.pret_pour_builder,true);
   assert.equal(d.catalogue.visible_au_stock_standard,false);
   assert.equal(d.catalogue.generable_stock_aleatoire,false);
   assert.ok(d.catalogue.references_source.length>0);
@@ -700,7 +700,7 @@ assert.equal(dByKey["lame-silencieuse"].props.H0D_Arme_Traits_Table["0"].H0D_Arm
 assert.equal(dByKey["lame-inquisition"].props.H0D_Arme_Type_Degats,"Tranchant");
 assert.equal(dByKey["lame-inquisition"].props.H0D_Arme_Traits_Table["0"].H0D_Arme_Trait_Type,"lourd");
 assert.equal(dByKey["lame-inquisition"].catalogue.validation_type_degats.valeur,"Tranchant");
-assert.equal(dByKey["lame-inquisition"].catalogue.pret_pour_builder,false);
+assert.equal(dByKey["lame-inquisition"].catalogue.pret_pour_builder,true);
 // v0.1.32 — Règle générale : toutes les lames du catalogue sont Tranchantes.
 const indexedBlades=defs.filter(d=>d.kind==="weapon" && /lame/i.test(d.name));
 assert.equal(indexedBlades.length,8);
@@ -721,7 +721,7 @@ for(const [key,[hands,enc]] of Object.entries(expectedBlades)){
  assert.equal(blade.props.H0D_Arme_Encombrement,enc);
  assert.equal(blade.props.H0D_Arme_Critique_Seuil,"20");
  assert.equal(blade.props.H0D_Arme_Critique_Multiplicateur,"2");
- assert.equal(blade.catalogue.pret_pour_builder,false);
+ assert.equal(blade.catalogue.pret_pour_builder,true);
  assert.ok(blade.catalogue.validation_mains_critiques_encombrement.references_existantes);
 }
 
@@ -734,7 +734,7 @@ for(const d of lamesConsolidees.definitions){
   assert.equal(d.props.H0D_Arme_Mode_Munition,"Aucune");
   assert.equal(d.props.H0D_Arme_Consommation_Munition,"0");
   assert.equal(d.props.H0D_Arme_Portee,"0");
-  assert.equal(d.catalogue.pret_pour_builder,false);
+  assert.equal(d.catalogue.pret_pour_builder,true);
 }
 for(const key of ["lame-solaire","lame-solaire-lourde"]){
   const d=dByKey[key];
@@ -744,3 +744,26 @@ for(const key of ["lame-solaire","lame-solaire-lourde"]){
   assert.ok(d.props.H0D_Arme_Effet_Special.includes("Feu"));
 }
 
+
+// v0.1.34 — Les armes restent hors stock, mais leur génération manuelle n'est plus bloquée.
+const expectedKeys=["lame-courte","lame-courte-de-fosse","lame-silencieuse","lame-inquisition","lame-solaire","lame-solaire-lourde"];
+for(const key of expectedKeys){
+ const d=dByKey[key];
+ assert.equal(d.catalogue.statut,"validee_mj_generation_manuelle");
+ assert.equal(d.catalogue.pret_pour_builder,true);
+ assert.equal(d.catalogue.visible_au_stock_standard,false);
+ assert.equal(d.catalogue.generable_stock_aleatoire,false);
+ assert.equal(d.catalogue.prix_ressources,null);
+ assert.equal(d.props.H0D_Arme_Cout,"");
+ assert.equal(d.props.H0D_Arme_Bonus_Attaque,"0");
+ assert.equal(d.props.H0D_Arme_Bonus_Degats,key==="lame-courte-de-fosse"?"1":"0");
+ assert.equal(d.props.H0D_Arme_Equipee,false);
+ assert.equal(d.props.H0D_Arme_Active,false);
+ assert.equal(d.props.H0D_Arme_Mode_Munition,"Aucune");
+ assert.equal(d.props.H0D_Arme_Origine,d.origin);
+ assert.ok(d.props.H0D_Arme_Notes.includes("Génération manuelle MJ"));
+}
+assert.equal(dByKey["lame-solaire"].props.H0D_Arme_Element,"Feu");
+assert.equal(dByKey["lame-solaire-lourde"].props.H0D_Arme_Element,"Feu");
+assert.equal(dByKey["lame-solaire"].catalogue.degats_elementaires_valides,"1d6 Feu");
+assert.equal(dByKey["lame-solaire-lourde"].catalogue.degats_elementaires_valides,"1d8 Feu");
