@@ -122,12 +122,12 @@ Voir aussi la liste `a_valider` conservée dans `data/catalogue-objets-artefacts
 
 - `H0D_Arme v3.0` : pour une arme en catégorie `melee`, `Carac_Attaque=aucune` déclenche la FOR automatiquement (tooltip de la liste de choix). Le bonus aux dégâts physiques est FOR normale selon le canon.
 - Les deux lames solaires disposent désormais du trait descriptif `Énergétique` au format `autre` / `Perso`, sans bonus technique en plus du Feu déjà écrit dans l'effet spécial.
-- Champs non arbitrés : mains des lames courtes, encombrements, critiques hors Inquisition et éventuels détails énergétiques. Toutes les six restent `pret_pour_builder:false`.
+- Mains, critiques et encombrements désormais renseignés en v0.1.33 ; restent à contrôler les autres champs CSB, notamment les éventuels détails énergétiques. Toutes les six restent `pret_pour_builder:false`.
 
 ## Lame d’Inquisition — type physique validé (v0.1.31)
 
 - `H0D_Arme_Type_Degats = Tranchant`, décision MJ du 7 décembre 2026. Aucun autre champ ou effet modifié.
-- Reste à préciser pour rendre la fiche importable : caractéristiques CSB encore absentes, notamment encombrement ; l’ambiguïté « lame ou hallebarde » reste distincte.
+- Encombrement fixé à 2 par comparaison en v0.1.33. Restent à contrôler les autres caractéristiques CSB encore absentes ; l’ambiguïté « lame ou hallebarde » reste distincte.
 
 ## Dégâts physiques des lames — règle générale MJ (v0.1.32)
 
@@ -135,3 +135,10 @@ Voir aussi la liste `a_valider` conservée dans `data/catalogue-objets-artefacts
 - Huit armes nommées « Lame » indexées dans le Catalogue ont été contrôlées ; les six lames consolidées et les deux lames précédemment intégrées respectent la règle. Les deux lames solaires sont désormais corrigées.
 - Les dégâts énergétiques Feu des lames solaires restent des bonus distincts ; rien n'est automatisé.
 - Le principe s'applique aux futures lames du chantier de rapprochement, sans toucher aux audits historiques, sans fusion de noms arbitraire et sans présumer d'autres propriétés.
+
+## Lot de finalisation des six lames — v0.1.33
+
+- **Critique des six lames : 20/×2**, décision MJ du 7 décembre 2026.
+- **Prise en main** : Lame courte, Lame courte de fosse et Lame silencieuse à une main ; Lame solaire à une main, Lame d’Inquisition et Lame solaire lourde à deux mains (déjà fixées auparavant).
+- **Encombrements calibrés avec accord du MJ** : 1 pour chacune des quatre lames à une main, 2 pour les deux lames à deux mains. Références comparatives détaillées dans les fiches ; pas de nouveau trait « Léger » supposé.
+- **À poursuivre** : contrôle des champs CSB manquants et des règles énergétiques non fixées. Les six armes restent non générables tant que ce contrôle n'est pas achevé.
