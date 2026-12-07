@@ -50,6 +50,8 @@ assert.equal(api.resolveDefinition({name:"Couteau de contrat dissimulé",kind:"w
 assert.equal(api.getDefinition("lame-courte-de-fosse").catalogue.pret_pour_builder,false);
 assert.equal(api.getDefinition("lame-courte").props.H0D_Arme_Carac_Attaque,"aucune");
 assert.equal(api.getDefinition("lame-solaire").props.H0D_Arme_Traits_Table["0"].H0D_Arme_Trait_Perso,"Énergétique");
+assert.equal(api.getDefinition("lame-inquisition").props.H0D_Arme_Type_Degats,"Tranchant");
+assert.equal(api.getDefinition("lame-inquisition").catalogue.pret_pour_builder,false);
 assert.equal(api.getDefinition("lame-solaire-lourde").props.H0D_Arme_Traits_Table["1"].H0D_Arme_Trait_Perso,"Énergétique");
 assert.ok(!api.getStockEligibleDefinitions().some(d=>d.key==="lame-courte-de-fosse"));
 assert.equal(api.resolveDefinition({key:"couteau-de-depecage",kind:"armor"}).status,"kind-mismatch");
