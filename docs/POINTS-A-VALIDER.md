@@ -1,3 +1,11 @@
+## État actuel des six lames — v0.1.34 (7 décembre 2026)
+
+- **Les six lames sont générables manuellement** par Equipment Builder : `pret_pour_builder:true`. Ne pas les maintenir bloquées pour des prix, recettes ou alimentations inconnus.
+- Toujours hors stock standard et hors tirage aléatoire : `visible_au_stock_standard:false`, `generable_stock_aleatoire:false`. Prix de ressources `null`, champ Coût vide — jamais une valeur gratuite déduite.
+- Effets Feu des deux lames solaires appliqués manuellement. Coût énergétique, cellules et recharge éventuels : **non fixés** ; ils n'empêchent pas de créer une lame utilisable par le MJ.
+- À rapprocher ultérieurement : l'action PNJ Lame courte de fosse (1d6+1) face à la définition canonique (1d8+1), et la mention « lame ou hallebarde » de l'Inquisiteur. Aucune action PNJ n'est réécrite.
+- Les passages antérieurs ci-dessous étaient des **états historiques** avant le déblocage.
+
 # Points explicitement laissés à valider
 
 Ces décisions ne doivent PAS être tranchées par le module, car les sources ne les fixent pas ou des versions plus récentes des templates existent.
