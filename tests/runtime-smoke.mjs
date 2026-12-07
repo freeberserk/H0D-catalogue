@@ -47,20 +47,20 @@ assert.equal(api.resolveDefinition({key:"couteau-de-depecage",kind:"weapon"}).st
 assert.equal(api.resolveDefinition({name:"Couteau de dépeçage",kind:"weapon"}).key,"couteau-de-depecage");
 assert.equal(api.resolveDefinition({name:"COUTEAU DE DEPECAGE",kind:"weapon"}).status,"name");
 assert.equal(api.resolveDefinition({name:"Couteau de contrat dissimulé",kind:"weapon"}).key,"lame-masquee");
-assert.equal(api.getDefinition("lame-courte-de-fosse").catalogue.pret_pour_builder,false);
+assert.equal(api.getDefinition("lame-courte-de-fosse").catalogue.pret_pour_builder,true);
 assert.equal(api.getDefinition("lame-courte").props.H0D_Arme_Carac_Attaque,"aucune");
 assert.equal(api.getDefinition("lame-solaire").props.H0D_Arme_Traits_Table["0"].H0D_Arme_Trait_Perso,"Énergétique");
 assert.equal(api.getDefinition("lame-inquisition").props.H0D_Arme_Type_Degats,"Tranchant");
 assert.equal(api.getDefinition("lame-solaire").props.H0D_Arme_Type_Degats,"Tranchant");
 assert.equal(api.getDefinition("lame-solaire-lourde").props.H0D_Arme_Type_Degats,"Tranchant");
-assert.equal(api.getDefinition("lame-inquisition").catalogue.pret_pour_builder,false);
+assert.equal(api.getDefinition("lame-inquisition").catalogue.pret_pour_builder,true);
 for(const [key,mains,enc] of [["lame-courte","1","1"],["lame-courte-de-fosse","1","1"],["lame-silencieuse","1","1"],["lame-inquisition","2","2"],["lame-solaire","1","1"],["lame-solaire-lourde","2","2"]]){
   const a=api.getDefinition(key);
   assert.equal(a.props.H0D_Arme_Mains,mains);
   assert.equal(a.props.H0D_Arme_Encombrement,enc);
   assert.equal(a.props.H0D_Arme_Critique_Seuil,"20");
   assert.equal(a.props.H0D_Arme_Critique_Multiplicateur,"2");
-  assert.equal(a.catalogue.pret_pour_builder,false);
+  assert.equal(a.catalogue.pret_pour_builder,true);
 }
 
 assert.equal(api.getDefinition("lame-solaire-lourde").props.H0D_Arme_Traits_Table["1"].H0D_Arme_Trait_Perso,"Énergétique");
@@ -182,6 +182,24 @@ assert.equal(api.getDefinition("robe-armure-initie-renouveau").props.H0D_Armure_
 assert.ok(!cult.some(x=>/elu-zalem/i.test(x.key)));
 assert.equal(api.getRecipes().length,80);
 
+// v0.1.34 : import manuel ciblé autorisé pour les six lames, sans entrée dans les stocks.
+const lamesManuelles=["lame-courte","lame-courte-de-fosse","lame-silencieuse","lame-inquisition","lame-solaire","lame-solaire-lourde"];
+for(const key of lamesManuelles){
+ const ref=api.getDefinition(key);
+ assert.equal(ref.catalogue.pret_pour_builder,true);
+ assert.equal(ref.catalogue.visible_au_stock_standard,false);
+ assert.ok(!api.getStockEligibleDefinitions().some(x=>x.key===key));
+ assert.ok(!builder.getDefinition(key));
+}
+const importLames=api.syncSelectedToEquipmentBuilder(lamesManuelles);
+assert.equal(importLames.added,6);
+assert.equal(importLames.protected,0);
+assert.equal(importLames.errors.length,0);
+for(const key of lamesManuelles){
+ assert.equal(builder.getDefinition(key).key,key);
+ assert.equal(builder.getDefinition(key).props.H0D_Arme_Cout,"");
+}
+
 // Plans ECHO : consultables mais interdits au Builder, y compris en mode includeRestricted.
 const plans=api.getDefinitions({originKey:"forge-echo"});
 assert.equal(plans.length,19);
@@ -190,7 +208,7 @@ assert.equal(plans.filter(x=>x.kind==="object").length,4);
 assert.ok(!builder.getDefinition("echo-armure-traqueur-plus-1"));
 assert.ok(!builder.getDefinition("echo-module-bouclier"));
 const includeReserved=api.syncToEquipmentBuilder({includeRestricted:true});
-assert.equal(includeReserved.protected,25);
+assert.equal(includeReserved.protected,19);
 assert.ok(!builder.getDefinition("echo-armure-traqueur-plus-1"));
 assert.ok(!builder.getDefinition("echo-module-bouclier"));
 // Le MJ peut cibler uniquement l'armure blanche de fin de campagne.
