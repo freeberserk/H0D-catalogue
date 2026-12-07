@@ -114,7 +114,7 @@ Voir aussi la liste `a_valider` conservée dans `data/catalogue-objets-artefacts
 - Six fiches partiellement consolidées et indexées dans `data/catalogue-armes-consolidees.json`, toutes `pret_pour_builder:false` (aucune génération d'Item à partir de champs incomplets).
 - Alias de `lame-masquee` : `Couteau de contrat dissimulé` (une seule référence canonique).
 - `Lame courte de fosse` : validation MJ 1d8+1 tranchant ; anciennes actions de PNJ 1d6+1 dans le Faction Builder, écart explicitement suivi, sans migration.
-- `Lame d’Inquisition` : type de dégâts physiques non fixé ; source « Lame ou hallebarde d'Inquisition » ne prouve pas une équivalence.
+- `Lame d’Inquisition` : dégâts physiques **Tranchant** validés le 7 décembre 2026 ; source « Lame ou hallebarde d'Inquisition » ne prouve pas une équivalence.
 - `Lame solaire` / `Lame solaire lourde` : dés physiques et dés Feu retenus ; nature physique, gestion d'énergie et autres champs CSB non finalisés.
 - Principe ELYSIUM : +1d6 électrique sur arme standard, identique pour protocoles 9 et 10, non automatisé.
 
@@ -122,4 +122,9 @@ Voir aussi la liste `a_valider` conservée dans `data/catalogue-objets-artefacts
 
 - `H0D_Arme v3.0` : pour une arme en catégorie `melee`, `Carac_Attaque=aucune` déclenche la FOR automatiquement (tooltip de la liste de choix). Le bonus aux dégâts physiques est FOR normale selon le canon.
 - Les deux lames solaires disposent désormais du trait descriptif `Énergétique` au format `autre` / `Perso`, sans bonus technique en plus du Feu déjà écrit dans l'effet spécial.
-- Champs non arbitrés : mains des lames courtes, encombrements, critiques hors Inquisition, types physiques Inquisition et solaires, les éventuels détails énergétiques. Toutes les six restent `pret_pour_builder:false`.
+- Champs non arbitrés : mains des lames courtes, encombrements, critiques hors Inquisition, types physiques des lames solaires, les éventuels détails énergétiques. Toutes les six restent `pret_pour_builder:false`.
+
+## Lame d’Inquisition — type physique validé (v0.1.31)
+
+- `H0D_Arme_Type_Degats = Tranchant`, décision MJ du 7 décembre 2026. Aucun autre champ ou effet modifié.
+- Reste à préciser pour rendre la fiche importable : caractéristiques CSB encore absentes, notamment encombrement ; l’ambiguïté « lame ou hallebarde » reste distincte.
