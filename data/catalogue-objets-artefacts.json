@@ -41,7 +41,13 @@
     "une_reference_par_fonction": true,
     "prix_variables_ne_sont_pas_des_valeurs_fixees": true,
     "n_importer_que_les_definitions_sans_dupliquer_le_catalogue_de_depart": true,
-    "respect_des_objets_et_artefacts_MJ": true
+    "respect_des_objets_et_artefacts_MJ": true,
+    "calibrage_tarifs_brok_2026_12_09": {
+      "nombre_composants": 15,
+      "methode": "Tarif de référence en ressources = valeur de troc déjà fixée, conformément aux cinq ressources déjà tarifées pour lesquelles prix ET valeur de troc sont renseignés (sur sept références déjà tarifées). Décision de calibrage autorisée par le MJ le 9 décembre 2026.",
+      "valeurs_historiques": "Les valeurs de troc, charges, raretés, recettes, quantités et disponibilités n'ont pas été modifiées.",
+      "limites": "N'établit pas de parité commerciale universelle entre achat et revente et ne transforme pas une disponibilité théorique en stock physique disponible à la forge."
+    }
   },
   "definitions": [
     {
@@ -2531,7 +2537,11 @@
       "catalogue": {
         "categorie": "Cellule",
         "rarete": "Courant",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 1,
+          "supplements": {},
+          "texte": "1"
+        },
         "valeur_troc": {
           "base": 1,
           "supplements": {},
@@ -2549,7 +2559,15 @@
         "politique_revente": "standard",
         "statut": "source_pdf",
         "visible_au_stock_standard": true,
-        "charge_statut": "bareme-valide-2026-11-09"
+        "charge_statut": "bareme-valide-2026-11-09",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 1,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -2575,7 +2593,11 @@
       "catalogue": {
         "categorie": "Pièce rare",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 20,
+          "supplements": {},
+          "texte": "20"
+        },
         "valeur_troc": {
           "base": 20,
           "supplements": {},
@@ -2593,7 +2615,15 @@
         "politique_revente": "standard",
         "statut": "source_pdf",
         "visible_au_stock_standard": true,
-        "charge_statut": "fixe-2026-11-12"
+        "charge_statut": "fixe-2026-11-12",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 20,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -2928,7 +2958,11 @@
       "catalogue": {
         "categorie": "Circuit",
         "rarete": "Courant",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 1,
+          "supplements": {},
+          "texte": "1"
+        },
         "valeur_troc": {
           "base": 1,
           "supplements": {},
@@ -2946,7 +2980,15 @@
         "politique_revente": "standard",
         "statut": "source_pdf",
         "visible_au_stock_standard": true,
-        "charge_statut": "bareme-valide-2026-11-09"
+        "charge_statut": "bareme-valide-2026-11-09",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 1,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3018,7 +3060,11 @@
       "catalogue": {
         "categorie": "Fibre",
         "rarete": "Courant",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 1,
+          "supplements": {},
+          "texte": "1"
+        },
         "valeur_troc": {
           "base": 1,
           "supplements": {},
@@ -3036,7 +3082,15 @@
         "politique_revente": "standard",
         "statut": "source_pdf",
         "visible_au_stock_standard": true,
-        "charge_statut": "bareme-valide-2026-11-09"
+        "charge_statut": "bareme-valide-2026-11-09",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 1,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3235,7 +3289,11 @@
       "catalogue": {
         "categorie": "Pièce rare",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 10,
+          "supplements": {},
+          "texte": "10"
+        },
         "valeur_troc": {
           "base": 10,
           "supplements": {},
@@ -3257,7 +3315,15 @@
         "visible_au_stock_standard": true,
         "charge_statut": "fixe-2026-11-12",
         "h0d_loot_id": "H0Db14b617f7bfb1",
-        "h0d_loot_name": "Générateur de bouclier de Shell-Walker"
+        "h0d_loot_name": "Générateur de bouclier de Shell-Walker",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 10,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3294,7 +3360,11 @@
       "catalogue": {
         "categorie": "Pièce rare",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 10,
+          "supplements": {},
+          "texte": "10"
+        },
         "valeur_troc": {
           "base": 10,
           "supplements": {},
@@ -3316,7 +3386,15 @@
         "visible_au_stock_standard": true,
         "charge_statut": "fixe-2026-11-12",
         "h0d_loot_id": "H0D652f8e1f9e31c",
-        "h0d_loot_name": "Générateur de camouflage de Stalker"
+        "h0d_loot_name": "Générateur de camouflage de Stalker",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 10,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3393,7 +3471,11 @@
       "catalogue": {
         "categorie": "Lentille",
         "rarete": "Courant",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 1,
+          "supplements": {},
+          "texte": "1"
+        },
         "valeur_troc": {
           "base": 1,
           "supplements": {},
@@ -3413,7 +3495,15 @@
         "politique_revente": "standard",
         "statut": "source_pdf",
         "visible_au_stock_standard": true,
-        "charge_statut": "bareme-valide-2026-11-09"
+        "charge_statut": "bareme-valide-2026-11-09",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 1,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3450,7 +3540,11 @@
       "catalogue": {
         "categorie": "Noyau",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 20,
+          "supplements": {},
+          "texte": "20"
+        },
         "valeur_troc": {
           "base": 20,
           "supplements": {},
@@ -3472,7 +3566,15 @@
         "visible_au_stock_standard": true,
         "charge_statut": "bareme-valide-2026-11-09",
         "h0d_loot_id": "H0D3af7bd3bc121f",
-        "h0d_loot_name": "Noyau de machine lourde"
+        "h0d_loot_name": "Noyau de machine lourde",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 20,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3509,7 +3611,11 @@
       "catalogue": {
         "categorie": "Noyau",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 10,
+          "supplements": {},
+          "texte": "10"
+        },
         "valeur_troc": {
           "base": 10,
           "supplements": {},
@@ -3531,7 +3637,15 @@
         "visible_au_stock_standard": true,
         "charge_statut": "bareme-valide-2026-11-09",
         "h0d_loot_id": "H0D8f622cf994013",
-        "h0d_loot_name": "Noyau de machine moyenne"
+        "h0d_loot_name": "Noyau de machine moyenne",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 10,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3568,7 +3682,11 @@
       "catalogue": {
         "categorie": "Noyau",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
         "valeur_troc": {
           "base": 5,
           "supplements": {},
@@ -3590,7 +3708,15 @@
         "visible_au_stock_standard": true,
         "charge_statut": "bareme-valide-2026-11-09",
         "h0d_loot_id": "H0Dea86910d73587",
-        "h0d_loot_name": "Noyau de petite machine"
+        "h0d_loot_name": "Noyau de petite machine",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 5,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3627,7 +3753,11 @@
       "catalogue": {
         "categorie": "Plaque",
         "rarete": "Courant",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 1,
+          "supplements": {},
+          "texte": "1"
+        },
         "valeur_troc": {
           "base": 1,
           "supplements": {},
@@ -3650,7 +3780,15 @@
         "visible_au_stock_standard": true,
         "charge_statut": "bareme-valide-2026-11-09",
         "h0d_loot_id": "H0D5cfe3cc08ea3d",
-        "h0d_loot_name": "Plaques métalliques"
+        "h0d_loot_name": "Plaques métalliques",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 1,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3687,7 +3825,11 @@
       "catalogue": {
         "categorie": "Pièce rare",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
         "valeur_troc": {
           "base": 5,
           "supplements": {},
@@ -3710,7 +3852,15 @@
         "visible_au_stock_standard": true,
         "charge_statut": "fixe-2026-11-12",
         "h0d_loot_id": "H0D11a979835d911",
-        "h0d_loot_name": "Radar dorsal de Scrapper"
+        "h0d_loot_name": "Radar dorsal de Scrapper",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 5,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3736,7 +3886,11 @@
       "catalogue": {
         "categorie": "Pièce rare",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 10,
+          "supplements": {},
+          "texte": "10"
+        },
         "valeur_troc": {
           "base": 10,
           "supplements": {},
@@ -3754,7 +3908,15 @@
         "politique_revente": "standard",
         "statut": "source_pdf",
         "visible_au_stock_standard": true,
-        "charge_statut": "fixe-2026-11-12"
+        "charge_statut": "fixe-2026-11-12",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 10,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3779,7 +3941,11 @@
       "catalogue": {
         "categorie": "Fluide",
         "rarete": "Peu courant",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 2,
+          "supplements": {},
+          "texte": "2"
+        },
         "valeur_troc": {
           "base": 2,
           "supplements": {},
@@ -3799,7 +3965,15 @@
         "politique_revente": "standard",
         "statut": "source_pdf",
         "visible_au_stock_standard": true,
-        "charge_statut": "fixe-2026-11-12"
+        "charge_statut": "fixe-2026-11-12",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 2,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3825,7 +3999,11 @@
       "catalogue": {
         "categorie": "Pièce rare",
         "rarete": "Rare",
-        "prix_ressources": null,
+        "prix_ressources": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
         "valeur_troc": {
           "base": 5,
           "supplements": {},
@@ -3843,7 +4021,15 @@
         "politique_revente": "standard",
         "statut": "source_pdf",
         "visible_au_stock_standard": true,
-        "charge_statut": "fixe-2026-11-12"
+        "charge_statut": "fixe-2026-11-12",
+        "calibrage_prix_brok": {
+          "date": "2026-12-09",
+          "statut": "tarif_propose_par_calibrage_MJ",
+          "prix_unitaire_ressources": 5,
+          "comparaison": "Ressources déjà tarifées dans ce même catalogue : cellule faible (2), cellule stable (4), circuit abîmé (2), circuit intact (4), lentille optique intacte (2). Chacune a prix d'achat égal à sa valeur de troc.",
+          "methode": "Le MJ a autorisé l'attribution de tarifs cohérents : alignement unitaire sur la valeur de troc H0D déjà fixée ; pas de majoration ni changement de valeur de troc.",
+          "limites": "Tarif de référence pour l'offre de Brok ; la disponibilité oui ne signifie pas stock illimité et ne garantit pas la présence d'une pièce rare à chaque séance. Pas de modification des stocks existants ni des prix en jetons."
+        }
       }
     },
     {
@@ -3977,7 +4163,8 @@
     "Les définitions du catalogue ne suffisent pas à alimenter automatiquement la fonction buildStock pour les vendeurs multiples : le builder doit utiliser la table disponibilite.",
     "Les deux catalogues d’armes/armures (PDF vs Template Manager de référence) doivent être comparés avant import.",
     "Le Module de visée commercial (rare ; 12 + LO + CA) et le Viseur du Chasseur validé ont un rôle proche : ne pas les fusionner sans décision MJ.",
-    "Les effets de fabrication sont validés, mais leur intégration comme bonus automatique sur les armes est différée."
+    "Les effets de fabrication sont validés, mais leur intégration comme bonus automatique sur les armes est différée.",
+    "Brok : tarifs de 15 composants de récupération calibrés le 9 décembre 2026 sur les valeurs de troc préexistantes ; quantités effectivement en stock et renouvellement des pièces rares non fixés. Ne pas traiter 'oui' comme du stock illimité."
   ],
   "stocks_path": [
     "data/stocks/longue-corde-p03.json"

@@ -1,3 +1,15 @@
+## v0.1.36 — Brok : 15 tarifs de composants de récupération (9 décembre 2026)
+
+Le MJ autorise le calibrage des prix manquants de **15 composants disponibles chez Brok**. Leur **valeur de troc était déjà fixée** dans `data/catalogue-objets-artefacts.json`. Sur les sept ressources déjà tarifées dans ce fichier, **cinq possèdent aussi une valeur de troc explicite** ; pour ces cinq références, **prix et valeur de troc coïncident**. Cette convention locale est appliquée aux 15 entrées, sans majoration inventée. Les deux autres ressources déjà tarifées ont une valeur de troc non renseignée, et ne prouvent donc aucune parité.
+
+- Ressources à **1** : batterie vide, circuit brûlé, faisceau de fibres intactes, lentille rayée, plaques métalliques.
+- Ressource à **2** : réservoir de fluide intact.
+- Ressources à **5** : petit noyau de machine, radar dorsal de Scrapper, œil de Watcher intact.
+- Ressources à **10** : générateur de bouclier Shell-Walker, générateur de camouflage Stalker, noyau moyen, réservoir Blaze intact.
+- Ressources à **20** : canon de Ravager intact, noyau lourd.
+
+**Champs modifiés seulement** : `catalogue.prix_ressources` sur les 15 composants, métadonnées de traçabilité du calibrage et documentation/tests/version. Aucune valeur de troc, propriété CSB, disponibilité des autres marchands, recette, stock physique, prix en jetons ou autre objet modifiés. **Le prix d'achat égal à la valeur de troc ne devient pas une règle universelle de revente.** Les pièces rares restent soumises à l'inventaire réel choisi par le MJ, même si `disponibilite.brok="oui"` dans le commerce théorique.
+
 ## v0.1.35 — Trois armes historiques intégrées pour la génération manuelle MJ (7 décembre 2026)
 
 Le Catalogue contient les fiches distinctes de **Lance courte** (1d6 Perforant), **Hache de ferraille** (1d6+1 Tranchant dans l'ancienne source) et **Dague rituelle** (1d4+1 Perforant dans l'ancienne source). Les références proviennent des 13 armes structurées du `STARTER_CATALOG` historique d'Equipment Builder v0.2.6, conservé dans `data/audits/candidats-equipement-externes-2026-11-16.json`. Les valeurs historiques sont conservées et les champs CSB modernes sont séparés entre dés, bonus et FOR de mêlée.

@@ -43,6 +43,12 @@ const s=api.getStatus();
 assert.equal(s.version,manifest.version);
 assert.equal(api.version,manifest.version);
 assert.equal(s.references,281);
+// Les 15 tarifs de Brok sont dans les définitions chargées, sans modifier la taille du Catalogue.
+assert.equal(api.getDefinition("batterie-vide").catalogue.prix_ressources.base,1);
+assert.equal(api.getDefinition("canon-de-ravager-intact").catalogue.prix_ressources.base,20);
+assert.equal(api.getDefinition("noyau-moyen").catalogue.prix_ressources.base,10);
+assert.equal(api.getDefinition("il-de-watcher-intact").catalogue.prix_ressources.base,5);
+assert.equal(api.getDefinition("il-de-watcher-intact").catalogue.valeur_troc.base,5);
 assert.equal(api.resolveDefinition({key:"couteau-de-depecage",kind:"weapon"}).status,"key");
 assert.equal(api.resolveDefinition({name:"Couteau de dépeçage",kind:"weapon"}).key,"couteau-de-depecage");
 assert.equal(api.resolveDefinition({name:"COUTEAU DE DEPECAGE",kind:"weapon"}).status,"name");

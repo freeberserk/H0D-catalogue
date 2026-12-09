@@ -293,8 +293,8 @@ for (const a of armures) {
     assert.equal(a.catalogue.fabrication,undefined,"Recette inventée : "+a.key);
   }
 }
-assert.equal(defs.filter(d=>d.key!=="jeton-reconnaissance"&&d.catalogue?.prix_ressources?.base==null).length,63 + 31 + 26 + 1 + 13 + 1 + 6);
-assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6);
+assert.equal(defs.filter(d=>d.key!=="jeton-reconnaissance"&&d.catalogue?.prix_ressources?.base==null).length,63 + 31 + 26 + 1 + 13 + 1 + 6 + 3 - 15);
+assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3);
 const echo = defs.filter(x=>x.originKey==="forge-echo");
 assert.equal(echo.length,19);
 const plansEcho=echo.filter(x=>x.kind==="armor");
@@ -462,7 +462,7 @@ for(const w of weapons.filter(w=>w.catalogue.risque_batterie_pillarde))
  assert.ok(!w.catalogue.risque_batterie_pillarde.table_d6,"Une table de surcharge non validée est encore active.");
 const culte = armures.filter(x=>x.originKey==="culte-renouveau");
 assert.equal(culte.length,7);
-assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6);
+assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3);
 const byKey = Object.fromEntries(culte.map(d=>[d.key,d]));
 for (const a of culte) {
   assert.equal(a.templateKey,"item-armure");
@@ -534,7 +534,7 @@ for (const f of ["scripts/h0d-catalogue.js","styles/h0d-catalogue.css","README.m
 const crafted = defs.filter(d=>d.catalogue?.etiquettes?.includes("fabrication_validee"));
 const privateDefs = defs.filter(d=>d.catalogue?.visible_au_stock_standard===false);
 assert.equal(crafted.length,80);
-assert.equal(privateDefs.length,81 + 15 + 26 + 1 + 13 + 1 + 6);
+assert.equal(privateDefs.length,81 + 15 + 26 + 1 + 13 + 1 + 6 + 3);
 console.log(`OK — ${defs.length} références (${defs.filter(x=>x.kind==="object").length} objets ; ${defs.filter(x=>x.kind==="resource").length} ressources ; ${armures.length} armures), ${crafted.length} fabrications, ${offers} offres, ${privateDefs.length} références protégées, ${armures.length} armures.`);
 
 // La monnaie de scène n'est pas une ressource de récupération ni un stock marchand.
@@ -804,3 +804,29 @@ for(const d of nouvellesMelee.definitions){
   assert.ok(d.catalogue.references_source.length>0);
   assert.ok(d.catalogue.normalisation_template);
 }
+
+// v0.1.36 — Tarification de Brok : 15 composantes auparavant sans prix, valeur de troc inchangée.
+const artefactsBrok=load("data/catalogue-objets-artefacts.json");
+const nouveauxPrixBrok={
+ "batterie-vide":1,"canon-de-ravager-intact":20,"circuit-brule":1,"faisceau-de-fibres-intactes":1,
+ "generateur-de-bouclier":10,"generateur-furtif-de-stalker":10,"lentille-rayee":1,"noyau-lourd":20,
+ "noyau-moyen":10,"petit-noyau-de-machine":5,"plaque-de-machine-propre":1,"radar-de-scrapper-intact":5,
+ "reservoir-blaze-intact":10,"reservoir-de-fluide-intact":2,"il-de-watcher-intact":5
+};
+assert.equal(Object.keys(nouveauxPrixBrok).length,15);
+const pricedBrok=artefactsBrok.definitions.filter(d=>d.catalogue?.calibrage_prix_brok?.date==="2026-12-09");
+assert.equal(pricedBrok.length,15);
+for(const item of pricedBrok){
+ assert.ok(Object.hasOwn(nouveauxPrixBrok,item.key),"Nouvelle référence inattendue : "+item.key);
+ const price=nouveauxPrixBrok[item.key];
+ assert.equal(item.kind,"resource");
+ assert.equal(item.catalogue.disponibilite.brok,"oui");
+ assert.equal(item.catalogue.prix_ressources.base,price);
+ assert.equal(item.catalogue.prix_ressources.texte,String(price));
+ assert.deepEqual(item.catalogue.prix_ressources.supplements,{});
+ assert.equal(item.catalogue.valeur_troc.base,price);
+ assert.equal(Number(item.props.H0D_Ressource_Valeur_Unitaire),price);
+ assert.equal(item.catalogue.calibrage_prix_brok.prix_unitaire_ressources,price);
+ assert.equal(item.catalogue.visible_au_stock_standard,true);
+}
+assert.equal(artefactsBrok.definitions.filter(d=>d.kind==="resource"&&d.catalogue?.disponibilite?.brok==="oui"&&d.catalogue?.prix_ressources===null).length,0);
