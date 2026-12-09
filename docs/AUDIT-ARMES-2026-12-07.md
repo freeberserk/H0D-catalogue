@@ -1,5 +1,8 @@
 # Audit de reprise des armes — 7 décembre 2026
 
+> **Avancement v0.1.37 :** les quatre armes à distance du second lot sont désormais indexées et générables manuellement : Arbalète légère (19–20/×3), Arc tribal (19–20/×3), Fronde (20/×2), Arc court (19–20/×3). Les munitions, recharges, prises en main et encombrements ont été normalisés. Les bonus historiques +1 restent tracés comme incertitudes ; la liste et les statuts historiques ci-dessous décrivent **l'état avant incorporation**, et ne doivent pas être relus comme l'état actuel du Catalogue.
+
+
 > **Avancement v0.1.35 :** le lot « Lance courte, Hache de ferraille, Dague rituelle » est désormais indexé dans `data/catalogue-armes-historiques-v1.json`. Les trois entrées sont générables manuellement, sans commerce ni stock. Les anciens bonus +1 demeurent tracés comme valeurs historiques, en attente d'un rapprochement éventuel avec les profils PNJ. Prochain lot : quatre armes à distance. Le reste de ce document conserve le raisonnement établi avant l'intégration.
 
 ## Périmètre et preuves
