@@ -1,18 +1,21 @@
 {
   "format": "H0D_EQUIPMENT_CATALOG",
   "formatVersion": 1,
-  "version": "0.1.35",
+  "version": "0.1.37",
   "source_documents": [
     "data/audits/candidats-equipement-externes-2026-11-16.json",
     "H0D Equipment Builder v0.2.6, STARTER_CATALOG historique",
-    "H0D Catalogue v0.1.34 (PR #24)"
+    "H0D Catalogue v0.1.34 (PR #24)",
+    "Décision MJ du 9 décembre 2026 : critique 19–20/×3 de l'Arbalète légère, l'Arc tribal et l'Arc court."
   ],
   "principes": {
     "import": "Trois armes historiques structurées ; génération manuelle MJ autorisée, exclusion des stocks et absence de prix inventés.",
     "regle_force": "Armes de mêlée : FOR normale aux dégâts. Les anciens champs sans FOR étaient des données d'un template antérieur.",
     "calibrage": "Encombrement normalisé par comparaison avec des armes déjà validées ; détails dans chaque fiche.",
     "ecarts": "Les deux formules source avec +1 sont conservées en divisant dés et bonus CSB. Provenance du +1 à rapprocher du PNJ avant normalisation du bonus comme propriété universelle d'équipement.",
-    "separation": "Pas de fusion des références seulement proches par le nom."
+    "separation": "Pas de fusion des références seulement proches par le nom.",
+    "critique_armes_distance_2026_12_09": "Critique 19–20/×3 pour arbalete-legere, arc-tribal et arc-court exclusivement ; fronde inchangée 20/×2. Les autres arcs et arbalètes déjà publiés ne sont pas modifiés.",
+    "normalisation_munitions_distance": "Arbalète légère: Carreau Chargeur 1, Mouvement ; arcs: Fleche Direct 1, Libre ; fronde: Projectile Chargeur 1, Mouvement et FOR aux dégâts. Paramètres calés sur les armes comparables du Catalogue, sans fusion."
   },
   "definitions": [
     {
@@ -272,11 +275,405 @@
         "fabrication_statut": "non_definie",
         "stock_policy": "Ne jamais introduire dans les commerces ou tirages aléatoires sans décision économique explicite."
       }
+    },
+    {
+      "key": "arbalete-legere",
+      "name": "Arbalète légère",
+      "kind": "weapon",
+      "kindLabel": "Arme",
+      "templateKey": "item-arme",
+      "originKey": "caravanes-libres",
+      "origin": "Caravanes Libres",
+      "tier": 1,
+      "source": "H0D Equipment Builder v0.2.6 STARTER_CATALOG archivé ; data/audits/candidats-equipement-externes-2026-11-16.json ; MJ critique 9 décembre 2026",
+      "props": {
+        "H0D_Arme_Categorie": "distance",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "aucune",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Degats": "1d6",
+        "H0D_Arme_Bonus_Degats": "0",
+        "H0D_Arme_Type_Degats": "Perforant",
+        "H0D_Arme_Portee": "20",
+        "H0D_Arme_Mains": "1",
+        "H0D_Arme_Critique_Seuil": "19",
+        "H0D_Arme_Critique_Multiplicateur": "3",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Mode_Munition": "Chargeur",
+        "H0D_Arme_Type_Munition": "Carreau",
+        "H0D_Arme_Consommation_Munition": "1",
+        "H0D_Arme_Recharge": "Mouvement",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "1",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Origine": "Caravanes Libres",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Notes": "Arme historique d'Equipment Builder v0.2.6. Source des dégâts : 1d6 Perforant, portée 20 m. Règle critique MJ du 9 décembre 2026 : 19–20/×3 pour cette arme, sans modification des autres modèles. Prise en main, encombrement et mécanisme des munitions rapprochés des modèles canoniques. Prix et recette non définis, génération MJ hors commerces et tirages aléatoires."
+      },
+      "catalogue": {
+        "categorie": "Arme de faction",
+        "statut": "archive_source_rapprochee_generation_mj",
+        "rarete": null,
+        "prix_ressources": null,
+        "valeur_troc": null,
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "tier_statut": "Minimum technique du format ; palier de jeu non déterminé",
+        "etiquettes": [
+          "arme",
+          "arme_faction",
+          "arme_historique_2026_12_09",
+          "generation_mj",
+          "hors_stock",
+          "economie_a_arbitrer"
+        ],
+        "references_source": [
+          "freeberserk/h0d-equipment-builder @0.2.6 : scripts/h0d-equipment-builder.js#STARTER_CATALOG ; entrée arbalete-legere",
+          "freeberserk/H0D-catalogue:data/audits/candidats-equipement-externes-2026-11-16.json — entrée arbalete-legere"
+        ],
+        "valeurs_source": {
+          "degats": "1d6",
+          "type": "Perforant",
+          "portee": "20",
+          "mains": "1",
+          "critique": "20/×2",
+          "encombrement": "0",
+          "munition": "Fleche",
+          "mode_munition": "Aucune",
+          "carac_degats": "aucune"
+        },
+        "validation_critique": {
+          "date": "2026-12-09",
+          "mj": true,
+          "valeur": "19/×3",
+          "portee": "Uniquement cette référence du lot : Arbalète légère, Arc tribal, Arc court ; pas de modification des armes existantes.",
+          "fronde_maintenue": "20/×2"
+        },
+        "normalisation_template": {
+          "comparaison": "Arbalète de poignet: 1 main, 1 encombrement, Carreau et chargeur à recharger par mouvement. Modèle distinct, portée historique validée 20 m et dés 1d6.",
+          "degats": "1d6 historique → dé 1d6, bonus fixe 0 selon champs CSB modernes ; provenance du bonus fixe non arbitrée si +1.",
+          "mains": "1 ancienne → 1 main(s), comparaison arbalete-de-poignet.",
+          "encombrement": "0 ancien → 1 charge(s), comparaison arbalete-de-poignet.",
+          "munition": "Fleche/Aucune historiques → Carreau/Chargeur ; consommation 1 ; recharge Mouvement.",
+          "force": "Aucun modificateur aux dégâts attribué par la source. Champs de valeur neutre, sans ajout automatique de FOR."
+        },
+        "rapprochement": {
+          "distinct_de": "arbalete-de-poignet",
+          "raison": "Comparaison de propriétés techniques seulement ; ni fusion ni migration des actions PNJ, même si les noms se ressemblent.",
+          "conserver_actions_pnj": true
+        },
+        "limitations": "Génération manuelle MJ autorisée ; aucune vente/recette ou stock quantifié.",
+        "fabrication_statut": "non_definie",
+        "stock_policy": "Ne jamais introduire dans les commerces ou tirages aléatoires sans décision économique explicite."
+      }
+    },
+    {
+      "key": "arc-tribal",
+      "name": "Arc tribal",
+      "kind": "weapon",
+      "kindLabel": "Arme",
+      "templateKey": "item-arme",
+      "originKey": "dent-ambre",
+      "origin": "Clan de la Dent d'Ambre",
+      "tier": 1,
+      "source": "H0D Equipment Builder v0.2.6 STARTER_CATALOG archivé ; data/audits/candidats-equipement-externes-2026-11-16.json ; MJ critique 9 décembre 2026",
+      "props": {
+        "H0D_Arme_Categorie": "distance",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "aucune",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Degats": "1d6",
+        "H0D_Arme_Bonus_Degats": "0",
+        "H0D_Arme_Type_Degats": "Perforant",
+        "H0D_Arme_Portee": "12",
+        "H0D_Arme_Mains": "2",
+        "H0D_Arme_Critique_Seuil": "19",
+        "H0D_Arme_Critique_Multiplicateur": "3",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Mode_Munition": "Direct",
+        "H0D_Arme_Type_Munition": "Fleche",
+        "H0D_Arme_Consommation_Munition": "1",
+        "H0D_Arme_Recharge": "Libre",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Origine": "Clan de la Dent d'Ambre",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Notes": "Arme historique d'Equipment Builder v0.2.6. Source des dégâts : 1d6 Perforant, portée 12 m. Règle critique MJ du 9 décembre 2026 : 19–20/×3 pour cette arme, sans modification des autres modèles. Prise en main, encombrement et mécanisme des munitions rapprochés des modèles canoniques. Prix et recette non définis, génération MJ hors commerces et tirages aléatoires."
+      },
+      "catalogue": {
+        "categorie": "Arme de faction",
+        "statut": "archive_source_rapprochee_generation_mj",
+        "rarete": null,
+        "prix_ressources": null,
+        "valeur_troc": null,
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "tier_statut": "Minimum technique du format ; palier de jeu non déterminé",
+        "etiquettes": [
+          "arme",
+          "arme_faction",
+          "arme_historique_2026_12_09",
+          "generation_mj",
+          "hors_stock",
+          "economie_a_arbitrer"
+        ],
+        "references_source": [
+          "freeberserk/h0d-equipment-builder @0.2.6 : scripts/h0d-equipment-builder.js#STARTER_CATALOG ; entrée arc-tribal",
+          "freeberserk/H0D-catalogue:data/audits/candidats-equipement-externes-2026-11-16.json — entrée arc-tribal"
+        ],
+        "valeurs_source": {
+          "degats": "1d6",
+          "type": "Perforant",
+          "portee": "12",
+          "mains": "1",
+          "critique": "20/×2",
+          "encombrement": "0",
+          "munition": "Fleche",
+          "mode_munition": "Aucune",
+          "carac_degats": "aucune"
+        },
+        "validation_critique": {
+          "date": "2026-12-09",
+          "mj": true,
+          "valeur": "19/×3",
+          "portee": "Uniquement cette référence du lot : Arbalète légère, Arc tribal, Arc court ; pas de modification des armes existantes.",
+          "fronde_maintenue": "20/×2"
+        },
+        "normalisation_template": {
+          "comparaison": "Arc de chasse renforcé: deux mains, 1 encombrement, munition Flèche directe et recharge libre. Arc tribal historique 1d6 portée 12 m: distinct.",
+          "degats": "1d6 historique → dé 1d6, bonus fixe 0 selon champs CSB modernes ; provenance du bonus fixe non arbitrée si +1.",
+          "mains": "1 ancienne → 2 main(s), comparaison arc-de-chasse-renforce.",
+          "encombrement": "0 ancien → 1 charge(s), comparaison arc-de-chasse-renforce.",
+          "munition": "Fleche/Aucune historiques → Fleche/Direct ; consommation 1 ; recharge Libre.",
+          "force": "Aucun modificateur aux dégâts attribué par la source. Champs de valeur neutre, sans ajout automatique de FOR."
+        },
+        "rapprochement": {
+          "distinct_de": "arc-de-chasse-renforce",
+          "raison": "Comparaison de propriétés techniques seulement ; ni fusion ni migration des actions PNJ, même si les noms se ressemblent.",
+          "conserver_actions_pnj": true
+        },
+        "limitations": "Génération manuelle MJ autorisée ; aucune vente/recette ou stock quantifié.",
+        "fabrication_statut": "non_definie",
+        "stock_policy": "Ne jamais introduire dans les commerces ou tirages aléatoires sans décision économique explicite."
+      }
+    },
+    {
+      "key": "fronde",
+      "name": "Fronde",
+      "kind": "weapon",
+      "kindLabel": "Arme",
+      "templateKey": "item-arme",
+      "originKey": "culte-renouveau",
+      "origin": "Culte du Renouveau",
+      "tier": 1,
+      "source": "H0D Equipment Builder v0.2.6 STARTER_CATALOG archivé ; data/audits/candidats-equipement-externes-2026-11-16.json ; MJ critique 9 décembre 2026",
+      "props": {
+        "H0D_Arme_Categorie": "distance",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "FOR",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Degats": "1d4",
+        "H0D_Arme_Bonus_Degats": "1",
+        "H0D_Arme_Type_Degats": "Contondant",
+        "H0D_Arme_Portee": "9",
+        "H0D_Arme_Mains": "1",
+        "H0D_Arme_Critique_Seuil": "20",
+        "H0D_Arme_Critique_Multiplicateur": "2",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Encombrement": "0",
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Mode_Munition": "Chargeur",
+        "H0D_Arme_Type_Munition": "Projectile",
+        "H0D_Arme_Consommation_Munition": "1",
+        "H0D_Arme_Recharge": "Mouvement",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "1",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Origine": "Culte du Renouveau",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Notes": "Arme historique d'Equipment Builder v0.2.6. Source des dégâts : 1d4+1 Contondant, portée 9 m. Bonus fixe +1 repris de l'ancienne formule, provenance arme ou PNJ à clarifier. Règle critique MJ du 9 décembre 2026 : Fronde inchangée 20/×2. Objets propulsés : modificateur FOR aux dégâts. Prise en main, encombrement et mécanisme des munitions rapprochés des modèles canoniques. Prix et recette non définis, génération MJ hors commerces et tirages aléatoires."
+      },
+      "catalogue": {
+        "categorie": "Arme de faction",
+        "statut": "archive_source_rapprochee_generation_mj",
+        "rarete": null,
+        "prix_ressources": null,
+        "valeur_troc": null,
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "tier_statut": "Minimum technique du format ; palier de jeu non déterminé",
+        "etiquettes": [
+          "arme",
+          "arme_faction",
+          "arme_historique_2026_12_09",
+          "generation_mj",
+          "hors_stock",
+          "economie_a_arbitrer"
+        ],
+        "references_source": [
+          "freeberserk/h0d-equipment-builder @0.2.6 : scripts/h0d-equipment-builder.js#STARTER_CATALOG ; entrée fronde",
+          "freeberserk/H0D-catalogue:data/audits/candidats-equipement-externes-2026-11-16.json — entrée fronde"
+        ],
+        "valeurs_source": {
+          "degats": "1d4+1",
+          "type": "Contondant",
+          "portee": "9",
+          "mains": "1",
+          "critique": "20/×2",
+          "encombrement": "0",
+          "munition": "Fleche",
+          "mode_munition": "Aucune",
+          "carac_degats": "aucune"
+        },
+        "validation_critique": {
+          "date": "2026-12-09",
+          "mj": true,
+          "valeur": "20/×2",
+          "portee": "Uniquement cette référence du lot : Arbalète légère, Arc tribal, Arc court ; pas de modification des armes existantes.",
+          "fronde_maintenue": "20/×2"
+        },
+        "normalisation_template": {
+          "comparaison": "Fronde de chasse: 1 main, charge 0, Projectile, Chargeur 1, recharge mouvement, FOR aux dégâts. Fronde historique distincte 1d4+1.",
+          "degats": "1d4+1 historique → dé 1d4, bonus fixe 1 selon champs CSB modernes ; provenance du bonus fixe non arbitrée si +1.",
+          "mains": "1 ancienne → 1 main(s), comparaison fronde-de-chasse.",
+          "encombrement": "0 ancien → 0 charge(s), comparaison fronde-de-chasse.",
+          "munition": "Fleche/Aucune historiques → Projectile/Chargeur ; consommation 1 ; recharge Mouvement.",
+          "force": "Règle générale MJ : tous les projectiles propulsés ajoutent FOR aux dégâts."
+        },
+        "rapprochement": {
+          "distinct_de": "fronde-de-chasse",
+          "raison": "Comparaison de propriétés techniques seulement ; ni fusion ni migration des actions PNJ, même si les noms se ressemblent.",
+          "conserver_actions_pnj": true
+        },
+        "limitations": "+1 conservé de l'archive, sans preuve de son caractère intrinsèque ; à arbitrer séparément. Génération manuelle MJ autorisée, hors stocks.",
+        "fabrication_statut": "non_definie",
+        "stock_policy": "Ne jamais introduire dans les commerces ou tirages aléatoires sans décision économique explicite."
+      }
+    },
+    {
+      "key": "arc-court",
+      "name": "Arc court",
+      "kind": "weapon",
+      "kindLabel": "Arme",
+      "templateKey": "item-arme",
+      "originKey": "pillards-rouges",
+      "origin": "Pillards Rouges",
+      "tier": 1,
+      "source": "H0D Equipment Builder v0.2.6 STARTER_CATALOG archivé ; data/audits/candidats-equipement-externes-2026-11-16.json ; MJ critique 9 décembre 2026",
+      "props": {
+        "H0D_Arme_Categorie": "distance",
+        "H0D_Arme_Carac_Attaque": "aucune",
+        "H0D_Arme_Carac_Degats": "aucune",
+        "H0D_Arme_Bonus_Attaque": "0",
+        "H0D_Arme_Degats": "1d6",
+        "H0D_Arme_Bonus_Degats": "1",
+        "H0D_Arme_Type_Degats": "Perforant",
+        "H0D_Arme_Portee": "15",
+        "H0D_Arme_Mains": "2",
+        "H0D_Arme_Critique_Seuil": "19",
+        "H0D_Arme_Critique_Multiplicateur": "3",
+        "H0D_Arme_Equipee": false,
+        "H0D_Stockage": "PJ",
+        "H0D_Arme_Active": false,
+        "H0D_Arme_Encombrement": "1",
+        "H0D_Arme_Zone": "",
+        "H0D_Arme_Mode_Munition": "Direct",
+        "H0D_Arme_Type_Munition": "Fleche",
+        "H0D_Arme_Consommation_Munition": "1",
+        "H0D_Arme_Recharge": "Libre",
+        "H0D_Arme_Munitions": "0",
+        "H0D_Arme_Munitions_Max": "0",
+        "H0D_Arme_Element": "Aucun",
+        "H0D_Arme_Origine": "Pillards Rouges",
+        "H0D_Arme_Cout": "",
+        "H0D_Arme_Traits_Table": {},
+        "H0D_Arme_Effet_Special": "",
+        "H0D_Arme_Notes": "Arme historique d'Equipment Builder v0.2.6. Source des dégâts : 1d6+1 Perforant, portée 15 m. Bonus fixe +1 repris de l'ancienne formule, provenance arme ou PNJ à clarifier. Règle critique MJ du 9 décembre 2026 : 19–20/×3 pour cette arme, sans modification des autres modèles. Prise en main, encombrement et mécanisme des munitions rapprochés des modèles canoniques. Prix et recette non définis, génération MJ hors commerces et tirages aléatoires."
+      },
+      "catalogue": {
+        "categorie": "Arme de faction",
+        "statut": "archive_source_rapprochee_generation_mj",
+        "rarete": null,
+        "prix_ressources": null,
+        "valeur_troc": null,
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "tier_statut": "Minimum technique du format ; palier de jeu non déterminé",
+        "etiquettes": [
+          "arme",
+          "arme_faction",
+          "arme_historique_2026_12_09",
+          "generation_mj",
+          "hors_stock",
+          "economie_a_arbitrer"
+        ],
+        "references_source": [
+          "freeberserk/h0d-equipment-builder @0.2.6 : scripts/h0d-equipment-builder.js#STARTER_CATALOG ; entrée arc-court",
+          "freeberserk/H0D-catalogue:data/audits/candidats-equipement-externes-2026-11-16.json — entrée arc-court"
+        ],
+        "valeurs_source": {
+          "degats": "1d6+1",
+          "type": "Perforant",
+          "portee": "15",
+          "mains": "1",
+          "critique": "20/×2",
+          "encombrement": "0",
+          "munition": "Fleche",
+          "mode_munition": "Aucune",
+          "carac_degats": "aucune"
+        },
+        "validation_critique": {
+          "date": "2026-12-09",
+          "mj": true,
+          "valeur": "19/×3",
+          "portee": "Uniquement cette référence du lot : Arbalète légère, Arc tribal, Arc court ; pas de modification des armes existantes.",
+          "fronde_maintenue": "20/×2"
+        },
+        "normalisation_template": {
+          "comparaison": "Arc de chasse renforcé: deux mains, charge 1, Flèche, Direct et recharge libre. Arc court historique 1d6+1, 15 m; modèle distinct des arcs de guetteurs à 18 m.",
+          "degats": "1d6+1 historique → dé 1d6, bonus fixe 1 selon champs CSB modernes ; provenance du bonus fixe non arbitrée si +1.",
+          "mains": "1 ancienne → 2 main(s), comparaison arc-de-chasse-renforce.",
+          "encombrement": "0 ancien → 1 charge(s), comparaison arc-de-chasse-renforce.",
+          "munition": "Fleche/Aucune historiques → Fleche/Direct ; consommation 1 ; recharge Libre.",
+          "force": "Aucun modificateur aux dégâts attribué par la source. Champs de valeur neutre, sans ajout automatique de FOR."
+        },
+        "rapprochement": {
+          "distinct_de": "arc-de-chasse-renforce",
+          "raison": "Comparaison de propriétés techniques seulement ; ni fusion ni migration des actions PNJ, même si les noms se ressemblent.",
+          "conserver_actions_pnj": true
+        },
+        "limitations": "+1 conservé de l'archive, sans preuve de son caractère intrinsèque ; à arbitrer séparément. Génération manuelle MJ autorisée, hors stocks.",
+        "fabrication_statut": "non_definie",
+        "stock_policy": "Ne jamais introduire dans les commerces ou tirages aléatoires sans décision économique explicite."
+      }
     }
   ],
   "a_valider": [
     "Hache de ferraille et Dague rituelle : vérifier si le +1 historique est une propriété fixe de l'arme ou le modificateur personnel du PNJ qui utilisait la fiche source ; aucune action PNJ modifiée.",
     "Économie : prix, recettes et distribution marchande non définis ; générations MJ uniquement.",
-    "La comparaison d'encombrement substitue 1 charge aux anciennes valeurs 0 de Lance courte et Hache de ferraille. Dague rituelle conserve 0."
+    "La comparaison d'encombrement substitue 1 charge aux anciennes valeurs 0 de Lance courte et Hache de ferraille. Dague rituelle conserve 0.",
+    "Armes à distance historiques : le +1 des formules Fronde (1d4+1) et Arc court (1d6+1) reste enregistré comme source du Builder, sans preuve de son origine intrinsèque vs bonus du PNJ ; arbitrage éventuel ultérieur, n'empêche pas l'import manuel.",
+    "Arbalète légère pliable (Messager) : portée de l'action PNJ 18 m vs arbalete-legere historique 20 m ; pas de fusion et aucune action PNJ modifiée. Variantes d'arcs courts à 18 m distinctes du modèle historique à 15 m."
   ]
 }
