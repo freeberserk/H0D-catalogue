@@ -1,6 +1,6 @@
 ## v0.1.36 — Brok : 15 tarifs de composants de récupération (9 décembre 2026)
 
-Le MJ autorise le calibrage des prix manquants de **15 composants disponibles chez Brok**. Leur **valeur de troc était déjà fixée** dans `data/catalogue-objets-artefacts.json`. Les sept ressources comparables déjà tarifées dans ce catalogue utilisent un **prix en ressources égal à leur valeur de troc** ; cette convention locale est appliquée aux 15 entrées, sans majoration inventée.
+Le MJ autorise le calibrage des prix manquants de **15 composants disponibles chez Brok**. Leur **valeur de troc était déjà fixée** dans `data/catalogue-objets-artefacts.json`. Sur les sept ressources déjà tarifées dans ce fichier, **cinq possèdent aussi une valeur de troc explicite** ; pour ces cinq références, **prix et valeur de troc coïncident**. Cette convention locale est appliquée aux 15 entrées, sans majoration inventée. Les deux autres ressources déjà tarifées ont une valeur de troc non renseignée, et ne prouvent donc aucune parité.
 
 - Ressources à **1** : batterie vide, circuit brûlé, faisceau de fibres intactes, lentille rayée, plaques métalliques.
 - Ressource à **2** : réservoir de fluide intact.
