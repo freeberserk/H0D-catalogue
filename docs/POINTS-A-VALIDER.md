@@ -1,3 +1,13 @@
+## Quatre armes à distance intégrées — v0.1.37 (9 décembre 2026)
+
+- **Décision MJ** : `arbalete-legere`, `arc-tribal`, `arc-court` ont désormais critique **19–20/×3**. `fronde` reste **20/×2**. Ne pas modifier par analogie les arcs/arbalètes déjà présents dans le Catalogue.
+- Quatre références distinctes issues de l'ancien Builder, avec portées documentées **20 m, 12 m, 9 m, 15 m** dans cet ordre. Aucune fusion nominale avec `arbalete-de-poignet`, `arc-de-chasse-renforce` ou `fronde-de-chasse`.
+- Munitions harmonisées : Arbalète légère = `Carreau`/Chargeur, arcs = `Fleche`/Direct, Fronde = `Projectile`/Chargeur (avec FOR aux dégâts). Consommation 1 munition par attaque, recharges calées sur les références existantes.
+- Arcs historiques passés à 2 mains et charge 1 ; arbalète 1 main et charge 1 ; fronde 1 main et charge 0. Comparaisons indiquées dans chaque fiche.
+- Les **+1 historiques** de la Fronde et de l'Arc court sont conservés sans preuve de leur origine (arme ou bonus de PNJ) : arbitrage éventuel ultérieur, **non bloquant** pour la génération manuelle MJ.
+- Les différentes portées PNJ à 18 m restent celles des actions NPC ; ne pas assimiler sans preuve une arbalète pliable 18 m à l'Arbalète légère historique 20 m ou un Arc court de guetteur à 18 m à l'Arc court historique 15 m.
+- Pas de prix ni de recettes inventés ; quatre références `pret_pour_builder:true` mais `visible_au_stock_standard:false` et `generable_stock_aleatoire:false`.
+
 ## Brok — tarifs de 15 composants complétés (v0.1.36, 9 décembre 2026)
 
 - Les 15 références `kind:resource` dont `disponibilite.brok="oui"` et `prix_ressources:null` ont désormais un prix de référence en ressources, calibré sur leur **valeur de troc déjà validée** et sur les **5 correspondances vérifiables prix/troc** parmi les 7 ressources déjà tarifées dans le même catalogue.
