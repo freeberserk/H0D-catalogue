@@ -293,8 +293,8 @@ for (const a of armures) {
     assert.equal(a.catalogue.fabrication,undefined,"Recette inventée : "+a.key);
   }
 }
-assert.equal(defs.filter(d=>d.key!=="jeton-reconnaissance"&&d.catalogue?.prix_ressources?.base==null).length,63 + 31 + 26 + 1 + 13 + 1 + 6 + 3 - 15);
-assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3);
+assert.equal(defs.filter(d=>d.key!=="jeton-reconnaissance"&&d.catalogue?.prix_ressources?.base==null).length,63 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 - 15);
+assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4);
 const echo = defs.filter(x=>x.originKey==="forge-echo");
 assert.equal(echo.length,19);
 const plansEcho=echo.filter(x=>x.kind==="armor");
@@ -419,7 +419,7 @@ assert.equal(sennAmmo.nom_pour_la_scene,"Flèches renforcées ×5");
 
 const personalKeys = new Set(councilHammer.map(d=>d.key));
 const weapons=defs.filter(d=>d.kind==="weapon" && !personalKeys.has(d.key) && d.key!=="lance-de-chasse-longue" && d.catalogue?.statut==="integree_v015");
-assert.equal(defs.filter(d=>d.kind==="weapon").length,53);
+assert.equal(defs.filter(d=>d.kind==="weapon").length,57);
 assert.equal(weapons.length,28);
 const expected={ "dent-ambre":11,"caravanes-libres":3,"pillards-rouges":8,"culte-renouveau":2,"heritiers-soleil":4 };
 for(const [origin,count] of Object.entries(expected)) assert.equal(weapons.filter(w=>w.originKey===origin).length,count);
@@ -462,7 +462,7 @@ for(const w of weapons.filter(w=>w.catalogue.risque_batterie_pillarde))
  assert.ok(!w.catalogue.risque_batterie_pillarde.table_d6,"Une table de surcharge non validée est encore active.");
 const culte = armures.filter(x=>x.originKey==="culte-renouveau");
 assert.equal(culte.length,7);
-assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3);
+assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4);
 const byKey = Object.fromEntries(culte.map(d=>[d.key,d]));
 for (const a of culte) {
   assert.equal(a.templateKey,"item-armure");
@@ -534,7 +534,7 @@ for (const f of ["scripts/h0d-catalogue.js","styles/h0d-catalogue.css","README.m
 const crafted = defs.filter(d=>d.catalogue?.etiquettes?.includes("fabrication_validee"));
 const privateDefs = defs.filter(d=>d.catalogue?.visible_au_stock_standard===false);
 assert.equal(crafted.length,80);
-assert.equal(privateDefs.length,81 + 15 + 26 + 1 + 13 + 1 + 6 + 3);
+assert.equal(privateDefs.length,81 + 15 + 26 + 1 + 13 + 1 + 6 + 3 + 4);
 console.log(`OK — ${defs.length} références (${defs.filter(x=>x.kind==="object").length} objets ; ${defs.filter(x=>x.kind==="resource").length} ressources ; ${armures.length} armures), ${crafted.length} fabrications, ${offers} offres, ${privateDefs.length} références protégées, ${armures.length} armures.`);
 
 // La monnaie de scène n'est pas une ressource de récupération ni un stock marchand.
@@ -626,11 +626,11 @@ for(const d of external.candidates){
  assert.ok(d.sourceProps&&typeof d.sourceProps==="object"&&!Array.isArray(d.sourceProps),d.key);
  assert.ok(d.sourceFile&&d.sourceRef&&d.originRepo,d.key+": provenance requise");
  // Rapport de novembre historique ; trois références promues en décembre conservent leur traçabilité.
- const promuesDecembre=new Set(["lance-courte","hache-ferraille","dague-rituelle"]);
+ const promuesDecembre=new Set(["lance-courte","hache-ferraille","dague-rituelle","arbalete-legere","arc-tribal","fronde","arc-court"]);
  if(promuesDecembre.has(d.key)){
    const item=defs.find(x=>x.key===d.key);
    assert.ok(item&&item.kind==="weapon");
-   assert.ok(item.catalogue.etiquettes.includes("arme_historique_2026_12_07"));
+   assert.ok(item.catalogue.etiquettes.includes(["arbalete-legere","arc-tribal","fronde","arc-court"].includes(d.key)?"arme_historique_2026_12_09":"arme_historique_2026_12_07"));
    assert.ok(item.catalogue.references_source.some(ref=>ref.includes(d.key)));
  }else{
    assert.ok(!knownKeys.has(d.key),d.key+": aucune promotion non auditée");
@@ -779,10 +779,10 @@ assert.equal(dByKey["lame-solaire-lourde"].catalogue.degats_elementaires_valides
 
 // v0.1.35 — Trois armes historiques structurées, générables pour le MJ et exclues des stocks.
 const nouvellesMelee=load("data/catalogue-armes-historiques-v1.json");
-assert.equal(nouvellesMelee.version,"0.1.35");
+assert.equal(nouvellesMelee.version,"0.1.37");
 const expectedNouvelles={"lance-courte":["1d6","0","Perforant","1"],"hache-ferraille":["1d6","1","Tranchant","1"],"dague-rituelle":["1d4","1","Perforant","0"]};
-assert.deepEqual(nouvellesMelee.definitions.map(d=>d.key),Object.keys(expectedNouvelles));
-for(const d of nouvellesMelee.definitions){
+assert.deepEqual(nouvellesMelee.definitions.filter(d=>Object.hasOwn(expectedNouvelles,d.key)).map(d=>d.key),Object.keys(expectedNouvelles));
+for(const d of nouvellesMelee.definitions.filter(d=>Object.hasOwn(expectedNouvelles,d.key))){
   const [deg,bonus,type,charge]=expectedNouvelles[d.key];
   assert.equal(d.kind,"weapon");
   assert.equal(d.templateKey,"item-arme");
@@ -830,3 +830,42 @@ for(const item of pricedBrok){
  assert.equal(item.catalogue.visible_au_stock_standard,true);
 }
 assert.equal(artefactsBrok.definitions.filter(d=>d.kind==="resource"&&d.catalogue?.disponibilite?.brok==="oui"&&d.catalogue?.prix_ressources===null).length,0);
+
+// v0.1.37 — Quatre armes à distance ; critique MJ de 19–20/×3 pour trois seulement.
+const expectedDistance={
+ "arbalete-legere":{deg:"1d6",bonus:"0",portee:"20",crit:["19","3"],mains:"1",enc:"1",mode:"Chargeur",munition:"Carreau",recharge:"Mouvement",max:"1",stat:"aucune"},
+ "arc-tribal":{deg:"1d6",bonus:"0",portee:"12",crit:["19","3"],mains:"2",enc:"1",mode:"Direct",munition:"Fleche",recharge:"Libre",max:"0",stat:"aucune"},
+ "fronde":{deg:"1d4",bonus:"1",portee:"9",crit:["20","2"],mains:"1",enc:"0",mode:"Chargeur",munition:"Projectile",recharge:"Mouvement",max:"1",stat:"FOR"},
+ "arc-court":{deg:"1d6",bonus:"1",portee:"15",crit:["19","3"],mains:"2",enc:"1",mode:"Direct",munition:"Fleche",recharge:"Libre",max:"0",stat:"aucune"}
+};
+assert.equal(nouvellesMelee.definitions.length,7);
+for(const [key,c] of Object.entries(expectedDistance)){
+ const d=nouvellesMelee.definitions.find(x=>x.key===key);
+ assert.ok(d,key);
+ assert.equal(d.props.H0D_Arme_Categorie,"distance");
+ assert.equal(d.props.H0D_Arme_Degats,c.deg);
+ assert.equal(d.props.H0D_Arme_Bonus_Degats,c.bonus);
+ assert.equal(d.props.H0D_Arme_Portee,c.portee);
+ assert.equal(d.props.H0D_Arme_Critique_Seuil,c.crit[0]);
+ assert.equal(d.props.H0D_Arme_Critique_Multiplicateur,c.crit[1]);
+ assert.equal(d.props.H0D_Arme_Mains,c.mains);
+ assert.equal(d.props.H0D_Arme_Encombrement,c.enc);
+ assert.equal(d.props.H0D_Arme_Type_Munition,c.munition);
+ assert.equal(d.props.H0D_Arme_Mode_Munition,c.mode);
+ assert.equal(d.props.H0D_Arme_Consommation_Munition,"1");
+ assert.equal(d.props.H0D_Arme_Recharge,c.recharge);
+ assert.equal(d.props.H0D_Arme_Munitions_Max,c.max);
+ assert.equal(d.props.H0D_Arme_Carac_Degats,c.stat);
+ assert.equal(d.catalogue.pret_pour_builder,true);
+ assert.equal(d.catalogue.visible_au_stock_standard,false);
+ assert.equal(d.catalogue.generable_stock_aleatoire,false);
+ assert.equal(d.catalogue.prix_ressources,null);
+ assert.equal(d.props.H0D_Arme_Cout,"");
+ assert.equal(d.catalogue.valeurs_source.critique,"20/×2"); // Source antérieure, pas critique actuel.
+ assert.ok(d.catalogue.references_source.length>0);
+ assert.ok(d.catalogue.normalisation_template);
+}
+for(const key of ["arbalete-de-poignet","arc-de-chasse-renforce","fronde-de-chasse"]){
+ const d=defs.find(x=>x.key===key);
+ assert.ok(d && !d.catalogue.etiquettes?.includes("arme_historique_2026_12_09"));
+}

@@ -1,3 +1,19 @@
+## v0.1.37 — Quatre armes à distance rapprochées du Catalogue (9 décembre 2026)
+
+Le MJ fixe un critique **19–20/×3 pour l'Arbalète légère, l'Arc tribal et l'Arc court** du lot historique, en remplacement de leurs anciens 20/×2. **La Fronde conserve 20/×2.** Aucun autre arc ni aucune autre arbalète du Catalogue existant n'est modifié.
+
+Les quatre fiches ont été ajoutées à `data/catalogue-armes-historiques-v1.json` à partir de l'archive `data/audits/candidats-equipement-externes-2026-11-16.json`, sans fusion avec les autres références canoniques :
+- **Arbalète légère** : 1d6 Perforant, portée 20 m, 1 main, encombrement 1, **19–20/×3**, carreaux, chargeur 1, recharge mouvement.
+- **Arc tribal** : 1d6 Perforant, portée 12 m, 2 mains, encombrement 1, **19–20/×3**, flèches directes, recharge libre.
+- **Fronde** : 1d4+1 Contondant (valeur historique), portée 9 m, 1 main, encombrement 0, **20/×2**, projectiles, chargeur 1, recharge mouvement. **FOR aux dégâts** selon la règle des objets propulsés.
+- **Arc court** : 1d6+1 Perforant (valeur historique), portée 15 m, 2 mains, encombrement 1, **19–20/×3**, flèches directes, recharge libre.
+
+En cas de +1 dans l'ancienne formule, le champ CSB sépare le dé et le bonus. Sa provenance exacte (propriété intrinsèque ou éventuel modificateur de PNJ) reste **à arbitrer**, tracée dans chaque fiche, sans modifier les attaques PNJ. Les mains/encombrements/types de munitions/modes/recharges ont été **harmonisés par comparaison** avec les références fonctionnelles du Catalogue ; ce ne sont pas des validations historiques fictives.
+
+Les quatre nouvelles armes sont générables **manuellement par le MJ** (`pret_pour_builder:true`) et **hors commerce/stocks aléatoires**. Prix, recettes, quantités et éventuelles variantes de PNJ restent non définis. Les autres portées des profils PNJ (18 m) ne sont pas remplacées silencieusement.
+
+**Après ce lot : 285 références, dont 57 armes** ; aucun changement des prix Brok, des stocks Senn, ni migration d'Items existants.
+
 ## v0.1.36 — Brok : 15 tarifs de composants de récupération (9 décembre 2026)
 
 Le MJ autorise le calibrage des prix manquants de **15 composants disponibles chez Brok**. Leur **valeur de troc était déjà fixée** dans `data/catalogue-objets-artefacts.json`. Sur les sept ressources déjà tarifées dans ce fichier, **cinq possèdent aussi une valeur de troc explicite** ; pour ces cinq références, **prix et valeur de troc coïncident**. Cette convention locale est appliquée aux 15 entrées, sans majoration inventée. Les deux autres ressources déjà tarifées ont une valeur de troc non renseignée, et ne prouvent donc aucune parité.

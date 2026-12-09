@@ -26,11 +26,11 @@ const eronSpear=allDefinitions.find(x=>x.key==="lance-courte-secours-eron");
 assert.ok(eronSpear&&eronSpear.catalogue.statut==="validee_mj");
 assert.equal(eronSpear.catalogue.prix_ressources,null);
 const nouvellesReferences=new Set([...read("data/catalogue-equipements-conseil.json").definitions.map(x=>x.key),"lance-de-chasse-longue"]);
-const definitions=allDefinitions.filter(x=>x.catalogue?.statut!=="integre-h0d-loot-2026-11-12"&&!nouvellesReferences.has(x.key)&&!x.catalogue?.etiquettes?.includes("objets_2026_11_17")&&x.key!=="javelot-de-rechange"&&!x.catalogue?.etiquettes?.includes("arme_faction_consolidee_2026_11_22")&&!x.catalogue?.etiquettes?.includes("arme_historique_2026_12_07"));
+const definitions=allDefinitions.filter(x=>x.catalogue?.statut!=="integre-h0d-loot-2026-11-12"&&!nouvellesReferences.has(x.key)&&!x.catalogue?.etiquettes?.includes("objets_2026_11_17")&&x.key!=="javelot-de-rechange"&&!x.catalogue?.etiquettes?.includes("arme_faction_consolidee_2026_11_22")&&!x.catalogue?.etiquettes?.includes("arme_historique_2026_12_07")&&!x.catalogue?.etiquettes?.includes("arme_historique_2026_12_09"));
 // Le rapport figé du 8 novembre porte sur les 199 équipements d\'origine : exclure aussi le nouveau javelot et les jetons.
 const equipmentDefinitions=definitions.filter(x=>x.key!=="jeton-reconnaissance");
 assert.equal(definitions.length,200);
-assert.equal(allDefinitions.length,281);
+assert.equal(allDefinitions.length,285);
 
 assert.ok(!index.catalogues.some(path=>path.startsWith("data/audits/")),
  "Le rapport d'audit ne doit jamais devenir une table de génération.");
@@ -64,10 +64,10 @@ for(const r of audit.equipmentBuilder.records){
  assert.equal(r.importReady,false,"Import non validé : "+r.id);
  assert.equal(r.decision,"audit_en_attente");
  assert.ok(r.fieldReview.includes("catalogue-metadata-missing"));
- const promuesDecembre=new Set(["lance-courte","hache-ferraille","dague-rituelle"]);
+ const promuesDecembre=new Set(["lance-courte","hache-ferraille","dague-rituelle","arbalete-legere","arc-tribal","fronde","arc-court"]);
  if(promuesDecembre.has(r.id)){
    const item=allDefinitions.find(d=>d.key===r.id);
-   assert.ok(item?.catalogue?.etiquettes?.includes("arme_historique_2026_12_07"),"Promotion avec source manquante : "+r.id);
+   assert.ok(item?.catalogue?.etiquettes?.includes(["arbalete-legere","arc-tribal","fronde","arc-court"].includes(r.id)?"arme_historique_2026_12_09":"arme_historique_2026_12_07"),"Promotion avec source manquante : "+r.id);
    assert.ok(item?.catalogue?.references_source?.some(v=>v.includes(r.id)),"Provenance historique absente : "+r.id);
  }else assert.ok(!allDefinitions.some(d=>d.key===r.id),"Référence historique promue sans audit : "+r.id);
 }
@@ -81,4 +81,4 @@ assert.equal(audit.factions.reduce((n,f)=>n+f.profiles,0),69);
 assert.equal(audit.factions.reduce((n,f)=>n+f.mentions,0),392);
 assert.equal(audit.factions.reduce((n,f)=>n+f.exactNameMatches,0),9);
 assert.ok(audit.provenance.every(s=>/^[a-f0-9]{40}$/.test(s.sourceCommit)),"Sources liées à des commits immuables.");
-console.log("OK — Audit historique 199/33/392 conservé ; 15 tarifs de ressources Brok ajoutés dans le présent, six lames et trois armes historiques intégrées en supplément.");
+console.log("OK — Audit historique 199/33/392 conservé ; 15 tarifs de ressources Brok ajoutés dans le présent, six lames et sept armes historiques intégrées en supplément.");

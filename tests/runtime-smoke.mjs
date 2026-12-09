@@ -42,7 +42,7 @@ await api.whenReady();
 const s=api.getStatus();
 assert.equal(s.version,manifest.version);
 assert.equal(api.version,manifest.version);
-assert.equal(s.references,281);
+assert.equal(s.references,285);
 // Les 15 tarifs de Brok sont dans les définitions chargées, sans modifier la taille du Catalogue.
 assert.equal(api.getDefinition("batterie-vide").catalogue.prix_ressources.base,1);
 assert.equal(api.getDefinition("canon-de-ravager-intact").catalogue.prix_ressources.base,20);
@@ -78,10 +78,10 @@ assert.ok(api.getStockEligibleDefinitions().every(x=>x.catalogue.generable_stock
 assert.ok(!api.getStockEligibleDefinitions().some(x=>x.catalogue.pret_pour_builder===false));
 
 assert.equal(s.stocks,1);
-assert.equal(s.protected,146);
+assert.equal(s.protected,150);
 assert.equal(s.bridge.added,134); // 16 nouvelles ressources standard.
 assert.equal(s.bridge.skipped,1);
-assert.equal(s.bridge.protected,146);
+assert.equal(s.bridge.protected,150);
 assert.equal(builder.getDefinition("billes-de-fuite").name,"DÉFINITION EXISTANTE À PRÉSERVER");
 assert.equal(api.getStockResolved("longue-corde-senn-p03").offres.length,21);
 assert.equal(api.getRecipes().length,80);
@@ -100,7 +100,7 @@ assert.equal(builder.getDefinition("crochet-de-sauvetage-caravanier").props.H0D_
 assert.equal(api.getRecipes({includeRestricted:true}).length,80);
 assert.equal(api.getRecipes({includeRestricted:false}).length,37);
 assert.equal(api.getDefinitions({kind:"weapon",includeRestricted:false}).length,13);
-assert.equal(api.getDefinitions({kind:"weapon",includeRestricted:true}).length,53);
+assert.equal(api.getDefinitions({kind:"weapon",includeRestricted:true}).length,57);
 assert.equal(api.getDefinition("marteau-de-brok").props.H0D_Arme_Degats,"1d8");
 assert.equal(api.getDefinition("marteau-de-brok").props.H0D_Arme_Traits_Table["0"].H0D_Arme_Trait_Type,"outil");
 assert.ok(!api.getStockEligibleDefinitions().some(d=>d.key==="marteau-de-brok"));
@@ -223,7 +223,26 @@ for(const key of nouvellesMeleeKeys){
  assert.equal(builder.getDefinition(key).props.H0D_Arme_Cout,"");
 }
 
-// Plans ECHO : consultables mais interdits au Builder, y compris en mode includeRestricted.
+// v0.1.37 — Nouveau lot à distance : import MJ seul, limites de munitions et critiques.
+const distanceKeys=["arbalete-legere","arc-tribal","fronde","arc-court"];
+const critAttendus={"arbalete-legere":["19","3"],"arc-tribal":["19","3"],"fronde":["20","2"],"arc-court":["19","3"]};
+for(const key of distanceKeys){
+ const d=api.getDefinition(key);
+ assert.equal(d.catalogue.pret_pour_builder,true);
+ assert.equal(d.catalogue.visible_au_stock_standard,false);
+ assert.ok(!api.getStockEligibleDefinitions().some(x=>x.key===key));
+ assert.deepEqual([d.props.H0D_Arme_Critique_Seuil,d.props.H0D_Arme_Critique_Multiplicateur],critAttendus[key]);
+ assert.ok(!builder.getDefinition(key));
+}
+const importDistance=api.syncSelectedToEquipmentBuilder(distanceKeys);
+assert.equal(importDistance.added,4);
+assert.equal(importDistance.errors.length,0);
+for(const key of distanceKeys)assert.equal(builder.getDefinition(key).key,key);
+assert.equal(api.getDefinition("arbalete-de-poignet").props.H0D_Arme_Critique_Seuil,"19");
+assert.equal(api.getDefinition("arbalete-de-poignet").props.H0D_Arme_Critique_Multiplicateur,"2");
+assert.equal(api.getDefinition("arc-de-chasse-renforce").props.H0D_Arme_Critique_Seuil,"20");
+
+// // Plans ECHO : consultables mais interdits au Builder, y compris en mode includeRestricted.
 const plans=api.getDefinitions({originKey:"forge-echo"});
 assert.equal(plans.length,19);
 assert.equal(plans.filter(x=>x.kind==="armor").length,15);
@@ -246,7 +265,7 @@ assert.ok(denied.errors.length);
 const noOp=api.syncToEquipmentBuilder();
 assert.equal(noOp.added,0);
 assert.equal(noOp.skipped,135);
-assert.equal(noOp.protected,146);
+assert.equal(noOp.protected,150);
 
 // Robustesse: modifications client n'affectent pas l'état du catalogue.
 const original=api.getDefinition("rations-2-jours");
@@ -256,5 +275,5 @@ assert.notEqual(api.getDefinition("rations-2-jours").name,"MUTÉ");
 const after=api.syncToEquipmentBuilder();
 assert.equal(after.added,0);
 assert.equal(after.skipped,135);
-assert.equal(after.protected,146);
-console.log("OK — API Foundry simulée, 281 références, 53 armes, 41 munitions concernées, 21 offres, 80 fabrications (37 standards), import manuel sécurisé, aucun doublon.");
+assert.equal(after.protected,150);
+console.log("OK — API Foundry simulée, 285 références, 57 armes, 41 munitions concernées, 21 offres, 80 fabrications (37 standards), import manuel sécurisé, aucun doublon.");
