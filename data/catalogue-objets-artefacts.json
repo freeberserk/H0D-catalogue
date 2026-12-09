@@ -44,7 +44,7 @@
     "respect_des_objets_et_artefacts_MJ": true,
     "calibrage_tarifs_brok_2026_12_09": {
       "nombre_composants": 15,
-      "methode": "Tarif de référence en ressources = valeur de troc déjà fixée, conformément aux 7 autres ressources tarifées du même document. Décision de calibrage autorisée par le MJ le 9 décembre 2026.",
+      "methode": "Tarif de référence en ressources = valeur de troc déjà fixée, conformément aux cinq ressources déjà tarifées pour lesquelles prix ET valeur de troc sont renseignés (sur sept références déjà tarifées). Décision de calibrage autorisée par le MJ le 9 décembre 2026.",
       "valeurs_historiques": "Les valeurs de troc, charges, raretés, recettes, quantités et disponibilités n'ont pas été modifiées.",
       "limites": "N'établit pas de parité commerciale universelle entre achat et revente et ne transforme pas une disponibilité théorique en stock physique disponible à la forge."
     }
