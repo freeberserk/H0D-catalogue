@@ -42,9 +42,9 @@ assert.equal(equipmentDefinitions.filter(x=>x.catalogue?.pret_pour_builder===fal
 assert.equal(equipmentDefinitions.filter(x=>x.catalogue?.visible_au_stock_standard===false).length,audit.catalogue.protectedFromStandardStock);
 // Audit v0.1.8 conservé comme état historique ; 18 prix ajoutés en v0.1.9.
 assert.equal(equipmentDefinitions.filter(x=>["dent-ambre","caravanes-libres","pillards-rouges","heritiers-soleil"].includes(x.originKey)&&x.kind==="armor"&&x.catalogue?.prix_ressources?.base!=null).length,18);
-assert.equal(equipmentDefinitions.filter(x=>x.catalogue?.prix_ressources?.base==null).length,audit.catalogue.missingResourcePrice-18);
+assert.equal(equipmentDefinitions.filter(x=>x.catalogue?.prix_ressources?.base==null).length,audit.catalogue.missingResourcePrice-18-15);
 assert.equal(equipmentDefinitions.filter(x=>x.catalogue?.rarete==null||x.catalogue?.rarete==="").length,audit.catalogue.missingRarity-1); // Œil optique intact fixé Rare en v0.1.16.
-assert.equal(equipmentDefinitions.filter(x=>x.catalogue?.visible_au_stock_standard===true&&x.catalogue?.prix_ressources?.base==null).length,audit.catalogue.standardStockUnknownPrice.length-18);
+assert.equal(equipmentDefinitions.filter(x=>x.catalogue?.visible_au_stock_standard===true&&x.catalogue?.prix_ressources?.base==null).length,audit.catalogue.standardStockUnknownPrice.length-18-15);
 // L'audit du 8 novembre demeure immuable : deux protections de la séance P-03
 // ont été reclassées d'Objet vers Armure, sans créer/supprimer de référence ni de prix.
 const protectionReclassification={armor:2,object:-2};
@@ -52,7 +52,7 @@ for(const kind of ["weapon","armor","object","resource"]){
  const shifted=protectionReclassification[kind]||0;
  assert.equal(equipmentDefinitions.filter(x=>x.kind===kind).length,audit.catalogue.byKind[kind]+shifted);
  assert.equal(equipmentDefinitions.filter(x=>x.kind===kind&&x.catalogue?.prix_ressources?.base==null).length,
-   audit.catalogue.unknownPriceByKind[kind]-(kind==="armor"?18:0)+shifted);
+   audit.catalogue.unknownPriceByKind[kind]-(kind==="armor"?18:0)-(kind==="resource"?15:0)+shifted);
 }
 assert.equal(audit.equipmentBuilder.total,33);
 assert.equal(audit.equipmentBuilder.records.length,33);
@@ -81,4 +81,4 @@ assert.equal(audit.factions.reduce((n,f)=>n+f.profiles,0),69);
 assert.equal(audit.factions.reduce((n,f)=>n+f.mentions,0),392);
 assert.equal(audit.factions.reduce((n,f)=>n+f.exactNameMatches,0),9);
 assert.ok(audit.provenance.every(s=>/^[a-f0-9]{40}$/.test(s.sourceCommit)),"Sources liées à des commits immuables.");
-console.log("OK — Audit historique 199/33/392 conservé ; six lames et trois armes historiques en supplément, hors audit de 2026-11-08.");
+console.log("OK — Audit historique 199/33/392 conservé ; 15 tarifs de ressources Brok ajoutés dans le présent, six lames et trois armes historiques intégrées en supplément.");
