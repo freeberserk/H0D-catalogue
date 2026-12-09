@@ -1,6 +1,6 @@
 ## Brok — tarifs de 15 composants complétés (v0.1.36, 9 décembre 2026)
 
-- Les 15 références `kind:resource` dont `disponibilite.brok="oui"` et `prix_ressources:null` ont désormais un prix de référence en ressources, calibré sur leur **valeur de troc déjà validée** et sur les 7 ressources déjà tarifées dans le même catalogue.
+- Les 15 références `kind:resource` dont `disponibilite.brok="oui"` et `prix_ressources:null` ont désormais un prix de référence en ressources, calibré sur leur **valeur de troc déjà validée** et sur les **5 correspondances vérifiables prix/troc** parmi les 7 ressources déjà tarifées dans le même catalogue.
 - Tarifs : 5 composants à **1**, 1 à **2**, 3 à **5**, 4 à **10**, 2 à **20**. Correspondance exacte dans `data/catalogue-objets-artefacts.json`, champ `catalogue.calibrage_prix_brok`.
 - **Économie inchangée** : ni nouvelle valeur de troc, ni commission de revente, ni conversion des jetons de Senn, ni modification du prix des autres équipements.
 - **Reste à déterminer au besoin** : quantités réelles en rayon chez Brok, conditions de réservation/commande des pièces rares et éventuels plafonds de vente. Ne pas traiter la disponibilité catégorielle comme un stock illimité.
