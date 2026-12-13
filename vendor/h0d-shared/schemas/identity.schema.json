@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "role": {
+      "enum": [
+        "reference",
+        "individual",
+        "persistent",
+        "player"
+      ]
+    },
+    "profileId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(machine|creature|faction):[^:]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ownerModule": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "uniqueKey": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "role",
+    "profileId",
+    "ownerModule",
+    "uniqueKey"
+  ],
+  "additionalProperties": false
+}

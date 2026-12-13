@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed",
+        "blocked",
+        "cancelled"
+      ]
+    },
+    "operationId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data": {},
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "DEPENDENCY_MISSING",
+              "DEPENDENCY_DISABLED",
+              "API_INCOMPATIBLE",
+              "API_NOT_READY",
+              "API_UNAVAILABLE",
+              "CAPABILITY_UNIMPLEMENTED",
+              "PROFILE_NOT_FOUND",
+              "REFERENCE_NOT_FOUND",
+              "REFERENCE_AMBIGUOUS",
+              "CANONICAL_CONFLICT",
+              "TEMPLATE_MISMATCH",
+              "REQUIRED_DATA_MISSING",
+              "STALE_PLAN",
+              "PERMISSION_DENIED",
+              "OPERATION_IN_PROGRESS",
+              "DUPLICATE_UNIQUE_ACTOR",
+              "VERIFICATION_FAILED",
+              "ROLLBACK_FAILED",
+              "DOCUMENT_IN_USE",
+              "INVALID_CONTRACT"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "DEPENDENCY_MISSING",
+              "DEPENDENCY_DISABLED",
+              "API_INCOMPATIBLE",
+              "API_NOT_READY",
+              "API_UNAVAILABLE",
+              "CAPABILITY_UNIMPLEMENTED",
+              "PROFILE_NOT_FOUND",
+              "REFERENCE_NOT_FOUND",
+              "REFERENCE_AMBIGUOUS",
+              "CANONICAL_CONFLICT",
+              "TEMPLATE_MISMATCH",
+              "REQUIRED_DATA_MISSING",
+              "STALE_PLAN",
+              "PERMISSION_DENIED",
+              "OPERATION_IN_PROGRESS",
+              "DUPLICATE_UNIQUE_ACTOR",
+              "VERIFICATION_FAILED",
+              "ROLLBACK_FAILED",
+              "DOCUMENT_IN_USE",
+              "INVALID_CONTRACT"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "createdUuids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+      },
+      "uniqueItems": true
+    },
+    "updatedUuids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "ok",
+    "status",
+    "operationId",
+    "data",
+    "warnings",
+    "errors",
+    "createdUuids",
+    "updatedUuids"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "errors": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "ok": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "partial",
+              "failed",
+              "blocked"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "errors": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -24,7 +24,8 @@
     ]
   },
   "esmodules": [
-    "scripts/h0d-catalogue.js"
+    "scripts/h0d-catalogue.js",
+    "scripts/h0d-shared-pilot.mjs"
   ],
   "styles": [
     "styles/h0d-catalogue.css"

@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateStatus, LIBRARY_VERSION, CONTRACT_VERSION } from '../vendor/h0d-shared/src/index.mjs';
+const callbacks=[];
+globalThis.Hooks={once:(event,fn)=>{assert.equal(event,'ready');callbacks.push(fn);}};
+const module={version:'0.1.37',active:true};
+globalThis.game={modules:new Map([['h0d-catalogue',module]])};
+const {inspectCatalogueShared}=await import('../scripts/h0d-shared-pilot.mjs');
+const apiFor=(status,methods={})=>Object.freeze({getStatus:()=>status,getDefinition(){},resolveDefinition(){},getDefinitions(){},...methods});
+const candidate=mod=>{const report=inspectCatalogueShared(mod);assert.equal(report.libraryVersion,LIBRARY_VERSION);assert.equal(report.specificationVersion,CONTRACT_VERSION);assert.equal(report.contractCertified,false);assert.ok(validateStatus(report.candidateStatus));return report.candidateStatus;};
+test('no version: no fabricated status',()=>assert.equal(inspectCatalogueShared({}).candidateStatus,null));
+test('before legacy ready hook: initialization, no advertised capability',()=>{const s=candidate({version:'0.1.37'});assert.equal(s.state,'initializing');assert.deepEqual(s.capabilities,[]);});
+test('legacy ready false stays initializing',()=>assert.equal(candidate({version:'0.1.37',api:apiFor({ready:false,error:null})}).state,'initializing'));
+test('ready legacy methods are described, not certified',()=>{const s=candidate({version:'0.1.37',api:apiFor({ready:true,error:null})});assert.equal(s.state,'ready');assert.deepEqual(s.capabilities,['getDefinition','resolveDefinition','getDefinitions']);});
+test('missing method degrades readiness',()=>{const s=candidate({version:'0.1.37',api:apiFor({ready:true},{resolveDefinition:null})});assert.equal(s.state,'degraded');assert.deepEqual(s.unavailableCapabilities,['resolveDefinition']);});
+test('failure takes priority over ready flag',()=>{const s=candidate({version:'0.1.37',api:apiFor({ready:true,error:'fetch failed'})});assert.equal(s.state,'failed');assert.deepEqual(s.capabilities,[]);assert.equal(s.errors[0].code,'API_UNAVAILABLE');});
+test('malformed or throwing legacy status fails closed',()=>{for(const api of [{},{getStatus:()=>({})},{getStatus(){throw Error('error');}}]){const s=candidate({version:'0.1.37',api});assert.equal(s.state,'failed');assert.deepEqual(s.capabilities,[]);}});
+test('ready hook can precede historical API; original identity and return values unchanged',()=>{assert.equal(callbacks.length,1);callbacks[0]();assert.equal(game.h0dCatalogueSharedPilot.getStatus().candidateStatus.state,'initializing');const original={ready:true,error:null,references:285};const api=apiFor(original);module.api=api;game.h0dCatalogue=api;assert.equal(game.h0dCatalogueSharedPilot.getStatus().candidateStatus.state,'ready');assert.equal(module.api,api);assert.equal(game.h0dCatalogue,api);assert.equal(api.getStatus(),original);assert.equal(api.contractVersion,undefined);assert.equal(api.getSharedPilotStatus,undefined);assert.ok(Object.isFrozen(api));});
+
+test('disabled module cannot claim ready',()=>{const s=candidate({version:'0.1.37',active:false,api:apiFor({ready:true})});assert.equal(s.state,'failed');assert.deepEqual(s.capabilities,[]);assert.equal(s.errors[0].code,'DEPENDENCY_DISABLED');});
+test('existing diagnostic is not overwritten',()=>{const before=game.h0dCatalogueSharedPilot;callbacks[0]();assert.equal(game.h0dCatalogueSharedPilot,before);});

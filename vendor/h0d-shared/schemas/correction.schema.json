@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "correctionId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "documentUuid": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "canonicalReference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceVersions": {
+      "type": "object"
+    },
+    "expectedDocumentState": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "previousValue": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "present": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "present"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "present": {
+                    "const": true
+                  },
+                  "value": {}
+                },
+                "required": [
+                  "present",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "proposedValue": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "present": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "present"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "present": {
+                    "const": true
+                  },
+                  "value": {}
+                },
+                "required": [
+                  "present",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "classification": {
+            "enum": [
+              "canonical",
+              "structural",
+              "individual",
+              "custom",
+              "historical",
+              "computed",
+              "unknown",
+              "not-applicable"
+            ]
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          }
+        },
+        "required": [
+          "path",
+          "previousValue",
+          "proposedValue",
+          "classification",
+          "justification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "protectedFields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+      },
+      "uniqueItems": true
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "DEPENDENCY_MISSING",
+              "DEPENDENCY_DISABLED",
+              "API_INCOMPATIBLE",
+              "API_NOT_READY",
+              "API_UNAVAILABLE",
+              "CAPABILITY_UNIMPLEMENTED",
+              "PROFILE_NOT_FOUND",
+              "REFERENCE_NOT_FOUND",
+              "REFERENCE_AMBIGUOUS",
+              "CANONICAL_CONFLICT",
+              "TEMPLATE_MISMATCH",
+              "REQUIRED_DATA_MISSING",
+              "STALE_PLAN",
+              "PERMISSION_DENIED",
+              "OPERATION_IN_PROGRESS",
+              "DUPLICATE_UNIQUE_ACTOR",
+              "VERIFICATION_FAILED",
+              "ROLLBACK_FAILED",
+              "DOCUMENT_IN_USE",
+              "INVALID_CONTRACT"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "DEPENDENCY_MISSING",
+              "DEPENDENCY_DISABLED",
+              "API_INCOMPATIBLE",
+              "API_NOT_READY",
+              "API_UNAVAILABLE",
+              "CAPABILITY_UNIMPLEMENTED",
+              "PROFILE_NOT_FOUND",
+              "REFERENCE_NOT_FOUND",
+              "REFERENCE_AMBIGUOUS",
+              "CANONICAL_CONFLICT",
+              "TEMPLATE_MISMATCH",
+              "REQUIRED_DATA_MISSING",
+              "STALE_PLAN",
+              "PERMISSION_DENIED",
+              "OPERATION_IN_PROGRESS",
+              "DUPLICATE_UNIQUE_ACTOR",
+              "VERIFICATION_FAILED",
+              "ROLLBACK_FAILED",
+              "DOCUMENT_IN_USE",
+              "INVALID_CONTRACT"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "correctionId",
+    "documentUuid",
+    "canonicalReference",
+    "sourceVersions",
+    "expectedDocumentState",
+    "changes",
+    "protectedFields",
+    "warnings",
+    "blockers"
+  ],
+  "additionalProperties": false
+}

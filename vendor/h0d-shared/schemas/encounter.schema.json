@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "encounterId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "state": {
+      "enum": [
+        "draft",
+        "validated",
+        "partial",
+        "generated",
+        "active",
+        "finished",
+        "archived",
+        "cleaned"
+      ]
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "encounterId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "entryId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "profileId": {
+            "type": "string",
+            "pattern": "^(machine|creature|faction):[^:]+$"
+          },
+          "actorUuid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "planned",
+              "blocked",
+              "creating",
+              "verifying",
+              "verified",
+              "failed",
+              "quarantined",
+              "cancelled"
+            ]
+          },
+          "loadoutKey": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visualVariantId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "encounterId",
+          "entryId",
+          "profileId",
+          "actorUuid",
+          "state",
+          "loadoutKey",
+          "visualVariantId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sourceVersions": {
+      "type": "object"
+    },
+    "operationHistory": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+      },
+      "uniqueItems": true
+    },
+    "archiveMetadata": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "encounterId",
+    "title",
+    "state",
+    "entries",
+    "sourceVersions",
+    "operationHistory",
+    "archiveMetadata"
+  ],
+  "additionalProperties": false
+}

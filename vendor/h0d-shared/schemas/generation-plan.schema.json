@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "profileId": {
+      "type": "string",
+      "pattern": "^(machine|creature|faction):[^:]+$"
+    },
+    "purpose": {
+      "enum": [
+        "consult",
+        "prepare",
+        "validate",
+        "create-independent",
+        "reuse-persistent",
+        "maintain",
+        "replace"
+      ]
+    },
+    "requirements": {
+      "type": "object"
+    },
+    "resolvedReferences": {
+      "type": "object"
+    },
+    "actorDraft": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "itemDrafts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "missingData": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+      },
+      "uniqueItems": true
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "DEPENDENCY_MISSING",
+              "DEPENDENCY_DISABLED",
+              "API_INCOMPATIBLE",
+              "API_NOT_READY",
+              "API_UNAVAILABLE",
+              "CAPABILITY_UNIMPLEMENTED",
+              "PROFILE_NOT_FOUND",
+              "REFERENCE_NOT_FOUND",
+              "REFERENCE_AMBIGUOUS",
+              "CANONICAL_CONFLICT",
+              "TEMPLATE_MISMATCH",
+              "REQUIRED_DATA_MISSING",
+              "STALE_PLAN",
+              "PERMISSION_DENIED",
+              "OPERATION_IN_PROGRESS",
+              "DUPLICATE_UNIQUE_ACTOR",
+              "VERIFICATION_FAILED",
+              "ROLLBACK_FAILED",
+              "DOCUMENT_IN_USE",
+              "INVALID_CONTRACT"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "DEPENDENCY_MISSING",
+              "DEPENDENCY_DISABLED",
+              "API_INCOMPATIBLE",
+              "API_NOT_READY",
+              "API_UNAVAILABLE",
+              "CAPABILITY_UNIMPLEMENTED",
+              "PROFILE_NOT_FOUND",
+              "REFERENCE_NOT_FOUND",
+              "REFERENCE_AMBIGUOUS",
+              "CANONICAL_CONFLICT",
+              "TEMPLATE_MISMATCH",
+              "REQUIRED_DATA_MISSING",
+              "STALE_PLAN",
+              "PERMISSION_DENIED",
+              "OPERATION_IN_PROGRESS",
+              "DUPLICATE_UNIQUE_ACTOR",
+              "VERIFICATION_FAILED",
+              "ROLLBACK_FAILED",
+              "DOCUMENT_IN_USE",
+              "INVALID_CONTRACT"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sourceVersions": {
+      "type": "object"
+    },
+    "fingerprint": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    }
+  },
+  "required": [
+    "profileId",
+    "purpose",
+    "requirements",
+    "resolvedReferences",
+    "actorDraft",
+    "itemDrafts",
+    "missingData",
+    "warnings",
+    "blockers",
+    "sourceVersions",
+    "fingerprint"
+  ],
+  "additionalProperties": false
+}

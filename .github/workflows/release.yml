@@ -8,6 +8,8 @@ on:
     paths:
       - 'module.json'
       - 'scripts/**'
+      - 'vendor/h0d-shared/**'
+      - 'tools/h0d-shared-vendor.mjs'
       - 'styles/**'
       - 'data/**'
       - 'macros/**'
@@ -28,10 +30,16 @@ concurrency:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify pinned H0D Shared and pilot
+        run: |
+          node tools/h0d-shared-vendor.mjs verify vendor/h0d-shared
+          node --check scripts/h0d-shared-pilot.mjs
+          node --test tests/h0d-shared-pilot.mjs
       - name: Validate catalogue and bridge
         run: |
           node tests/validate-catalogue.mjs
@@ -72,8 +80,12 @@ jobs:
 
       - name: Build Foundry package
         run: |
-          zip -r h0d-catalogue.zip module.json scripts styles data macros schemas README.md CHANGELOG.md docs
+          zip -r h0d-catalogue.zip module.json scripts styles data macros schemas README.md CHANGELOG.md docs vendor/h0d-shared
           unzip -t h0d-catalogue.zip
+          CHECK_DIR=$(mktemp -d)
+          unzip -q h0d-catalogue.zip -d "$CHECK_DIR"
+          node tools/h0d-shared-vendor.mjs verify "$CHECK_DIR/vendor/h0d-shared"
+          node --input-type=module -e 'import {pathToFileURL} from "node:url"; await import(pathToFileURL(process.argv[1]).href);' "$CHECK_DIR/scripts/h0d-shared-pilot.mjs"
 
       - name: Publish NEW release
         env:

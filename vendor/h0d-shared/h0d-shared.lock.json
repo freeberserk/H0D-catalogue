@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "repository": "freeberserk/H0D-Shared",
+  "commit": "70d96d083dc9cff47df9000d70f6b55f0de62531",
+  "version": "1.0.0-rc.1",
+  "files": [
+    {
+      "path": "package.json",
+      "sha256": "4096f68c834cc7d5b8559bb7e0216d4c6743b279d5a33f3e3c04639f56750252"
+    },
+    {
+      "path": "schemas/correction.schema.json",
+      "sha256": "88df2f856a97667ed1a45df128584ea17bd9cab1460759252bb0cb5c9a9c5d9a"
+    },
+    {
+      "path": "schemas/encounter.schema.json",
+      "sha256": "d95196338529af61b9c88238209d20e9c67e556e82eef7435014ca9e21ccccb6"
+    },
+    {
+      "path": "schemas/generation-plan.schema.json",
+      "sha256": "6a12f6efcb0ef7a8dfdabc45a7ce8b4639970a912c3275f78a58e609b69032d1"
+    },
+    {
+      "path": "schemas/generation.schema.json",
+      "sha256": "8cb8863566cecdc9ef08a12cfcc8361b6f4d73079839fc55d877dcbad28c09bf"
+    },
+    {
+      "path": "schemas/identity.schema.json",
+      "sha256": "81ac690ea38d44253edd606b504710b3cc544b53bef8fafab63119234d0817bf"
+    },
+    {
+      "path": "schemas/issue.schema.json",
+      "sha256": "be5478499774acd4957ecaf9ee25df33220d8f901c16588344667fe988ed11c0"
+    },
+    {
+      "path": "schemas/module-status.schema.json",
+      "sha256": "482c7b4698496fea7df057e28c82e25bf575be4707c86e88f976f6741be47d95"
+    },
+    {
+      "path": "schemas/operation-result.schema.json",
+      "sha256": "5508a45953308432c6e803b08852660e7e531f439beffb9029c0ad559230af57"
+    },
+    {
+      "path": "schemas/provenance.schema.json",
+      "sha256": "8a51ad108d41e1afc79f642690ccdf811b93c134f257c3b4629681ef4935dd46"
+    },
+    {
+      "path": "schemas/transaction.schema.json",
+      "sha256": "ce97795ebeb5f27cc28727f194257b1c93a8b0f72e4507c4bc4e8b70a5ac3efb"
+    },
+    {
+      "path": "src/index.mjs",
+      "sha256": "34a99a3eaa18a09b0f4642f5b6156fc6cbbc966cc15fe0352f02b83bb21ad83a"
+    }
+  ]
+}
