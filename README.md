@@ -1,3 +1,17 @@
+## v0.1.38 — Trois objets simplifiés pour les joueurs (18 décembre 2026)
+
+Trois créations **manuelles MJ** dans `data/catalogue-objets-joueurs-v1.json`, compatibles avec `H0D_Objet v3.0` et H0D Equipment Builder :
+
+- **Ceinture de soin de Helix** (`ceinture-de-soin-helix`) : **3 charges**. Action standard : 1 charge pour rendre **1d6 PV** à soi-même ou une cible adjacente **OU** stabiliser automatiquement une cible mourante. Rechargement par réapprovisionnement médical ; coût et recette non définis.
+- **Pendentif de la Femme en Blanc** (`pendentif-femme-en-blanc`) : gravure stylisée ; **+2 circonstanciel** pour les interactions ou identifications directement liées au symbole ou au Culte du Renouveau lorsque pertinent. Pas de sort, de relance, d'activation de réseau ou de révélation sur l'identité de la Femme en Blanc.
+- **Bonbonne de combustible** (`bonbonne-combustible-torche`) : **3 charges**. Peut être convertie en **torche improvisée** pour éclairer, enflammer des matières inflammables ou servir d'arme improvisée légère. Dégâts, durée et conversion détaillée non inventés : arbitrage MJ manuel.
+
+Les trois Items sont **distincts** des `trousse-de-soins-tribale`, `talisman-de-route` et `torche-chimique-antique` déjà existants. `pret_pour_builder:true` autorise leur création individuelle, mais `visible_au_stock_standard:false` et `generable_stock_aleatoire:false` les excluent des stocks marchands et tirages aléatoires. Le prix de commerce et la valeur de troc restent `null` ; `H0D_Objet_Valeur:"0"` est le **champ technique du template** et ne signifie pas gratuité. Aucune dotation automatique à l'Actor Helix ou aux PJ.
+
+Les charges unitaires techniques de transport (1 / 0,25 / 1) sont de petits **calibrages de ce lot**, analogues aux autres kits et objets du Catalogue ; pas des données historiques. Les effets et charges sont gérés manuellement par le MJ, sans macro de soin ni bonus Focus automatique. Aucun Item existant n'est écrasé.
+
+La table active compte désormais **288 références**, dont **57 armes** et **153 références hors stock standard**. Les tests de cohérence et le pont de synchronisation Foundry sont mis à jour.
+
 ## v0.1.37 — Quatre armes à distance rapprochées du Catalogue (9 décembre 2026)
 
 Le MJ fixe un critique **19–20/×3 pour l'Arbalète légère, l'Arc tribal et l'Arc court** du lot historique, en remplacement de leurs anciens 20/×2. **La Fronde conserve 20/×2.** Aucun autre arc ni aucune autre arbalète du Catalogue existant n'est modifié.

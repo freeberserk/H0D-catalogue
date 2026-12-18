@@ -1,3 +1,12 @@
+## Trois objets simplifiés pour les PJ — v0.1.38 (18 décembre 2026)
+
+- **Ceinture de soin de Helix** : 3 charges ; 1 action standard pour **1d6 PV OU stabilisation automatique** d'une cible mourante, sur soi-même ou un allié adjacent. Aucune macro ni jet de Soins ajouté. Réapprovisionnement médical possible ; coût et composants exacts **non fixés**. Objet destiné à Helix, sans attribution automatique.
+- **Pendentif de la Femme en Blanc** : symbole stylisé, **+2 circonstanciel** aux interactions / identifications liées au symbole ou au Culte du Renouveau quand le contexte l'autorise. Aucune preuve d'appartenance, aucun pouvoir surnaturel ni révélation sur l'identité de la Femme en Blanc ; provenance inconnue.
+- **Bonbonne de combustible** : 3 charges, transformable en torche ; éclairage, embrasement d'objets inflammables, arme improvisée légère. Durée de flamme, temps de transformation, type de combustible et dégâts éventuels **non définis** et gérés par le MJ.
+- Les trois nouveaux objets sont créables manuellement via Equipment Builder, hors stocks standard et aléatoires ; prix, valeur de troc, rareté, recettes et distribution marchande inconnus. Les valeurs techniques de charge unitaire 1 / 0,25 / 1 sont des **calibrages pour le template**, pas des valeurs historiques.
+- Aucun doublon avec Trousse de soins tribale, Talisman de route ou Torche chimique antique ; aucun changement à ces fiches.
+- Si une tarification ou un usage automatisé est demandé plus tard, l'arbitrer **sans** introduire de prix 0 ni altérer les stocks existants.
+
 ## Quatre armes à distance intégrées — v0.1.37 (9 décembre 2026)
 
 - **Décision MJ** : `arbalete-legere`, `arc-tribal`, `arc-court` ont désormais critique **19–20/×3**. `fronde` reste **20/×2**. Ne pas modifier par analogie les arcs/arbalètes déjà présents dans le Catalogue.

@@ -1,13 +1,14 @@
 {
   "format": "H0D_CATALOGUE_INDEX",
   "formatVersion": 1,
-  "version": "0.1.37",
+  "version": "0.1.38",
   "catalogues": [
     "data/catalogue-objets-artefacts.json",
     "data/catalogue-armures-factions.json",
     "data/catalogue-armures-renouveau.json",
     "data/catalogue-forge-echo-heliosium.json",
     "data/catalogue-objets-caravanes.json",
+    "data/catalogue-objets-joueurs-v1.json",
     "data/catalogue-armes-factions.json",
     "data/catalogue-armes-consolidees.json",
     "data/catalogue-armes-historiques-v1.json",
