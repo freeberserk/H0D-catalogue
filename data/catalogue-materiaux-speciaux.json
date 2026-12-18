@@ -1,0 +1,742 @@
+{
+  "format": "H0D_EQUIPMENT_CATALOG",
+  "formatVersion": 1,
+  "version": "0.1.39",
+  "principes": {
+    "source": "Validation MJ du 18 décembre 2026",
+    "disponibilite": "Création ciblée MJ uniquement ; ni stock marchand ni génération aléatoire. Troc possible sans prix standard.",
+    "effets": "Propriétés d'artisanat, non appliquées par simple possession ; arbitrage MJ manuel. Aucun plan ni recette validé. Les évolutions ECHO sont des pistes à débloquer ; les origines GAIA et associations aux Berceaux sont des hypothèses.",
+    "qualite": "Qualité CSB Rare pour les dix ; rareté catalogue Ancien pour le plastracier, conformément au composant blanc existant."
+  },
+  "definitions": [
+    {
+      "key": "bois-de-nanomachines",
+      "name": "Bois de nanomachines",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "zone-auster",
+      "origin": "Zone dégagée par AUSTER",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Autre",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "5",
+        "H0D_Ressource_Charge_Unitaire": "0.5",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Zone dégagée par AUSTER",
+        "H0D_Ressource_Composant": "Bois de nanomachines",
+        "H0D_Ressource_Usage": "Artisanat par enlèvement de matière ; arcs courts ou composites envisageables selon la géométrie naturelle du morceau. Fabrication conventionnelle de flèches impossible.",
+        "H0D_Ressource_Notes": "Bois de dureté, densité, souplesse et résistance mécaniques ordinaires. Nanomachines actives après récolte. Réparation instantanée des petites entailles au couteau ou au scalpel ; délai variable selon la gravité pour les autres dommages. Mémoire de forme : torsion, redressage, cintrage et laminage permanents sont corrigés. Les incisions sans retrait de matière se referment ; seule la taille par enlèvement de matière permet un façonnage durable. Les déformations élastiques ordinaires restent possibles. Aucune restitution de matière retirée ou brûlée, aucune reconstruction d'un arbre. Résiste à l'allumage et aux expositions thermiques brèves par autoréparation, mais reste combustible si les dégâts excèdent cette capacité. Chaleur extrême susceptible de détruire les nanomachines ; seuil non défini. Origine expérimentale des Anciens/GAIA hypothétique.\n\nEffet d'artisanat (gestion MJ) : Autoréparation et mémoire de forme ; aucun bonus de DEF, d'attaque, de dégâts ni soin de PV. Les effets de l'autoréparation sont arbitrés par le MJ.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "organique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "Autoréparation et mémoire de forme ; aucun bonus de DEF, d'attaque, de dégâts ni soin de PV. Les effets de l'autoréparation sont arbitrés par le MJ."
+      },
+      "catalogue": {
+        "categorie": "Matériau nanomachinique",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "Autoréparation et mémoire de forme ; aucun bonus de DEF, d'attaque, de dégâts ni soin de PV. Les effets de l'autoréparation sont arbitrés par le MJ.",
+        "bonus_personnage_au_transport": false,
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Nouvelle forme de référence programmée",
+          "optimise": "Autoréparation améliorée (paramètres à définir)",
+          "berceau_piste": "Terre"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "fibres-contractiles",
+      "name": "Fibres contractiles",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "materiaux-terraformation",
+      "origin": "Terraformation — origine GAIA hypothétique",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Fibre",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "5",
+        "H0D_Ressource_Charge_Unitaire": "0.25",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Terraformation — origine GAIA hypothétique",
+        "H0D_Ressource_Composant": "Fibres contractiles",
+        "H0D_Ressource_Usage": "Mécanismes articulés, assistance mécanique et prothèses.",
+        "H0D_Ressource_Notes": "Fibres végétales artificielles capables de se contracter sous impulsion électrique. Fonction initiale envisagée : déplacement et orientation de structures végétales artificielles. Nécessitent une alimentation.\n\nEffet d'artisanat (gestion MJ) : +2 aux tests de Force directement assistés par un mécanisme utilisant ces fibres, si alimenté ; aucun bonus automatique aux attaques ou aux dégâts.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "technique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "+2 aux tests de Force directement assistés par un mécanisme utilisant ces fibres, si alimenté ; aucun bonus automatique aux attaques ou aux dégâts."
+      },
+      "catalogue": {
+        "categorie": "Matériau fonctionnel",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "+2 aux tests de Force directement assistés par un mécanisme utilisant ces fibres, si alimenté ; aucun bonus automatique aux attaques ou aux dégâts.",
+        "bonus_personnage_au_transport": false,
+        "propriete_artisanat": {
+          "stat": "FOR",
+          "valeur": 2,
+          "condition": "Test de Force directement assisté par le dispositif alimenté",
+          "application": "manuelle"
+        },
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Assistance mécanique",
+          "optimise": "Assistance renforcée",
+          "berceau_piste": "Air"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "roche-filtrante",
+      "name": "Roche filtrante",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "materiaux-terraformation",
+      "origin": "Terraformation — origine GAIA hypothétique",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Autre",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "4",
+        "H0D_Ressource_Charge_Unitaire": "1",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Terraformation — origine GAIA hypothétique",
+        "H0D_Ressource_Composant": "Roche filtrante",
+        "H0D_Ressource_Usage": "Dispositifs de filtration de l'eau, gourdes et filtres.",
+        "H0D_Ressource_Notes": "Minéral poreux contenant des nanomachines capables de retenir certains contaminants ; saturable, ne neutralise pas tous les contaminants. Fonction initiale envisagée : dépollution de l'eau et des sols.\n\nEffet d'artisanat (gestion MJ) : Filtration de certains contaminants de l'eau dans un dispositif compatible. Saturation progressive ; capacité et contaminants précis à définir.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "technique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "Filtration de certains contaminants de l'eau dans un dispositif compatible. Saturation progressive ; capacité et contaminants précis à définir."
+      },
+      "catalogue": {
+        "categorie": "Matériau fonctionnel",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 4,
+          "supplements": {},
+          "texte": "4"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "Filtration de certains contaminants de l'eau dans un dispositif compatible. Saturation progressive ; capacité et contaminants précis à définir.",
+        "bonus_personnage_au_transport": false,
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Filtration spécialisée",
+          "optimise": "Régénération du filtre",
+          "berceau_piste": "Eau"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "gel-hydroretenteur",
+      "name": "Gel hydrorétenteur",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "materiaux-terraformation",
+      "origin": "Terraformation — origine GAIA hypothétique",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Fluide",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "4",
+        "H0D_Ressource_Charge_Unitaire": "0.5",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Terraformation — origine GAIA hypothétique",
+        "H0D_Ressource_Composant": "Gel hydrorétenteur",
+        "H0D_Ressource_Usage": "Réserves d'eau, agriculture et refroidissement.",
+        "H0D_Ressource_Notes": "Absorbe puis restitue progressivement de l'eau ; ne produit pas d'eau. Fonction initiale envisagée : lutte contre la désertification.\n\nEffet d'artisanat (gestion MJ) : Stockage d'une ration d'eau par unité de matériau hydraté ; à recharger auprès d'une source d'eau.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "technique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "Stockage d'une ration d'eau par unité de matériau hydraté ; à recharger auprès d'une source d'eau."
+      },
+      "catalogue": {
+        "categorie": "Matériau fonctionnel",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 4,
+          "supplements": {},
+          "texte": "4"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "Stockage d'une ration d'eau par unité de matériau hydraté ; à recharger auprès d'une source d'eau.",
+        "bonus_personnage_au_transport": false,
+        "propriete_artisanat": {
+          "effet": "stockage_eau",
+          "valeur": 1,
+          "unite": "ration",
+          "condition": "Matériau hydraté",
+          "application": "manuelle"
+        },
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Restitution contrôlée",
+          "optimise": "Capacité accrue",
+          "berceau_piste": "Eau"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "ceramique-thermoregulatrice",
+      "name": "Céramique thermorégulatrice",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "materiaux-terraformation",
+      "origin": "Terraformation — origine GAIA hypothétique",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Plaque",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "5",
+        "H0D_Ressource_Charge_Unitaire": "0.5",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Terraformation — origine GAIA hypothétique",
+        "H0D_Ressource_Composant": "Céramique thermorégulatrice",
+        "H0D_Ressource_Usage": "Protections, vêtements et contenants thermorégulés.",
+        "H0D_Ressource_Notes": "Absorbe et restitue progressivement la chaleur. Capacité thermique limitée avant saturation. Fonction initiale envisagée : stabilisation thermique des infrastructures.\n\nEffet d'artisanat (gestion MJ) : Une protection intégrant le matériau reçoit une résistance Feu OU Gel de 1, choix lors de la fabrication, pas les deux simultanément. Aucun effet par simple transport.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "technique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "Une protection intégrant le matériau reçoit une résistance Feu OU Gel de 1, choix lors de la fabrication, pas les deux simultanément. Aucun effet par simple transport."
+      },
+      "catalogue": {
+        "categorie": "Matériau fonctionnel",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "Une protection intégrant le matériau reçoit une résistance Feu OU Gel de 1, choix lors de la fabrication, pas les deux simultanément. Aucun effet par simple transport.",
+        "bonus_personnage_au_transport": false,
+        "propriete_artisanat": {
+          "effet": "resistance_elementaire",
+          "options": [
+            "ResistanceFeu",
+            "ResistanceGel"
+          ],
+          "valeur": 1,
+          "choix": "fabrication",
+          "choix_unique": true,
+          "application": "manuelle"
+        },
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Résistance spécialisée",
+          "optimise": "Régulation active",
+          "berceau_piste": "Feu"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "alliage-a-memoire-de-forme",
+      "name": "Alliage à mémoire de forme",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "materiaux-terraformation",
+      "origin": "Terraformation — origine GAIA hypothétique",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Plaque",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "5",
+        "H0D_Ressource_Charge_Unitaire": "1",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Terraformation — origine GAIA hypothétique",
+        "H0D_Ressource_Composant": "Alliage à mémoire de forme",
+        "H0D_Ressource_Usage": "Articulations, mécanismes et équipements pliables.",
+        "H0D_Ressource_Notes": "Retrouve sa géométrie de référence sous certaines conditions thermiques. Ne répare pas les fissures ou les ruptures. Fonction initiale envisagée : structures déployables et entretien d'infrastructures.\n\nEffet d'artisanat (gestion MJ) : Reprise de la géométrie prédéfinie au seuil thermique d'activation ; seuil non chiffré.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "technique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "Reprise de la géométrie prédéfinie au seuil thermique d'activation ; seuil non chiffré."
+      },
+      "catalogue": {
+        "categorie": "Matériau fonctionnel",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "Reprise de la géométrie prédéfinie au seuil thermique d'activation ; seuil non chiffré.",
+        "bonus_personnage_au_transport": false,
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Forme programmable",
+          "optimise": "Plusieurs formes",
+          "berceau_piste": "Feu"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "resine-cicatrisante",
+      "name": "Résine cicatrisante",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "materiaux-terraformation",
+      "origin": "Terraformation — origine GAIA hypothétique",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Autre",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "5",
+        "H0D_Ressource_Charge_Unitaire": "0.25",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Terraformation — origine GAIA hypothétique",
+        "H0D_Ressource_Composant": "Résine cicatrisante",
+        "H0D_Ressource_Usage": "Réparation ponctuelle, protection et étanchéité des équipements.",
+        "H0D_Ressource_Notes": "Résine capable de colmater des fissures sur des matériaux compatibles ; réserve consommable. Fonction initiale envisagée : entretien et étanchéité des infrastructures.\n\nEffet d'artisanat (gestion MJ) : Une unité consommée colmate une fissure ou répare une détérioration mineure d'un équipement compatible ; aucun soin de PV.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "organique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "Une unité consommée colmate une fissure ou répare une détérioration mineure d'un équipement compatible ; aucun soin de PV."
+      },
+      "catalogue": {
+        "categorie": "Matériau fonctionnel",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "Une unité consommée colmate une fissure ou répare une détérioration mineure d'un équipement compatible ; aucun soin de PV.",
+        "bonus_personnage_au_transport": false,
+        "propriete_artisanat": {
+          "effet": "reparation_mineure",
+          "cout_unites": 1,
+          "application": "manuelle"
+        },
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Réparation spécialisée",
+          "optimise": "Réparation structurelle",
+          "berceau_piste": "Terre"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "verre-photosensible",
+      "name": "Verre photosensible",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "materiaux-terraformation",
+      "origin": "Terraformation — origine GAIA hypothétique",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Antique",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "5",
+        "H0D_Ressource_Charge_Unitaire": "0.5",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Terraformation — origine GAIA hypothétique",
+        "H0D_Ressource_Composant": "Verre photosensible",
+        "H0D_Ressource_Usage": "Alimentation de dispositifs de faible puissance et capteurs.",
+        "H0D_Ressource_Notes": "Convertit une fraction de la lumière en électricité. Faible puissance, dépendance à la luminosité ; besoins énergétiques importants incompatibles sans installation adaptée. Fonction initiale envisagée : alimentation de dispositifs environnementaux isolés.\n\nEffet d'artisanat (gestion MJ) : Production énergétique faible et recharge lente sous exposition lumineuse ; débit et capacité non définis, aucune recharge automatique.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "energetique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "Production énergétique faible et recharge lente sous exposition lumineuse ; débit et capacité non définis, aucune recharge automatique."
+      },
+      "catalogue": {
+        "categorie": "Matériau fonctionnel",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "Production énergétique faible et recharge lente sous exposition lumineuse ; débit et capacité non définis, aucune recharge automatique.",
+        "bonus_personnage_au_transport": false,
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Recharge énergétique",
+          "optimise": "Rendement amélioré",
+          "berceau_piste": "Air"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "fibres-amortissantes",
+      "name": "Fibres amortissantes",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "materiaux-terraformation",
+      "origin": "Terraformation — origine GAIA hypothétique",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Fibre",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "5",
+        "H0D_Ressource_Charge_Unitaire": "0.25",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Terraformation — origine GAIA hypothétique",
+        "H0D_Ressource_Composant": "Fibres amortissantes",
+        "H0D_Ressource_Usage": "Doublures d'armures, protections et amortisseurs.",
+        "H0D_Ressource_Notes": "Réseau de fibres dissipant une partie de l'énergie d'un impact. Fonction initiale envisagée : protection des structures contre vibrations et chocs.\n\nEffet d'artisanat (gestion MJ) : Une protection intégrant ces fibres réduit de 1 les dégâts Contondants subis ; aucun effet sur les autres types de dégâts.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "technique",
+        "H0D_Ressource_Trait_Effet": "Aucun",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "0",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "Une protection intégrant ces fibres réduit de 1 les dégâts Contondants subis ; aucun effet sur les autres types de dégâts."
+      },
+      "catalogue": {
+        "categorie": "Matériau fonctionnel",
+        "rarete": "Rare",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 5,
+          "supplements": {},
+          "texte": "5"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "Une protection intégrant ces fibres réduit de 1 les dégâts Contondants subis ; aucun effet sur les autres types de dégâts.",
+        "bonus_personnage_au_transport": false,
+        "propriete_artisanat": {
+          "effet": "reduction_degats",
+          "type_degats": "Contondant",
+          "valeur": 1,
+          "application": "manuelle"
+        },
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Protection spécialisée",
+          "optimise": "Adaptation dynamique"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    },
+    {
+      "key": "plastracier-blanc",
+      "name": "Plastracier blanc",
+      "kind": "resource",
+      "kindLabel": "Ressource",
+      "templateKey": "item-ressource",
+      "originKey": "elysium",
+      "origin": "Revêtements des machines blanches ELYSIUM",
+      "tier": 1,
+      "source": "JDR Zero Dawn — validation MJ du 18 décembre 2026",
+      "props": {
+        "H0D_Ressource_Type": "Plaque",
+        "H0D_Ressource_Qualite": "Rare",
+        "H0D_Ressource_Quantite": "1",
+        "H0D_Ressource_Valeur_Unitaire": "10",
+        "H0D_Ressource_Charge_Unitaire": "0.5",
+        "H0D_Ressource_Element": "Aucun",
+        "H0D_Ressource_Origine": "Revêtements des machines blanches ELYSIUM",
+        "H0D_Ressource_Composant": "Plastracier blanc",
+        "H0D_Ressource_Usage": "Renforcement des armures, boucliers et blindages.",
+        "H0D_Ressource_Notes": "Céramique métallique blanche aux propriétés mécaniques accrues. Ne possède pas d'autoréparation. Origine de fabrication inconnue. Distinct du Composant blanc ELYSIUM, qui représente les modules technologiques spécifiques des machines blanches.\n\nEffet d'artisanat (gestion MJ) : +1 DEF pour une armure renforcée par intégration artisanale adaptée ; non cumulable plusieurs fois sur la même armure, aucun bonus par simple transport.",
+        "H0D_Ressource_Traits_Table": {},
+        "H0D_Ressource_Trait_Type": "technique",
+        "H0D_Ressource_Trait_Effet": "DEF",
+        "H0D_Ressource_Trait_Perso": "",
+        "H0D_Ressource_Trait_Valeur": "1",
+        "H0D_Ressource_Trait_Parametre": "aucun",
+        "H0D_Ressource_Trait_Unite": "aucune",
+        "H0D_Ressource_Trait_Actif": false,
+        "H0D_Ressource_Trait_Note": "+1 DEF pour une armure renforcée par intégration artisanale adaptée ; non cumulable plusieurs fois sur la même armure, aucun bonus par simple transport."
+      },
+      "catalogue": {
+        "categorie": "Matériau structurel avancé",
+        "rarete": "Ancien",
+        "prix_ressources": null,
+        "valeur_troc": {
+          "base": 10,
+          "supplements": {},
+          "texte": "10"
+        },
+        "disponibilite": {
+          "brok": "indisponible",
+          "caravanes": "indisponible",
+          "heritiers": "indisponible"
+        },
+        "alias": [],
+        "etiquettes": [
+          "materiaux_speciaux_2026_12_18",
+          "materiau_special",
+          "hors_stock_marchand"
+        ],
+        "politique_revente": "standard",
+        "statut": "validee_mj",
+        "visible_au_stock_standard": false,
+        "generable_stock_aleatoire": false,
+        "pret_pour_builder": true,
+        "charge_statut": "validee_mj_2026-12-18",
+        "regles_manuel": true,
+        "effet_artisanat": "+1 DEF pour une armure renforcée par intégration artisanale adaptée ; non cumulable plusieurs fois sur la même armure, aucun bonus par simple transport.",
+        "bonus_personnage_au_transport": false,
+        "propriete_artisanat": {
+          "effet": "DEF",
+          "valeur": 1,
+          "maximum_par_armure": 1,
+          "application": "manuelle"
+        },
+        "evolution_echo": {
+          "statut": "pistes_a_debloquer_non_finalisees",
+          "transforme": "Blindage ajusté",
+          "optimise": "Blindage optimisé"
+        },
+        "limites": "Aucune recette validée ni modification automatique des équipements ; aucun bonus appliqué directement par la ressource transportée."
+      }
+    }
+  ]
+}

@@ -1,3 +1,24 @@
+## v0.1.39 — Dix matériaux spéciaux (18 décembre 2026)
+
+Dix ressources d'artisanat validées par le MJ dans `data/catalogue-materiaux-speciaux.json`, accessibles en création ciblée via H0D Equipment Builder. Toutes hors stock marchand standard et génération aléatoire, de tier 1, avec valeur de troc mais sans prix d'achat standard.
+
+| Matériau | Type | Rareté catalogue | Troc unitaire | Charge unitaire |
+|---|---|---|---:|---:|
+| Bois de nanomachines | Autre | Rare | 5 | 0,5 |
+| Fibres contractiles | Fibre | Rare | 5 | 0,25 |
+| Roche filtrante | Autre | Rare | 4 | 1 |
+| Gel hydrorétenteur | Fluide | Rare | 4 | 0,5 |
+| Céramique thermorégulatrice | Plaque | Rare | 5 | 0,5 |
+| Alliage à mémoire de forme | Plaque | Rare | 5 | 1 |
+| Résine cicatrisante | Autre | Rare | 5 | 0,25 |
+| Verre photosensible | Antique | Rare | 5 | 0,5 |
+| Fibres amortissantes | Fibre | Rare | 5 | 0,25 |
+| Plastracier blanc | Plaque | Ancien | 10 | 0,5 |
+
+Les traits de ressource sont inactifs à la possession ; les bonus sont à appliquer aux équipements fabriqués par décision MJ, jamais à l'inventaire brut. La céramique propose un choix Feu/Gel, pas deux résistances cumulées. Aucune recette ni variante ECHO jouable n'est ajoutée ; les pistes d'évolution restent documentaires et les origines GAIA/Berceaux non confirmées. Le bois a été découvert dans la zone dégagée par AUSTER ; ses nanomachines restent fonctionnelles après récolte, réparent instantanément les entailles superficielles et ne recréent pas la matière retirée. Le **Composant blanc ELYSIUM** existant (modules spécifiques) reste indépendant du **Plastracier blanc** (revêtement).
+
+Le catalogue actif passe à **298 références, dont 68 ressources, 57 armes et 163 références hors stock standard**. Les 21 offres existantes, 80 fabrications, données historiques et Items existants restent inchangés.
+
 ## v0.1.27 — Fronde de chasse : retour à 1d6 (décision MJ)
 
 - Fronde de chasse (`fronde-de-chasse`) : dégâts de base **1d6 + FOR** au lieu de **1d4 + FOR**, pour mieux tenir compte des PV des machines.
