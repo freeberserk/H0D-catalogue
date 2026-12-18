@@ -293,8 +293,8 @@ for (const a of armures) {
     assert.equal(a.catalogue.fabrication,undefined,"Recette inventée : "+a.key);
   }
 }
-assert.equal(defs.filter(d=>d.key!=="jeton-reconnaissance"&&d.catalogue?.prix_ressources?.base==null).length,63 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 - 15);
-assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4);
+assert.equal(defs.filter(d=>d.key!=="jeton-reconnaissance"&&d.catalogue?.prix_ressources?.base==null).length,63 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3 - 15);
+assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3);
 const echo = defs.filter(x=>x.originKey==="forge-echo");
 assert.equal(echo.length,19);
 const plansEcho=echo.filter(x=>x.kind==="armor");
@@ -462,7 +462,7 @@ for(const w of weapons.filter(w=>w.catalogue.risque_batterie_pillarde))
  assert.ok(!w.catalogue.risque_batterie_pillarde.table_d6,"Une table de surcharge non validée est encore active.");
 const culte = armures.filter(x=>x.originKey==="culte-renouveau");
 assert.equal(culte.length,7);
-assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4);
+assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3);
 const byKey = Object.fromEntries(culte.map(d=>[d.key,d]));
 for (const a of culte) {
   assert.equal(a.templateKey,"item-armure");
@@ -534,7 +534,7 @@ for (const f of ["scripts/h0d-catalogue.js","styles/h0d-catalogue.css","README.m
 const crafted = defs.filter(d=>d.catalogue?.etiquettes?.includes("fabrication_validee"));
 const privateDefs = defs.filter(d=>d.catalogue?.visible_au_stock_standard===false);
 assert.equal(crafted.length,80);
-assert.equal(privateDefs.length,81 + 15 + 26 + 1 + 13 + 1 + 6 + 3 + 4);
+assert.equal(privateDefs.length,81 + 15 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3);
 console.log(`OK — ${defs.length} références (${defs.filter(x=>x.kind==="object").length} objets ; ${defs.filter(x=>x.kind==="resource").length} ressources ; ${armures.length} armures), ${crafted.length} fabrications, ${offers} offres, ${privateDefs.length} références protégées, ${armures.length} armures.`);
 
 // La monnaie de scène n'est pas une ressource de récupération ni un stock marchand.
@@ -868,4 +868,42 @@ for(const [key,c] of Object.entries(expectedDistance)){
 for(const key of ["arbalete-de-poignet","arc-de-chasse-renforce","fronde-de-chasse"]){
  const d=defs.find(x=>x.key===key);
  assert.ok(d && !d.catalogue.etiquettes?.includes("arme_historique_2026_12_09"));
+}
+
+// v0.1.38 — Trois objets de joueurs simplifiés : champs CSB, effets, charges et restrictions.
+const objetsJoueurs=load("data/catalogue-objets-joueurs-v1.json");
+assert.equal(objetsJoueurs.version,"0.1.38");
+assert.equal(objetsJoueurs.definitions.length,3);
+const objetsAttendus={
+ "ceinture-de-soin-helix":{nom:"Ceinture de soin de Helix",type:"Kit",usages:"3",charge:"1",extraits:["Action standard","1d6 PV","stabiliser automatiquement"]},
+ "pendentif-femme-en-blanc":{nom:"Pendentif de la Femme en Blanc",type:"Divers",usages:"0",charge:"0.25",extraits:["+2 circonstanciel","Culte du Renouveau"]},
+ "bonbonne-combustible-torche":{nom:"Bonbonne de combustible",type:"Outil",usages:"3",charge:"1",extraits:["torche improvisée","éclairer","arme improvisée légère"]}
+};
+assert.deepEqual(objetsJoueurs.definitions.map(d=>d.key),Object.keys(objetsAttendus));
+for(const d of objetsJoueurs.definitions){
+ const x=objetsAttendus[d.key];
+ assert.equal(d.name,x.nom);
+ assert.equal(d.kind,"object");
+ assert.equal(d.templateKey,"item-objet");
+ assert.equal(d.props.H0D_Objet_Type,x.type);
+ assert.equal(d.props.H0D_Objet_Utilisations,x.usages);
+ assert.equal(d.props.H0D_Objet_Utilisations_Max,x.usages);
+ assert.equal(d.props.H0D_Objet_Charge_Unitaire,x.charge);
+ assert.equal(d.props.H0D_Objet_Quantite,"1");
+ assert.equal(d.props.H0D_Objet_Actif,false);
+ assert.equal(d.props.H0D_Objet_Valeur,"0"); // Technique, PAS un tarif d'achat.
+ assert.equal(d.catalogue.prix_ressources,null);
+ assert.equal(d.catalogue.valeur_troc,null);
+ assert.equal(d.catalogue.pret_pour_builder,true);
+ assert.equal(d.catalogue.visible_au_stock_standard,false);
+ assert.equal(d.catalogue.generable_stock_aleatoire,false);
+ assert.ok(d.catalogue.etiquettes.includes("objets_joueurs_2026_12_18"));
+ assert.equal(d.catalogue.regles_manuel,true);
+ for(const excerpt of x.extraits)assert.ok(d.props.H0D_Objet_Effet.includes(excerpt),d.key+" : "+excerpt);
+}
+assert.equal(objetsJoueurs.definitions[0].catalogue.destinataire_prevu,"Helix");
+assert.equal(objetsJoueurs.definitions[1].catalogue.destinataire_prevu,null);
+assert.equal(objetsJoueurs.definitions[2].catalogue.destinataire_prevu,null);
+for(const key of ["trousse-de-soins-tribale","talisman-de-route","torche-chimique-antique"]){
+ assert.ok(defs.some(d=>d.key===key),"Référence canonique proche disparue : "+key);
 }
