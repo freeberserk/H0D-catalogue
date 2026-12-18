@@ -1,3 +1,36 @@
+## v0.1.39 — Dix matériaux spéciaux (18 décembre 2026)
+
+Dix ressources d'artisanat validées par le MJ dans `data/catalogue-materiaux-speciaux.json`, accessibles en création ciblée via H0D Equipment Builder. Toutes hors stock marchand standard et génération aléatoire, de tier 1, avec valeur de troc mais sans prix d'achat standard.
+
+| Matériau | Type | Rareté catalogue | Troc unitaire | Charge unitaire |
+|---|---|---|---:|---:|
+| Bois de nanomachines | Autre | Rare | 5 | 0,5 |
+| Fibres contractiles | Fibre | Rare | 5 | 0,25 |
+| Roche filtrante | Autre | Rare | 4 | 1 |
+| Gel hydrorétenteur | Fluide | Rare | 4 | 0,5 |
+| Céramique thermorégulatrice | Plaque | Rare | 5 | 0,5 |
+| Alliage à mémoire de forme | Plaque | Rare | 5 | 1 |
+| Résine cicatrisante | Autre | Rare | 5 | 0,25 |
+| Verre photosensible | Antique | Rare | 5 | 0,5 |
+| Fibres amortissantes | Fibre | Rare | 5 | 0,25 |
+| Plastracier blanc | Plaque | Ancien | 10 | 0,5 |
+
+**Effets d'artisanat (MJ) :**
+- **Bois de nanomachines** : Autoréparation et mémoire de forme ; aucun bonus de DEF, d'attaque, de dégâts ni soin de PV. Les effets de l'autoréparation sont arbitrés par le MJ.
+- **Fibres contractiles** : +2 aux tests de Force directement assistés par un mécanisme utilisant ces fibres, si alimenté ; aucun bonus automatique aux attaques ou aux dégâts.
+- **Roche filtrante** : Filtration de certains contaminants de l'eau dans un dispositif compatible. Saturation progressive ; capacité et contaminants précis à définir.
+- **Gel hydrorétenteur** : Stockage d'une ration d'eau par unité de matériau hydraté ; à recharger auprès d'une source d'eau.
+- **Céramique thermorégulatrice** : Une protection intégrant le matériau reçoit une résistance Feu OU Gel de 1, choix lors de la fabrication, pas les deux simultanément. Aucun effet par simple transport.
+- **Alliage à mémoire de forme** : Reprise de la géométrie prédéfinie au seuil thermique d'activation ; seuil non chiffré.
+- **Résine cicatrisante** : Une unité consommée colmate une fissure ou répare une détérioration mineure d'un équipement compatible ; aucun soin de PV.
+- **Verre photosensible** : Production énergétique faible et recharge lente sous exposition lumineuse ; débit et capacité non définis, aucune recharge automatique.
+- **Fibres amortissantes** : Une protection intégrant ces fibres réduit de 1 les dégâts Contondants subis ; aucun effet sur les autres types de dégâts.
+- **Plastracier blanc** : +1 DEF pour une armure renforcée par intégration artisanale adaptée ; non cumulable plusieurs fois sur la même armure, aucun bonus par simple transport.
+
+Les traits de ressource sont inactifs à la possession ; les bonus sont à appliquer aux équipements fabriqués par décision MJ, jamais à l'inventaire brut. La céramique propose un choix Feu/Gel, pas deux résistances cumulées. Aucune recette ni variante ECHO jouable n'est ajoutée ; les pistes d'évolution restent documentaires et les origines GAIA/Berceaux non confirmées. Le bois a été découvert dans la zone dégagée par AUSTER ; ses nanomachines restent fonctionnelles après récolte, réparent instantanément les entailles superficielles et ne recréent pas la matière retirée. Le **Composant blanc ELYSIUM** existant (modules spécifiques) reste indépendant du **Plastracier blanc** (revêtement).
+
+Le catalogue actif passe à **298 références, dont 68 ressources, 57 armes et 163 références hors stock standard**. Les 21 offres existantes, 80 fabrications, données historiques et Items existants restent inchangés.
+
 ## v0.1.38 — Trois objets simplifiés pour les joueurs (18 décembre 2026)
 
 Trois créations **manuelles MJ** dans `data/catalogue-objets-joueurs-v1.json`, compatibles avec `H0D_Objet v3.0` et H0D Equipment Builder :

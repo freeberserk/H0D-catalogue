@@ -1,7 +1,7 @@
 {
   "format": "H0D_CATALOGUE_INDEX",
   "formatVersion": 1,
-  "version": "0.1.38",
+  "version": "0.1.39",
   "catalogues": [
     "data/catalogue-objets-artefacts.json",
     "data/catalogue-armures-factions.json",
@@ -15,7 +15,8 @@
     "data/catalogue-munitions.json",
     "data/catalogue-jetons.json",
     "data/catalogue-ressources-loot.json",
-    "data/catalogue-equipements-conseil.json"
+    "data/catalogue-equipements-conseil.json",
+    "data/catalogue-materiaux-speciaux.json"
   ],
   "stocks": [
     "data/stocks/longue-corde-p03.json"

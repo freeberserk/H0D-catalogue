@@ -293,8 +293,8 @@ for (const a of armures) {
     assert.equal(a.catalogue.fabrication,undefined,"Recette inventée : "+a.key);
   }
 }
-assert.equal(defs.filter(d=>d.key!=="jeton-reconnaissance"&&d.catalogue?.prix_ressources?.base==null).length,63 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3 - 15);
-assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3);
+assert.equal(defs.filter(d=>d.key!=="jeton-reconnaissance"&&d.catalogue?.prix_ressources?.base==null).length,63 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3 - 15 + 10);
+assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3 + 10);
 const echo = defs.filter(x=>x.originKey==="forge-echo");
 assert.equal(echo.length,19);
 const plansEcho=echo.filter(x=>x.kind==="armor");
@@ -462,7 +462,7 @@ for(const w of weapons.filter(w=>w.catalogue.risque_batterie_pillarde))
  assert.ok(!w.catalogue.risque_batterie_pillarde.table_d6,"Une table de surcharge non validée est encore active.");
 const culte = armures.filter(x=>x.originKey==="culte-renouveau");
 assert.equal(culte.length,7);
-assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3);
+assert.equal(defs.length,200 + 31 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3 + 10);
 const byKey = Object.fromEntries(culte.map(d=>[d.key,d]));
 for (const a of culte) {
   assert.equal(a.templateKey,"item-armure");
@@ -534,7 +534,7 @@ for (const f of ["scripts/h0d-catalogue.js","styles/h0d-catalogue.css","README.m
 const crafted = defs.filter(d=>d.catalogue?.etiquettes?.includes("fabrication_validee"));
 const privateDefs = defs.filter(d=>d.catalogue?.visible_au_stock_standard===false);
 assert.equal(crafted.length,80);
-assert.equal(privateDefs.length,81 + 15 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3);
+assert.equal(privateDefs.length,81 + 15 + 26 + 1 + 13 + 1 + 6 + 3 + 4 + 3 + 10);
 console.log(`OK — ${defs.length} références (${defs.filter(x=>x.kind==="object").length} objets ; ${defs.filter(x=>x.kind==="resource").length} ressources ; ${armures.length} armures), ${crafted.length} fabrications, ${offers} offres, ${privateDefs.length} références protégées, ${armures.length} armures.`);
 
 // La monnaie de scène n'est pas une ressource de récupération ni un stock marchand.
@@ -599,7 +599,7 @@ for(const k of ["noyau-lourd","noyau-moyen","petit-noyau-de-machine"])
 for(const element of ["Blaze","Chillwater","Metalburn","Sparker"])
  assert.equal(legacyLoot.resources.find(r=>r.name==="Fluide élémentaire — "+element)?.barterValue,2,element+": troc");
 assert.equal(load("data/stocks/longue-corde-p03.json").offres.length,21);
-console.log("OK — 45/45 ressources Loot couvertes, 58 ressources catalogue avec charges et troc fixés.");
+console.log("OK — 45/45 ressources Loot couvertes, 68 ressources catalogue avec charges et troc fixés.");
 
 // Inventaire des équipements externes : donnée d'audit non importée automatiquement.
 const externalAuditPath="data/audits/candidats-equipement-externes-2026-11-16.json";
@@ -907,3 +907,118 @@ assert.equal(objetsJoueurs.definitions[2].catalogue.destinataire_prevu,null);
 for(const key of ["trousse-de-soins-tribale","talisman-de-route","torche-chimique-antique"]){
  assert.ok(defs.some(d=>d.key===key),"Référence canonique proche disparue : "+key);
 }
+
+// v0.1.39 — Matériaux spéciaux validés : inventaire, économie, effets et exclusions.
+const specialMaterials=load("data/catalogue-materiaux-speciaux.json");
+const expectedMaterials={
+  "bois-de-nanomachines": [
+    "Autre",
+    5,
+    0.5,
+    "Rare"
+  ],
+  "fibres-contractiles": [
+    "Fibre",
+    5,
+    0.25,
+    "Rare"
+  ],
+  "roche-filtrante": [
+    "Autre",
+    4,
+    1,
+    "Rare"
+  ],
+  "gel-hydroretenteur": [
+    "Fluide",
+    4,
+    0.5,
+    "Rare"
+  ],
+  "ceramique-thermoregulatrice": [
+    "Plaque",
+    5,
+    0.5,
+    "Rare"
+  ],
+  "alliage-a-memoire-de-forme": [
+    "Plaque",
+    5,
+    1,
+    "Rare"
+  ],
+  "resine-cicatrisante": [
+    "Autre",
+    5,
+    0.25,
+    "Rare"
+  ],
+  "verre-photosensible": [
+    "Antique",
+    5,
+    0.5,
+    "Rare"
+  ],
+  "fibres-amortissantes": [
+    "Fibre",
+    5,
+    0.25,
+    "Rare"
+  ],
+  "plastracier-blanc": [
+    "Plaque",
+    10,
+    0.5,
+    "Ancien"
+  ]
+};
+assert.equal(specialMaterials.version,"0.1.39");
+assert.deepEqual(specialMaterials.definitions.map(d=>d.key),Object.keys(expectedMaterials));
+assert.equal(ressourcesByKey.size,68);
+for(const d of specialMaterials.definitions){
+ const [type,troc,charge,rarete]=expectedMaterials[d.key];
+ assert.equal(d.kind,"resource");
+ assert.equal(d.templateKey,"item-ressource");
+ assert.equal(d.tier,1);
+ assert.equal(d.props.H0D_Ressource_Type,type);
+ assert.equal(d.props.H0D_Ressource_Qualite,"Rare");
+ assert.equal(d.props.H0D_Ressource_Quantite,"1");
+ assert.equal(Number(d.props.H0D_Ressource_Valeur_Unitaire),troc);
+ assert.equal(Number(d.props.H0D_Ressource_Charge_Unitaire),charge);
+ assert.equal(d.catalogue.rarete,rarete);
+ assert.equal(d.catalogue.valeur_troc.base,troc);
+ assert.equal(d.catalogue.prix_ressources,null);
+ assert.equal(d.catalogue.visible_au_stock_standard,false);
+ assert.equal(d.catalogue.generable_stock_aleatoire,false);
+ assert.equal(d.catalogue.pret_pour_builder,true);
+ assert.ok(Object.values(d.catalogue.disponibilite).every(x=>x==="indisponible"));
+ assert.equal(d.catalogue.regles_manuel,true);
+ assert.equal(d.catalogue.bonus_personnage_au_transport,false);
+ assert.equal(d.props.H0D_Ressource_Trait_Actif,false);
+ assert.deepEqual(d.props.H0D_Ressource_Traits_Table,{});
+ assert.ok(d.catalogue.effet_artisanat && d.catalogue.evolution_echo.statut==="pistes_a_debloquer_non_finalisees");
+ assert.ok(!d.catalogue.fabrication && !d.catalogue.etiquettes.includes("fabrication_validee"));
+}
+const matKey=key=>specialMaterials.definitions.find(d=>d.key===key);
+const nanoWood=matKey("bois-de-nanomachines");
+assert.equal(nanoWood.originKey,"zone-auster");
+for(const s of ["instantanée","mémoire de forme","enlèvement de matière","aucune reconstruction"]) assert.ok(nanoWood.props.H0D_Ressource_Notes.toLowerCase().includes(s.toLowerCase()),s);
+assert.ok(nanoWood.props.H0D_Ressource_Usage.includes("flèches impossible"));
+assert.equal(matKey("fibres-contractiles").catalogue.propriete_artisanat.valeur,2);
+assert.equal(matKey("gel-hydroretenteur").catalogue.propriete_artisanat.valeur,1);
+assert.deepEqual(matKey("ceramique-thermoregulatrice").catalogue.propriete_artisanat.options,["ResistanceFeu","ResistanceGel"]);
+assert.equal(matKey("ceramique-thermoregulatrice").catalogue.propriete_artisanat.choix_unique,true);
+assert.equal(matKey("resine-cicatrisante").catalogue.propriete_artisanat.cout_unites,1);
+assert.equal(matKey("fibres-amortissantes").catalogue.propriete_artisanat.type_degats,"Contondant");
+assert.equal(matKey("fibres-amortissantes").catalogue.propriete_artisanat.valeur,1);
+const plastracier=matKey("plastracier-blanc");
+assert.equal(plastracier.props.H0D_Ressource_Trait_Effet,"DEF");
+assert.equal(plastracier.props.H0D_Ressource_Trait_Valeur,"1");
+assert.equal(plastracier.catalogue.propriete_artisanat.maximum_par_armure,1);
+const composantBlanc=defs.find(d=>d.key==="composant-blanc-elysium");
+assert.equal(composantBlanc.name,"Composant blanc ELYSIUM");
+assert.equal(composantBlanc.catalogue.valeur_troc.base,10);
+assert.equal(composantBlanc.props.H0D_Ressource_Charge_Unitaire,"0.5");
+assert.ok(!composantBlanc.catalogue.etiquettes.includes("materiaux_speciaux_2026_12_18"));
+for(const p of index.stocks) assert.ok(load(p).offres.every(o=>!Object.hasOwn(expectedMaterials,o.reference)));
+console.log("OK — 10 matériaux spéciaux : troc, charge, effets manuels, aucun stock et aucune fusion du composant blanc.");

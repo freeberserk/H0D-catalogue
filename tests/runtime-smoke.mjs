@@ -42,7 +42,7 @@ await api.whenReady();
 const s=api.getStatus();
 assert.equal(s.version,manifest.version);
 assert.equal(api.version,manifest.version);
-assert.equal(s.references,288);
+assert.equal(s.references,298);
 // Les 15 tarifs de Brok sont dans les définitions chargées, sans modifier la taille du Catalogue.
 assert.equal(api.getDefinition("batterie-vide").catalogue.prix_ressources.base,1);
 assert.equal(api.getDefinition("canon-de-ravager-intact").catalogue.prix_ressources.base,20);
@@ -78,10 +78,10 @@ assert.ok(api.getStockEligibleDefinitions().every(x=>x.catalogue.generable_stock
 assert.ok(!api.getStockEligibleDefinitions().some(x=>x.catalogue.pret_pour_builder===false));
 
 assert.equal(s.stocks,1);
-assert.equal(s.protected,153);
+assert.equal(s.protected,163);
 assert.equal(s.bridge.added,134); // 16 nouvelles ressources standard.
 assert.equal(s.bridge.skipped,1);
-assert.equal(s.bridge.protected,153);
+assert.equal(s.bridge.protected,163);
 assert.equal(builder.getDefinition("billes-de-fuite").name,"DÉFINITION EXISTANTE À PRÉSERVER");
 assert.equal(api.getStockResolved("longue-corde-senn-p03").offres.length,21);
 assert.equal(api.getRecipes().length,80);
@@ -260,6 +260,27 @@ assert.equal(builder.getDefinition("ceinture-de-soin-helix").props.H0D_Objet_Uti
 assert.equal(builder.getDefinition("bonbonne-combustible-torche").props.H0D_Objet_Utilisations_Max,"3");
 assert.equal(builder.getDefinition("pendentif-femme-en-blanc").props.H0D_Objet_Utilisations_Max,"0");
 
+// v0.1.39 — Matériaux spéciaux : chargement local, aucun stock ni import automatique.
+const materialKeys=["bois-de-nanomachines","fibres-contractiles","roche-filtrante","gel-hydroretenteur","ceramique-thermoregulatrice","alliage-a-memoire-de-forme","resine-cicatrisante","verre-photosensible","fibres-amortissantes","plastracier-blanc"];
+for(const key of materialKeys){
+ const d=api.getDefinition(key);
+ assert.equal(d.kind,"resource");
+ assert.equal(d.catalogue.pret_pour_builder,true);
+ assert.equal(d.props.H0D_Ressource_Trait_Actif,false);
+ assert.equal(d.catalogue.visible_au_stock_standard,false);
+ assert.equal(d.catalogue.generable_stock_aleatoire,false);
+ assert.ok(!api.getStockEligibleDefinitions().some(x=>x.key===key));
+ assert.ok(!api.getDefinitions({includeRestricted:false}).some(x=>x.key===key));
+ assert.ok(!builder.getDefinition(key));
+}
+const importMaterials=api.syncSelectedToEquipmentBuilder(materialKeys);
+assert.equal(importMaterials.added,10);
+assert.equal(importMaterials.errors.length,0);
+for(const key of materialKeys)assert.equal(builder.getDefinition(key).key,key);
+assert.equal(builder.getDefinition("plastracier-blanc").props.H0D_Ressource_Trait_Actif,false);
+assert.equal(api.getDefinition("composant-blanc-elysium").name,"Composant blanc ELYSIUM");
+assert.equal(api.syncSelectedToEquipmentBuilder(materialKeys).skipped,10);
+
 // // Plans ECHO : consultables mais interdits au Builder, y compris en mode includeRestricted.
 const plans=api.getDefinitions({originKey:"forge-echo"});
 assert.equal(plans.length,19);
@@ -283,7 +304,7 @@ assert.ok(denied.errors.length);
 const noOp=api.syncToEquipmentBuilder();
 assert.equal(noOp.added,0);
 assert.equal(noOp.skipped,135);
-assert.equal(noOp.protected,153);
+assert.equal(noOp.protected,163);
 
 // Robustesse: modifications client n'affectent pas l'état du catalogue.
 const original=api.getDefinition("rations-2-jours");
@@ -293,5 +314,5 @@ assert.notEqual(api.getDefinition("rations-2-jours").name,"MUTÉ");
 const after=api.syncToEquipmentBuilder();
 assert.equal(after.added,0);
 assert.equal(after.skipped,135);
-assert.equal(after.protected,153);
-console.log("OK — API Foundry simulée, 288 références, 57 armes, 3 objets joueurs manuels, 41 munitions concernées, 21 offres, 80 fabrications (37 standards), import non destructif, aucun doublon.");
+assert.equal(after.protected,163);
+console.log("OK — API Foundry simulée, 298 références, 57 armes, 3 objets joueurs manuels et 10 matériaux spéciaux, 41 munitions concernées, 21 offres, 80 fabrications (37 standards), import non destructif, aucun doublon.");
